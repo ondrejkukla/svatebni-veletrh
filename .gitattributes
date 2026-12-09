@@ -1,0 +1,20 @@
+# Konce řádků: v repozitáři vždy LF, na disku podle systému.
+* text=auto
+
+# Skripty pro bash musí mít LF i na Windows, jinak v Git Bash padají na $'\r'.
+*.sh text eol=lf
+.claude/skills/impeccable/scripts/impeccable text eol=lf
+
+# Dávkové soubory Windows potřebují CRLF.
+*.cmd text eol=crlf
+
+# Binární soubory (obrázky, fonty) se nikdy nepřevádějí.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
