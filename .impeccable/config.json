@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-12T20:26:18.422Z",
+        "reason": "Design manual v2.1 (kapitola Typografie) pins Instrument Sans"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T20:26:18.577Z",
+        "reason": "Design manual v2.1 (kapitola Barvy) pins slonovina #FAF7F1 as page background"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T15:13:57.338Z",
+        "reason": "Claude: fotky programu a druhé fotky vystavovatelů jsou skryté jen ve výchozím stavu, odkryje je posun, najetí nebo klepnutí; ověřeno na snímcích v prohlížeči"
+      }
+    ]
+  }
+}
