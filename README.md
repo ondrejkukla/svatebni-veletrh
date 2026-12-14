@@ -1,113 +1,63 @@
-# web-template
+# Svatební veletrh Říčany
 
-Šablona pro tvorbu webů v čistém HTML a CSS (firemní weby, promo weby, landing pages, portfolia) s nastavením pro Claude Code.
+One-page web svatebního veletrhu. Slouží dvěma skupinám se stejnou vahou: **snoubencům**, kteří si mají koupit vstupenku, a **svatebním dodavatelům**, kteří si mají objednat stánek.
 
-## Co šablona obsahuje
+> **Stav:** web je hotový, ale všechny údaje o akci jsou zatím **ukázkové** (datum, místo, program, ceny, vystavovatelé, kontakty). Odkaz na prodej vstupenek a odesílání formuláře jsou připravené k doplnění, viz [Co doplnit](#co-doplnit).
+
+## Spuštění
+
+Web je čisté HTML a CSS bez instalace a sestavování. Pro náhled ho stačí spustit přes jednoduchý server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Pak ho otevři na adrese http://localhost:8000.
+
+Bez serveru (otevřením `index.html` přímo ze složky) se nemusí správně načíst písmo.
+
+## Struktura
 
 | Soubor / složka | Obsah |
 |---|---|
-| `index.html` | minimální stránka: `lang="cs"`, viewport, odkaz na CSS |
-| `css/style.css` | malý reset a CSS proměnné pro barvy, fonty a mezery |
-| `img/` | složka na obrázky |
-| `CLAUDE.md` | pravidla a postup práce pro Claude Code |
-| `.claude/skills/impeccable/` | skill Impeccable (návrh a úpravy UI) |
-| `.claude/agents/impeccable-*.md` | pomocní agenti Impeccable |
-| `.claude/skills/accessibility`, `best-practices`, `core-web-vitals`, `performance`, `seo`, `web-quality-audit` | web-quality-skills (audit před dokončením) |
-| `.claude/settings.json` | hooky (Impeccable, kontrola prostředí) a deklarace logo pluginu |
-| `.claude/hooks/check-setup.sh` | kontrola prostředí, spouští se při startu každého chatu |
-| `.claude/skills/setup/` | skill `/setup`: průvodce instalací a nastavením projektu |
-| `.mcp.json` | Playwright MCP pro ověření v prohlížeči |
-| `.gitignore` | tajné údaje (`.env`), systémové a editorové soubory, osobní nastavení, pracovní soubory Impeccable a Playwright |
-| `.gitattributes` | konce řádků: skripty vždy LF, aby fungovaly i v Git Bash na Windows |
+| `index.html` | celá stránka: úvod, program, vystavovatelé, ohlasy, vstupenky a cesta, dotazy, pro vystavovatele, checklist, patička |
+| `css/style.css` | styly. Barvy, písma a mezery jsou jen v proměnných v `:root`, tmavý režim přes `prefers-color-scheme` |
+| `js/main.js` | zavření mobilního menu po kliknutí na odkaz a české chybové hlášky formuláře. Bez JS web funguje také |
+| `fonts/` | písmo Bricolage Grotesque (WOFF2, latinka i české znaky) a jeho licence `OFL.txt` |
+| `img/` | zástupné fotky (WebP), favicon a `zdroje.md` s autory a licencí |
+| `PRODUCT.md` | produktový kontext: pro koho web je, co má dělat, co je potvrzené |
+| `DESIGN.md` | vizuální systém webu (barvy, písmo, komponenty) |
+| `index_example.html` | původní inspirace (design manuál a wireframe). Na web nepatří |
+| `.impeccable/` | nastavení a podklady návrhového nástroje Impeccable |
+| `CLAUDE.md` | pravidla projektu pro Claude Code |
 
-## Rychlý start
+## Co doplnit
 
-Otevři projekt v Claude Code a napiš **`/setup`**. Claude zkontroluje prostředí, vysvětlí, co chybí, se souhlasem to doinstaluje a provede tě nastavením projektu.
+Všechna místa jsou v kódu označená komentářem `DOPLNIT`. Najdeš je takhle:
 
-Kontrola prostředí navíc běží automaticky při startu každého chatu. Když je vše v pořádku, nic nevypíše; když něco chybí, Claude ti to řekne hned v první odpovědi.
-
-## Požadavky
-
-Vše stačí nainstalovat jednou na počítač. Na Windows spouštěj příkazy `winget` a `irm` v PowerShellu, ostatní v Git Bash.
-
-| Nástroj | K čemu | macOS | Windows |
-|---|---|---|---|
-| Git (na Windows včetně Git Bash) | klonování, commity; Claude Code na Windows přes Git Bash spouští hooky | `xcode-select --install` | `winget install --id Git.Git -e` |
-| Účet na GitHubu | tlačítko **Use this template** | github.com | github.com |
-| Claude Code v terminálu (příkaz `claude`) | instalace pluginů; rozšíření ve VS Code příkaz `/plugin` nemá | `curl -fsSL https://claude.ai/install.sh \| bash` | `irm https://claude.ai/install.ps1 \| iex` |
-| Node.js LTS (s `npx`) | spouští Playwright MCP, aktualizuje Impeccable | instalátor z nodejs.org, nebo nvm (pozn. 1) | `winget install --id OpenJS.NodeJS.LTS -e` |
-| Google Chrome | prohlížeč pro Playwright MCP a export loga do PNG | google.com/chrome | `winget install --id Google.Chrome -e` |
-| Python 3.8+ | skripty logo skillu | `xcode-select --install` (obsahuje Python 3.9), nebo python.org | `winget install --id Python.Python.3.12 -e` (pozn. 3) |
-| jq | skript `web-quality-audit/scripts/analyze.sh` | součástí macOS 15+, jinak `brew install jq` | `winget install --id jqlang.jq -e` |
-| Logo plugin | skill `logo-design` | viz [Logo design skill](#logo-design-skill-globální-instalace) | viz [Logo design skill](#logo-design-skill-globální-instalace) |
-
-Poznámky:
-1. **nvm (macOS):** po instalaci musí `~/.zshrc` obsahovat načtení nvm, jinak příkaz `nvm` ani `node` v novém terminálu neexistuje. Instalátor nvm řádky nepřidá, pokud `~/.zshrc` chybí:
-   ```bash
-   export NVM_DIR="$HOME/.nvm"
-   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-   ```
-   Potom `nvm install --lts`.
-2. **Po každé instalaci otevři nový terminál a ukonči VS Code úplně** (macOS Cmd+Q, Windows zavřít všechna okna) a spusť ho znovu. Jinak VS Code nezná nové příkazy a například Playwright MCP se nespustí.
-3. **Python na Windows:** příkaz `python3` bývá jen odkaz do Microsoft Store. Po instalaci ho vypni v Nastavení › Aplikace › Upřesňující nastavení aplikací › Aliasy spouštění aplikací.
-4. **Internet při prvním spuštění:** Playwright MCP se stahuje přes `npx` a hook Impeccable si při prvním běhu stáhne engine do `~/.impeccable/bin/`.
-
-### Kontrola prostředí
-
-```bash
-bash .claude/hooks/check-setup.sh --all
+```sh
+grep -rn "DOPLNIT" index.html js/
 ```
 
-Na Windows spusť v Git Bash. Vypíše u každé položky `[OK]`, `[CHYBÍ]` nebo `[DOPORUČENO]`.
+1. **Odkaz na prodej vstupenek:** v sekci Vstupenky (`index.html`) nahraď `https://example.com/vstupenky`. Ostatní tlačítka „Koupit vstupenku“ vedou na tuto sekci, takže se mění jen jedno místo.
+2. **Odesílání formuláře:** u formuláře s checklistem vyplň `action` adresou skriptu webhostingu, který odesílá poštu. Pak změň `data-napojeno="ne"` na `"ano"`. Dokud je tam `ne`, formulář nic neodešle a zobrazí hlášku s e-mailem.
+3. **Údaje o akci:** název, datum, čas, místo, doprava, ceny vstupenek a stánků, program, termín přihlášek a předprodeje.
+4. **Vystavovatelé:** jména v seznamu jsou smyšlená. Každá jmenovka má atribut `data-obor` (`saty`, `dorty`, `foto`, `kvetiny`, `mista`), podle kterého funguje filtr. Pro nový obor přidej volbu do filtru a pravidlo do `css/style.css` (blok „Filtrování podle zvoleného oboru“).
+5. **Ohlasy:** jen skutečné citace se souhlasem autora. Do té doby zůstávají zástupné rámečky.
+6. **Fotografie:** nahradit vlastními (WebP, dvě šířky pro `srcset`, vyplnit `width`, `height` a `alt`). Aktualizovat `img/zdroje.md`.
+7. **Patička:** pořadatel a IČO, kontakty, odkazy na sociální sítě, stránky Ochrana osobních údajů, Cookies a Podmínky pro vystavovatele.
+8. **Doména a sdílení:** kanonická adresa a absolutní URL obrázku pro `og:image` v hlavičce.
+9. **Logo:** zatím se používá slovní značka s ratolestí myrty.
 
-## Nový projekt
+## Licence podkladů
 
-1. Na GitHubu klikni na **Use this template** a vytvoř nový repozitář.
-2. Naklonuj ho: `git clone https://github.com/<uzivatel>/<projekt>.git`
-3. Otevři složku v Claude Code a potvrď důvěru ke složce. Teprve potom začnou platit hooky z `.claude/settings.json`.
-4. Napiš `/setup` a doinstaluj, co chybí, včetně logo pluginu (viz [Logo design skill](#logo-design-skill-globální-instalace)).
-5. Schval projektový MCP server `playwright` a příkazem `/mcp` ověř, že je připojený.
-6. Spusť `/impeccable init`. Vytvoří `PRODUCT.md` a `DESIGN.md` (značka, barvy, cílová skupina).
-7. V `CLAUDE.md` vyplň sekci `[DOPLNIT PRO PROJEKT]`.
-8. Pokud něco nefunguje, spusť `/impeccable doctor`.
+- Písmo **Bricolage Grotesque**: SIL Open Font License 1.1 (`fonts/OFL.txt`). Je hostované lokálně, nic se nenačítá z Google Fonts.
+- **Fotografie:** Unsplash License, autoři v `img/zdroje.md`.
 
-## Logo design skill (globální instalace)
+## Hosting a nasazení
 
-Skill [`logo-design`](https://github.com/kaankiziltug/logo-design-skill) se do repozitáře záměrně nekopíruje: má kolem 17 MB a obsahuje knihovnu více než 1 400 SVG log třetích stran, která slouží jen jako reference.
+Zatím nerozhodnuto. Web jsou statické soubory, stačí nahrát obsah repozitáře (kromě `index_example.html`, `.impeccable/`, `.claude/` a souborů `*.md`) na libovolný webhosting.
 
-Na každém počítači ho nainstaluj jednou, v Claude Code:
+## Práce s Claude Code
 
-```
-/plugin marketplace add kaankiziltug/logo-design-skill
-/plugin install logo-design@logo-design-skill
-```
-
-Z terminálu totéž: `claude plugin marketplace add kaankiziltug/logo-design-skill` a `claude plugin install logo-design@logo-design-skill`.
-
-`.claude/settings.json` plugin jen **deklaruje** (`extraKnownMarketplaces` a `enabledPlugins`). Claude Code ho sám nenainstaluje a po otevření projektu může hlásit, že je povolený, ale není nainstalovaný. Nainstaluj ho ručně, buď jen pro projekt:
-
-```
-claude plugin install logo-design@logo-design-skill --scope project
-```
-
-nebo globálně příkazy výše.
-
-Požadavky: Python 3.8+; pro export do PNG jeden z nástrojů `cairosvg`, `rsvg-convert`, Inkscape nebo Chrome. Chrome už je mezi požadavky kvůli Playwrightu, takže nic dalšího instalovat nemusíš. Na Windows použij místo `python3` příkaz `python` nebo `py -3`.
-
-## Zdroje a verze skills
-
-| Skill | Zdroj | Verze | Instalace a aktualizace |
-|---|---|---|---|
-| Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.13.2 (engine 0.1.36) | `npx impeccable install`, aktualizace `npx impeccable update` |
-| web-quality-skills | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | commit `afa8da942115f2961fdbfa80807ea0b232ff6c00`, licence MIT | ruční kopie `skills/*` do `.claude/skills/`; aktualizace = nová kopie a změna hashe zde |
-| logo-design | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | 1.4.5 v době vytvoření šablony | globální plugin, viz výše |
-| Playwright MCP | [`@playwright/mcp`](https://github.com/microsoft/playwright-mcp) | `@latest` | `.mcp.json` |
-
-## Bezpečnostní poznámky k Impeccable
-
-- **Hooky běží mimo schvalování modelem.** Claude Code je spouští sám při startu relace, po každé úpravě souboru a na konci odpovědi, i když modelu příkazy zamítneš. Běží bez sandboxu, s tvými právy a přístupem k síti.
-- Hook spouští `.claude/skills/impeccable/scripts/impeccable`. Ten při prvním běhu stáhne engine do `~/.impeccable/bin/` a ověří ho proti `scripts/engine-checksums.txt`.
-- Vypnutí pro jeden běh: `claude --settings '{"disableAllHooks": true}'`. Natrvalo pro projekt: `"hook": { "enabled": false }` v `.impeccable/config.json`.
-- Problémy s nastavením najde `/impeccable doctor`.
-- Kontrola prostředí (`.claude/hooks/check-setup.sh`) je také hook, ale jen čte: nic neinstaluje, nemění ani nestahuje.
-- **Live mode:** Apply posílá úpravy textů jen agentovi v aktuálním chatu a žádného dalšího agenta nespouští. Proměnná `IMPECCABLE_LIVE_COPY_AGENT=off` Apply úplně vypne.
+Projekt vznikl ze šablony pro weby v čistém HTML a CSS. Pravidla (konvence, přístupnost, zákaz cizích CDN, postup práce) jsou v [CLAUDE.md](CLAUDE.md). Návrh a úpravy UI se dělají přes skill `impeccable`, před dokončením se spouští `web-quality-audit`. Nastavení prostředí provede `/setup`.

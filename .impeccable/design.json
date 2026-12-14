@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T12:00:00Z",
+  "title": "Design System: Svatební veletrh Říčany",
+  "extensions": {
+    "colorMeta": {
+      "myrta-950": {
+        "role": "neutral",
+        "displayName": "Nejhlubší myrta",
+        "canonical": "#0b1812",
+        "tonalRamp": [
+          "#0b1812",
+          "#11241a",
+          "#173326",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#e4ece6"
+        ]
+      },
+      "myrta-900": {
+        "role": "primary",
+        "displayName": "Hluboká myrta",
+        "canonical": "#11241a",
+        "tonalRamp": [
+          "#0b1812",
+          "#11241a",
+          "#173326",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#e4ece6"
+        ]
+      },
+      "myrta-800": {
+        "role": "primary",
+        "displayName": "Noční myrta",
+        "canonical": "#173326",
+        "tonalRamp": [
+          "#0b1812",
+          "#11241a",
+          "#173326",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#e4ece6"
+        ]
+      },
+      "myrta-700": {
+        "role": "primary",
+        "displayName": "Myrtová zeleň",
+        "canonical": "#1f4433",
+        "tonalRamp": [
+          "#0b1812",
+          "#11241a",
+          "#173326",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#e4ece6"
+        ]
+      },
+      "myrta-600": {
+        "role": "neutral",
+        "displayName": "Tlumená myrta",
+        "canonical": "#2c5843",
+        "tonalRamp": [
+          "#0b1812",
+          "#11241a",
+          "#173326",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#e4ece6"
+        ]
+      },
+      "myrta-500": {
+        "role": "neutral",
+        "displayName": "Střední myrta",
+        "canonical": "#4a7560",
+        "tonalRamp": [
+          "#0b1812",
+          "#11241a",
+          "#173326",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#e4ece6"
+        ]
+      },
+      "myrta-300": {
+        "role": "neutral",
+        "displayName": "Šalvějová myrta",
+        "canonical": "#a3bbad",
+        "tonalRamp": [
+          "#11241a",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#c9d7ce",
+          "#e4ece6",
+          "#f4f7f4"
+        ]
+      },
+      "myrta-200": {
+        "role": "neutral",
+        "displayName": "Myrtová linka",
+        "canonical": "#c9d7ce",
+        "tonalRamp": [
+          "#11241a",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#c9d7ce",
+          "#e4ece6",
+          "#f4f7f4"
+        ]
+      },
+      "myrta-100": {
+        "role": "neutral",
+        "displayName": "Tónovaná myrta",
+        "canonical": "#e4ece6",
+        "tonalRamp": [
+          "#11241a",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#c9d7ce",
+          "#e4ece6",
+          "#f4f7f4"
+        ]
+      },
+      "myrta-50": {
+        "role": "neutral",
+        "displayName": "Vybledlá myrta",
+        "canonical": "#f4f7f4",
+        "tonalRamp": [
+          "#11241a",
+          "#1f4433",
+          "#2c5843",
+          "#4a7560",
+          "#a3bbad",
+          "#c9d7ce",
+          "#e4ece6",
+          "#f4f7f4"
+        ]
+      },
+      "saten": {
+        "role": "secondary",
+        "displayName": "Satén",
+        "canonical": "#fdfdfb",
+        "tonalRamp": [
+          "#5f6a63",
+          "#86918a",
+          "#aab5ad",
+          "#cdd8d0",
+          "#e3e9e4",
+          "#eef2ee",
+          "#f7f8f5",
+          "#fdfdfb"
+        ]
+      },
+      "saten-lesk": {
+        "role": "secondary",
+        "displayName": "Saténový lesk",
+        "canonical": "#e3e9e4",
+        "tonalRamp": [
+          "#5f6a63",
+          "#86918a",
+          "#aab5ad",
+          "#cdd8d0",
+          "#e3e9e4",
+          "#eef2ee",
+          "#f7f8f5",
+          "#fdfdfb"
+        ]
+      },
+      "saten-hrana": {
+        "role": "secondary",
+        "displayName": "Tkaná hrana",
+        "canonical": "#cdd8d0",
+        "tonalRamp": [
+          "#5f6a63",
+          "#86918a",
+          "#aab5ad",
+          "#cdd8d0",
+          "#e3e9e4",
+          "#eef2ee",
+          "#f7f8f5",
+          "#fdfdfb"
+        ]
+      },
+      "chyba": {
+        "role": "error",
+        "displayName": "Chybová červená",
+        "canonical": "#a3202f",
+        "tonalRamp": [
+          "#3d0b11",
+          "#5e1119",
+          "#801823",
+          "#a3202f",
+          "#c94452",
+          "#e2737e",
+          "#ff9aa4",
+          "#ffe4e7"
+        ]
+      },
+      "chyba-tmavy-rezim": {
+        "role": "error",
+        "displayName": "Chybová červená v tmavém režimu",
+        "canonical": "#ff9aa4",
+        "tonalRamp": [
+          "#3d0b11",
+          "#5e1119",
+          "#801823",
+          "#a3202f",
+          "#c94452",
+          "#e2737e",
+          "#ff9aa4",
+          "#ffe4e7"
+        ]
+      }
+    },
+    "semanticTokens": {
+      "light": {
+        "--color-plocha": "myrta-50",
+        "--color-plocha-tonovana": "myrta-100",
+        "--color-karta": "saten",
+        "--color-text": "myrta-950",
+        "--color-text-tlumeny": "myrta-600",
+        "--color-linka": "myrta-200",
+        "--color-linka-vyrazna": "myrta-500",
+        "--color-pole": "myrta-700",
+        "--color-pole-hluboke": "myrta-900",
+        "--color-pole-text": "saten",
+        "--color-pole-text-tlumeny": "myrta-300",
+        "--color-pole-linka": "myrta-600",
+        "--color-stuha": "saten",
+        "--color-stuha-lesk": "saten-lesk",
+        "--color-stuha-hrana": "saten-hrana",
+        "--color-stuha-text": "myrta-900",
+        "--color-stuha-text-tlumeny": "myrta-600",
+        "--color-akce": "myrta-700",
+        "--color-akce-hover": "myrta-600",
+        "--color-akce-text": "saten",
+        "--color-chyba": "chyba",
+        "--color-focus": "myrta-700",
+        "--color-focus-pole": "saten",
+        "--color-stin": "rgb(11 24 18 / 0.32)",
+        "--color-stin-jemny": "rgb(11 24 18 / 0.1)"
+      },
+      "dark": {
+        "--color-plocha": "myrta-950",
+        "--color-plocha-tonovana": "myrta-900",
+        "--color-karta": "myrta-900",
+        "--color-text": "myrta-50",
+        "--color-text-tlumeny": "myrta-300",
+        "--color-linka": "myrta-700",
+        "--color-linka-vyrazna": "myrta-500",
+        "--color-pole": "myrta-800",
+        "--color-pole-hluboke": "myrta-900",
+        "--color-pole-linka": "myrta-600",
+        "--color-stuha": "myrta-100",
+        "--color-stuha-lesk": "myrta-200",
+        "--color-stuha-hrana": "myrta-300",
+        "--color-akce": "myrta-100",
+        "--color-akce-hover": "myrta-200",
+        "--color-akce-text": "myrta-900",
+        "--color-chyba": "chyba-tmavy-rezim",
+        "--color-focus": "myrta-100",
+        "--color-stin": "rgb(0 0 0 / 0.5)",
+        "--color-stin-jemny": "rgb(0 0 0 / 0.3)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Jen h1 v úvodu (--text-2xl)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nadpisy sekcí a velký zážitek (--text-xl)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nadpisy zážitků a ceníku, časy programu, ceny, datum v úvodu (--text-l)."
+      },
+      "title-sm": {
+        "displayName": "Title malý",
+        "purpose": "Akce na stuze, otázky v dotazech, jména na jmenovkách, názvy bodů programu (--text-m)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Běžný text, míra nejvýš 62ch (--text-base)."
+      },
+      "body-sm": {
+        "displayName": "Body malý",
+        "purpose": "Poznámky, popisky polí, volby filtru, menu na počítači (--text-s)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Prostrkané verzálky na stuhách a štítcích, obory, místa v programu, nadpisy patičky (--text-2xs, --tracking-verzalky)."
+      }
+    },
+    "shapes": [
+      {
+        "name": "--vlastovci-ostrih",
+        "value": "polygon(0 0, 100% 0, calc(100% - 1.5rem) 50%, 100% 100%, 0 100%, 1.5rem 50%)",
+        "purpose": "Oboustranný vlaštovčí ostřih velkých stuh."
+      },
+      {
+        "name": "--ostrih-vpravo",
+        "value": "polygon(0 0, 100% 0, calc(100% - 0.625rem) 50%, 100% 100%, 0 100%)",
+        "purpose": "Jednostranný ostřih štítků a voleb filtru."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "stin-stuh",
+        "value": "filter: drop-shadow(0 0.5rem 0.75rem var(--color-stin))",
+        "purpose": "Skupina stuh v úvodu; stín nese rodič kvůli clip-path."
+      },
+      {
+        "name": "stin-cenovych-stuh",
+        "value": "filter: drop-shadow(0 0.375rem 0.5rem var(--color-stin))",
+        "purpose": "Seznam cen v ceníku a cena stánku."
+      },
+      {
+        "name": "stin-fotky",
+        "value": "0 1rem 2rem var(--color-stin)",
+        "purpose": "Fotky v saténovém rámu na zelených polích."
+      },
+      {
+        "name": "stin-jmenovky",
+        "value": "0 0.375rem 0.75rem var(--color-stin-jemny)",
+        "purpose": "Místenky vystavovatelů na světlé ploše."
+      },
+      {
+        "name": "stin-perly",
+        "value": "0 0.125rem 0.25rem var(--color-stin)",
+        "purpose": "Hlavičky špendlíků v ose programu."
+      }
+    ],
+    "motion": [
+      {
+        "name": "--ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Pohyb stuh, šipek a vývazku."
+      },
+      {
+        "name": "--cas-kratky",
+        "value": "180ms",
+        "purpose": "Přechody stavů (hover barvy, posun šipky, zvednutí stuhy, otočení plusu)."
+      },
+      {
+        "name": "stuha-zleva",
+        "value": "1100ms var(--ease-out-expo), z translate -70vw",
+        "purpose": "Vstup stuhy pro snoubence, jen jednou."
+      },
+      {
+        "name": "stuha-zprava",
+        "value": "1100ms var(--ease-out-expo) 120ms, z translate 70vw",
+        "purpose": "Vstup stuhy pro vystavovatele, jen jednou."
+      },
+      {
+        "name": "vyvazek-pripichnout",
+        "value": "650ms var(--ease-out-expo) 700ms, z opacity 0 a scale 1.35",
+        "purpose": "Vývazek se připíchne do křížení stuh. Při prefers-reduced-motion se celý vstup vypíná."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "48rem"
+      },
+      {
+        "name": "pocitac",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hlavní tlačítko",
+      "kind": "button",
+      "refersTo": "tlacitko",
+      "description": "Hlavní akce na světlé ploše; ostré hrany, šipka se při najetí posune.",
+      "html": "<a class=\"ds-tlacitko\" href=\"#\">Poslat checklist <svg class=\"ds-tlacitko__ikona\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-tlacitko { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 3rem; padding: var(--space-xs) var(--space-m); border: 0; background-color: var(--color-akce); color: var(--color-akce-text); font-family: var(--font-zaklad); font-size: var(--text-base); font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color var(--cas-kratky) ease-out; } .ds-tlacitko:hover { background-color: var(--color-akce-hover); } .ds-tlacitko:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; } .ds-tlacitko__ikona { width: 1.25rem; height: 1.25rem; transition: translate var(--cas-kratky) var(--ease-out-expo); } .ds-tlacitko:hover .ds-tlacitko__ikona { translate: var(--space-3xs) 0; }"
+    },
+    {
+      "name": "Světlé tlačítko",
+      "kind": "button",
+      "refersTo": "tlacitko-svetle",
+      "description": "Akce na zeleném poli: satén s hlubokou myrtou.",
+      "html": "<div class=\"ds-pole\"><a class=\"ds-tlacitko-svetle\" href=\"#\">Koupit vstupenku <svg class=\"ds-tlacitko-svetle__ikona\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div>",
+      "css": ".ds-pole { padding: var(--space-l); background-color: var(--color-pole); } .ds-tlacitko-svetle { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 3rem; padding: var(--space-xs) var(--space-m); background-color: var(--color-stuha); color: var(--color-stuha-text); font-family: var(--font-zaklad); font-size: var(--text-base); font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color var(--cas-kratky) ease-out; } .ds-tlacitko-svetle:hover { background-color: var(--color-stuha-lesk); } .ds-tlacitko-svetle:focus-visible { outline: 2px solid var(--color-focus-pole); outline-offset: 3px; } .ds-tlacitko-svetle__ikona { width: 1.25rem; height: 1.25rem; transition: translate var(--cas-kratky) var(--ease-out-expo); } .ds-tlacitko-svetle:hover .ds-tlacitko-svetle__ikona { translate: var(--space-3xs) 0; }"
+    },
+    {
+      "name": "Stuha",
+      "kind": "custom",
+      "refersTo": "stuha",
+      "description": "Saténová stuha s vlaštovčím ostřihem a tkaným okrajem; nese hlavní cestu snoubenců nebo vystavovatelů.",
+      "html": "<div class=\"ds-pole\"><div class=\"ds-stuhy\"><a class=\"ds-stuha\" href=\"#\"><span class=\"ds-stuha__komu\">Pro snoubence</span><span class=\"ds-stuha__akce\">Koupit vstupenku <svg class=\"ds-stuha__sipka\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a></div></div>",
+      "css": ".ds-pole { padding: var(--space-xl) var(--space-l); background-color: var(--color-pole); } .ds-stuhy { filter: drop-shadow(0 0.5rem 0.75rem var(--color-stin)); } .ds-stuha { position: relative; z-index: 0; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-height: 4.5rem; padding: var(--space-xs) 7rem var(--space-xs) calc(var(--stuha-ostrih) + var(--space-s)); background-color: var(--color-stuha); background-image: linear-gradient(178deg, var(--color-stuha) 0%, var(--color-stuha) 34%, var(--color-stuha-lesk) 50%, var(--color-stuha) 66%, var(--color-stuha) 100%); color: var(--color-stuha-text); font-family: var(--font-zaklad); text-decoration: none; clip-path: var(--vlastovci-ostrih); rotate: -2.5deg; transition: translate var(--cas-kratky) var(--ease-out-expo); } .ds-stuha::after { content: \"\"; position: absolute; inset: 0.3125rem 0; z-index: -1; border-top: 1px solid var(--color-stuha-hrana); border-bottom: 1px solid var(--color-stuha-hrana); clip-path: var(--vlastovci-ostrih); } .ds-stuha:hover { translate: 0 -0.125rem; } .ds-stuha:focus-visible { outline: 3px solid var(--color-stuha-text); outline-offset: -0.625rem; } .ds-stuha__komu { font-size: var(--text-2xs); font-weight: 650; letter-spacing: var(--tracking-verzalky); text-transform: uppercase; color: var(--color-stuha-text-tlumeny); } .ds-stuha__akce { display: inline-flex; align-items: center; gap: var(--space-2xs); font-size: var(--text-m); font-weight: 800; letter-spacing: -0.01em; } .ds-stuha__sipka { width: 1.375rem; height: 1.375rem; transition: translate var(--cas-kratky) var(--ease-out-expo); } .ds-stuha:hover .ds-stuha__sipka { translate: var(--space-3xs) 0; }"
+    },
+    {
+      "name": "Štítek a štítek ukázky",
+      "kind": "chip",
+      "refersTo": "stitek",
+      "description": "Malá stuha s ostřihem vpravo; saténová varianta označuje ukázkové údaje.",
+      "html": "<div class=\"ds-pole\"><p class=\"ds-stitek\">14:30, pódium</p> <p class=\"ds-stitek ds-stitek--ukazka\">Ukázkové ceny</p></div>",
+      "css": ".ds-pole { display: flex; gap: var(--space-s); flex-wrap: wrap; padding: var(--space-l); background-color: var(--color-pole); } .ds-stitek { display: inline-block; margin: 0; padding: var(--space-2xs) calc(var(--stuha-ostrih-maly) + var(--space-s)) var(--space-2xs) var(--space-s); background-color: var(--color-pole); color: var(--color-pole-text); font-family: var(--font-zaklad); font-size: var(--text-2xs); font-weight: 650; letter-spacing: var(--tracking-verzalky); text-transform: uppercase; clip-path: var(--ostrih-vpravo); outline: 1px solid var(--color-pole-linka); } .ds-stitek--ukazka { background-color: var(--color-stuha); color: var(--color-stuha-text); outline: 0; }"
+    },
+    {
+      "name": "Cenová stuha",
+      "kind": "card",
+      "refersTo": "cenova-stuha",
+      "description": "Cena jako saténový pruh s ostřihem vpravo; lesk jen u hran.",
+      "html": "<div class=\"ds-pole\"><ul class=\"ds-cenik\"><li class=\"ds-cenova-stuha\"><span class=\"ds-cenova-stuha__cena\">150&nbsp;Kč</span><span class=\"ds-cenova-stuha__pro\">1&nbsp;osoba</span></li><li class=\"ds-cenova-stuha\"><span class=\"ds-cenova-stuha__cena\">250&nbsp;Kč</span><span class=\"ds-cenova-stuha__pro\">pár</span></li></ul></div>",
+      "css": ".ds-pole { padding: var(--space-l) var(--space-m); background-color: var(--color-pole); } .ds-cenik { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; filter: drop-shadow(0 0.375rem 0.5rem var(--color-stin)); } .ds-cenova-stuha { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-s); padding: var(--space-xs) calc(var(--stuha-ostrih) + var(--space-m)) var(--space-xs) var(--space-m); background-color: var(--color-stuha); background-image: linear-gradient(180deg, var(--color-stuha-lesk) 0%, var(--color-stuha) 22%, var(--color-stuha) 78%, var(--color-stuha-lesk) 100%); color: var(--color-stuha-text); font-family: var(--font-zaklad); clip-path: polygon(0 0, 100% 0, calc(100% - var(--stuha-ostrih)) 50%, 100% 100%, 0 100%); } .ds-cenova-stuha__cena { font-size: var(--text-l); font-weight: 800; font-variant-numeric: tabular-nums; } .ds-cenova-stuha__pro { font-size: var(--text-s); font-weight: 600; color: var(--color-stuha-text-tlumeny); }"
+    },
+    {
+      "name": "Volby filtru",
+      "kind": "chip",
+      "refersTo": "filtr-volba",
+      "description": "Radio volby jako malé stuhy; zvolená je myrtově zelená.",
+      "html": "<fieldset class=\"ds-filtr\"><label class=\"ds-filtr__volba\"><input class=\"ds-filtr__vstup\" type=\"radio\" name=\"ds-obor\" checked><span>Vše</span></label><label class=\"ds-filtr__volba\"><input class=\"ds-filtr__vstup\" type=\"radio\" name=\"ds-obor\"><span>Dorty</span></label><label class=\"ds-filtr__volba\"><input class=\"ds-filtr__vstup\" type=\"radio\" name=\"ds-obor\"><span>Foto a&nbsp;video</span></label></fieldset>",
+      "css": ".ds-filtr { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: 0; padding: 0; border: 0; } .ds-filtr__volba { position: relative; display: block; } .ds-filtr__vstup { position: absolute; inset: 0; z-index: 1; margin: 0; opacity: 0; cursor: pointer; } .ds-filtr__volba span { display: block; padding: var(--space-2xs) calc(var(--stuha-ostrih-maly) + var(--space-s)) var(--space-2xs) var(--space-s); background-color: var(--color-plocha-tonovana); color: var(--color-text); font-family: var(--font-zaklad); font-size: var(--text-s); font-weight: 650; clip-path: var(--ostrih-vpravo); transition: background-color var(--cas-kratky) ease-out, color var(--cas-kratky) ease-out; } .ds-filtr__volba:hover span { background-color: var(--color-linka); } .ds-filtr__vstup:checked + span { background-color: var(--color-pole); color: var(--color-pole-text); } .ds-filtr__vstup:focus-visible + span { outline: 2px solid currentColor; outline-offset: -0.3125rem; }"
+    },
+    {
+      "name": "Jmenovka",
+      "kind": "card",
+      "refersTo": "jmenovka",
+      "description": "Svatební místenka s přerušovaným přehybem pro vystavovatele.",
+      "html": "<div class=\"ds-jmenovka\"><span class=\"ds-jmenovka__jmeno\">Ateliér Bílá</span><span class=\"ds-jmenovka__obor\">Šaty a&nbsp;obleky</span></div>",
+      "css": ".ds-jmenovka { position: relative; display: flex; flex-direction: column; justify-content: center; gap: var(--space-3xs); max-width: 14rem; min-height: 8.5rem; padding: var(--space-xl) var(--space-m) var(--space-m); border: 1px solid var(--color-linka); background-color: var(--color-karta); box-shadow: 0 0.375rem 0.75rem var(--color-stin-jemny); color: var(--color-text); font-family: var(--font-zaklad); text-align: center; } .ds-jmenovka::before { content: \"\"; position: absolute; top: var(--space-m); left: 0; right: 0; border-top: 1px dashed var(--color-linka-vyrazna); } .ds-jmenovka__jmeno { font-size: var(--text-m); font-weight: 750; line-height: 1.2; } .ds-jmenovka__obor { font-size: var(--text-2xs); font-weight: 650; letter-spacing: var(--tracking-verzalky); text-transform: uppercase; color: var(--color-text-tlumeny); }"
+    },
+    {
+      "name": "Pole formuláře",
+      "kind": "input",
+      "refersTo": "pole-vstup",
+      "description": "E-mailové pole s ostrými hranami a chybovou hláškou pod polem.",
+      "html": "<div class=\"ds-pole-formulare\"><label class=\"ds-pole__popisek\" for=\"ds-email\">E-mail</label><input class=\"ds-pole__vstup\" id=\"ds-email\" type=\"email\" placeholder=\"jana@seznam.cz\"><p class=\"ds-pole__chyba\">E-mailu chybí zavináč. Zkontrolujte prosím adresu.</p></div>",
+      "css": ".ds-pole-formulare { font-family: var(--font-zaklad); color: var(--color-text); max-width: 24rem; } .ds-pole__popisek { display: block; margin-bottom: var(--space-2xs); font-size: var(--text-s); font-weight: 650; } .ds-pole__vstup { width: 100%; min-height: 3rem; padding: var(--space-xs) var(--space-s); border: 1.5px solid var(--color-linka-vyrazna); border-radius: 0; background-color: var(--color-karta); color: var(--color-text); font: inherit; } .ds-pole__vstup:hover { border-color: var(--color-text-tlumeny); } .ds-pole__vstup:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; border-color: var(--color-focus); } .ds-pole__chyba { margin-top: var(--space-2xs); font-size: var(--text-s); font-weight: 600; color: var(--color-chyba); }"
+    },
+    {
+      "name": "Osa programu",
+      "kind": "custom",
+      "refersTo": "program",
+      "description": "Svislá saténová stuha dne s perlovými špendlíky u každého bodu programu.",
+      "html": "<div class=\"ds-pole\"><ol class=\"ds-program\"><li class=\"ds-program__bod\"><span class=\"ds-program__cas\">10:00</span><span class=\"ds-program__co\">Otevření veletrhu</span></li><li class=\"ds-program__bod\"><span class=\"ds-program__cas\">14:30</span><span class=\"ds-program__co\">Módní přehlídka</span></li></ol></div>",
+      "css": ".ds-pole { padding: var(--space-l); background-color: var(--color-pole); color: var(--color-pole-text); font-family: var(--font-zaklad); } .ds-program { position: relative; margin: 0; padding: 0 0 0 2.75rem; list-style: none; } .ds-program::before { content: \"\"; position: absolute; top: 0; bottom: calc(var(--space-s) * -1); left: 0.5rem; width: 0.875rem; background-image: linear-gradient(90deg, var(--color-stuha) 0%, var(--color-stuha-lesk) 50%, var(--color-stuha) 100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.75rem), 0 100%); } .ds-program__bod { position: relative; display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: var(--space-s); align-items: baseline; padding-block: var(--space-m); border-top: 1px solid var(--color-pole-linka); } .ds-program__bod::before { content: \"\"; position: absolute; top: calc(var(--space-m) + 0.375rem); left: -2.375rem; z-index: 1; width: 1rem; height: 1rem; border: 1.5px solid var(--myrta-900); border-radius: 50%; background-color: var(--saten); box-shadow: 0 0.125rem 0.25rem var(--color-stin); } .ds-program__cas { font-size: var(--text-l); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; } .ds-program__co { font-weight: 750; }"
+    },
+    {
+      "name": "Místo pro ohlas",
+      "kind": "card",
+      "refersTo": "ohlas-misto",
+      "description": "Přerušovaný rámeček, který drží místo pro skutečný ohlas; nikdy se nevyplňuje smyšleným textem.",
+      "html": "<div class=\"ds-ohlas-misto\"><p class=\"ds-ohlas-misto__popis\">Místo pro citaci vystavovatele</p><p class=\"ds-ohlas-misto__kdo\">Jméno, firma</p></div>",
+      "css": ".ds-ohlas-misto { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-l); max-width: 20rem; min-height: 11rem; padding: var(--space-m); border: 2px dashed var(--color-linka-vyrazna); font-family: var(--font-zaklad); } .ds-ohlas-misto p { margin: 0; } .ds-ohlas-misto__popis { font-size: var(--text-m); font-weight: 600; color: var(--color-text-tlumeny); } .ds-ohlas-misto__kdo { font-size: var(--text-2xs); font-weight: 650; letter-spacing: var(--tracking-verzalky); text-transform: uppercase; color: var(--color-text-tlumeny); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Vývazky",
+    "overview": "Veletrh je místo, kde se potkávají dvě stuhy: snoubenci a vystavovatelé. Celý systém stojí na jednom předmětu, svatebním vývazku: saténově bílé stuhy s vlaštovčím ostřihem, ratolest myrty kreslená linkou a špendlík s perlovou hlavičkou, to vše na myrtově zelené ploše. Velká pole (úvod, program, pro vystavovatele, ceník, patička) jsou sytě myrtová, světlé sekce leží na téměř bílé myrtové ploše a obsah i akce nesou stuhy.\n\nHustota je střední a čtivá: velké sekce s velkorysým odsazením, uvnitř přísné mřížky (program jako tabulka s pevnými sloupci, fakta jako dvousloupcový seznam). Hrany jsou ostré, jediné zaoblení má perla špendlíku. Saténový lesk je jemný, vždy jako vodorovný pruh v gradientu, nikdy jako odlesk přes text. Stíny jsou měkké, padají dolů a mají odsazení, jako by stuha ležela kousek nad podkladem.\n\nSvět výslovně odmítá typický svatební web: fotku přes celou šířku, patkový nadpis uprostřed a zlaté linky na krémovém podkladu.",
+    "keyCharacteristics": [
+      "Jedna barevná stupnice (myrta) pro zelená pole i všechny neutrální tóny; satén jako jediný protipól.",
+      "Vlaštovčí ostřih jako podpis tvaru: stuhy, štítky, cenové stuhy, volby filtru, odrážky.",
+      "Jedna groteska s charakterem (Bricolage Grotesque) v těžkých řezech pro nadpisy, prostrkané verzálky pro popisky na stuhách.",
+      "Ostré hrany, měkký stín s odsazením, jemný saténový lesk.",
+      "Jeden orchestrovaný vstup při načtení, jinak klid."
+    ],
+    "rules": [
+      {
+        "name": "The Jedna stupnice Rule",
+        "body": "Každý zelený i neutrální tón pochází ze stupnice `--myrta-*`. Šedá, krémová, zlatá ani jiný odstín se nepřidává; nový tón se doplní jako další krok stupnice myrty.",
+        "section": "colors"
+      },
+      {
+        "name": "The Jen přes proměnné Rule",
+        "body": "Barvy, písmo a mezery se v komponentách používají výhradně přes proměnné v `:root`, a to přes významové tokeny (`--color-pole`, `--color-stuha`, `--color-text-tlumeny`…), ne přes kroky stupnice. Tmavý režim pak funguje sám.",
+        "section": "colors"
+      },
+      {
+        "name": "The Satén v noci Rule",
+        "body": "Při `prefers-color-scheme: dark` se přepínají jen významové tokeny: plocha klesne na myrta-950, pole na myrta-800 a stuhy zůstávají saténové, jen ztlumené na myrta-100 s leskem myrta-200. Stuha nikdy nezčerná.",
+        "section": "colors"
+      },
+      {
+        "name": "The Prostrkané verzálky Rule",
+        "body": "Verzálky se sázejí jen ve velikosti label s prostrkem `--tracking-verzalky` a jen jako popisek, který patří k obsahu (komu stuha patří, kde a kdy se zážitek koná, obor vystavovatele). Nad nadpisem sekce nikdy nestojí.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabulková čísla Rule",
+        "body": "Data, časy a ceny používají `font-variant-numeric: tabular-nums`, aby sloupce programu a ceníku seděly pod sebou.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stejná váha Rule",
+        "body": "Cesta pro snoubence a cesta pro vystavovatele mají vždy stejnou velikost, stejný tvar a stejné umístění vůči ose; žádná nesmí být menší, níž nebo tlumenější.",
+        "section": "layout"
+      },
+      {
+        "name": "The Stín nese rodič Rule",
+        "body": "Prvek ořezaný vlaštovčím ostřihem nikdy nemá vlastní `box-shadow`; stín dostává jeho obal přes `drop-shadow`, aby kopíroval tvar ostřihu.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ostřih místo rohu Rule",
+        "body": "Kde jiný systém zaoblí roh, tady se stuha ostřihne. Nový prvek, který má působit jako stuha, dostane jeden z ostřihů v `:root`, ne `border-radius`.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** brát všechny zelené a neutrální tóny ze stupnice `--myrta-*` a v komponentách používat významové tokeny.",
+      "**Do** dávat stuhám, štítkům a cenám vlaštovčí ostřih z `:root` a stín přes `drop-shadow` na rodiči.",
+      "**Do** držet obě cesty (snoubenci, vystavovatelé) ve stejné váze, tvaru a pozici.",
+      "**Do** označit každý ukázkový údaj viditelně štítkem ukázky nebo poznámkou.",
+      "**Do** vtáhnout obrys zaměření dovnitř prvku ořezaného přes `clip-path`.",
+      "**Do** psát česky, vykat a za jednopísmennými předložkami a spojkami dávat `&nbsp;`."
+    ],
+    "donts": [
+      "**Don't** používat fotku přes celou šířku, patkový nadpis uprostřed ani zlaté linky na krémovém podkladu.",
+      "**Don't** přidávat šedé, krémové nebo zlaté tóny mimo stupnici myrty.",
+      "**Don't** zaoblovat rohy; jediný kruh je perla špendlíku.",
+      "**Don't** vést saténový lesk přes text ani dávat stín přímo prvku s `clip-path`.",
+      "**Don't** stavět nad nadpis sekce verzálkový popisek.",
+      "**Don't** vymýšlet ohlasy, počty vystavovatelů nebo návštěvníků ani superlativy; místo nich zůstává přerušovaný rámeček.",
+      "**Don't** přidávat další vstupní animace; podpisový pohyb je jen jeden a jen jednou."
+    ]
+  }
+}

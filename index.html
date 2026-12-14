@@ -3,12 +3,471 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Název projektu</title>
+  <title>Svatební veletrh Říčany 2027: sobota 13. 3., Kulturní sál</title>
+  <meta name="description" content="Svatební veletrh v Říčanech kousek od Prahy. Šaty, prsteny, dort i místo na obřad za jedno sobotní odpoledne. Vstupenky pro páry, stánky pro svatební dodavatele.">
+  <meta name="theme-color" content="#1f4433">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Svatební veletrh Říčany 2027">
+  <meta property="og:description" content="Sobota 13. 3. 2027, 10–17 h, Kulturní sál Říčany. Místní svatební dodavatelé na jednom místě.">
+  <meta property="og:image" content="img/vyvazek-klopa-1280.webp">
+  <!-- DOPLNIT: kanonická adresa až bude známá doména -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Název projektu</h1>
+  <!-- Sada ikon: tah 1,5 px na mřížce 24 px -->
+  <svg class="ikony" aria-hidden="true" focusable="false">
+    <symbol id="ikona-sipka" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ikona-kalendar" viewBox="0 0 24 24"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="ikona-misto" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="ikona-auto" viewBox="0 0 24 24"><path d="M4 16.5v-4l2-5h12l2 5v4zM4 16.5V19h3v-2.5M17 16.5V19h3v-2.5M4 12.5h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="7.5" cy="14.5" r=".75" fill="currentColor"/><circle cx="16.5" cy="14.5" r=".75" fill="currentColor"/></symbol>
+    <symbol id="ikona-vlak" viewBox="0 0 24 24"><path d="M7 3.5h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2zM5 10.5h14M8.5 17.5 6.5 21M15.5 17.5l2 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8.75" cy="14" r=".75" fill="currentColor"/><circle cx="15.25" cy="14" r=".75" fill="currentColor"/></symbol>
+    <symbol id="ikona-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="ikona-telefon" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <!-- Ratolest myrty pro slovní značku -->
+    <symbol id="myrta" viewBox="0 0 32 32">
+      <path d="M6 29C11 21 16 13 26 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="11.5" cy="23.5" rx="4" ry="1.7" transform="rotate(-10 11.5 23.5)" fill="currentColor"/>
+      <ellipse cx="8.5" cy="19.5" rx="4" ry="1.7" transform="rotate(-85 8.5 19.5)" fill="currentColor"/>
+      <ellipse cx="17" cy="17" rx="4" ry="1.7" transform="rotate(-8 17 17)" fill="currentColor"/>
+      <ellipse cx="13.5" cy="12.5" rx="4" ry="1.7" transform="rotate(-82 13.5 12.5)" fill="currentColor"/>
+      <ellipse cx="22.5" cy="10.5" rx="3.6" ry="1.5" transform="rotate(-5 22.5 10.5)" fill="currentColor"/>
+      <ellipse cx="19.5" cy="6.5" rx="3.6" ry="1.5" transform="rotate(-80 19.5 6.5)" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <a class="preskocit" href="#obsah">Přeskočit na obsah</a>
+
+  <p class="lista">
+    <span>Předprodej vstupenek běží do 28.&nbsp;února.</span>
+    <a class="lista__odkaz" href="#vstupenky">Koupit vstupenku</a>
+  </p>
+
+  <header class="zahlavi">
+    <div class="zahlavi__vnitrek">
+      <a class="znacka" href="#uvod" aria-label="Svatební veletrh Říčany, na začátek stránky">
+        <svg class="znacka__myrta" aria-hidden="true" focusable="false"><use href="#myrta"/></svg>
+        <span class="znacka__nazev">Svatební veletrh</span>
+        <span class="znacka__misto">Říčany 2027</span>
+      </a>
+      <button class="zahlavi__menu-tlacitko" type="button" popovertarget="menu" aria-label="Otevřít menu">
+        <span class="zahlavi__menu-car" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="menu" id="menu" popover aria-label="Hlavní menu">
+        <button class="menu__zavrit" type="button" popovertarget="menu" popovertargetaction="hide">Zavřít</button>
+        <ul class="menu__seznam">
+          <li><a class="menu__odkaz" href="#program">Program</a></li>
+          <li><a class="menu__odkaz" href="#vystavovatele">Vystavovatelé</a></li>
+          <li><a class="menu__odkaz" href="#vstupenky">Vstupenky a cesta</a></li>
+          <li><a class="menu__odkaz" href="#dotazy">Dotazy</a></li>
+          <li><a class="menu__odkaz" href="#pro-vystavovatele">Pro vystavovatele</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <!-- Úvod: dvě stuhy, snoubenci a vystavovatelé, se kříží ve vývazku -->
+    <section class="uvod" id="uvod" aria-labelledby="uvod-nadpis">
+      <div class="uvod__vnitrek">
+        <div class="uvod__text">
+          <h1 class="uvod__nadpis" id="uvod-nadpis">Svatební veletrh Říčany</h1>
+          <p class="uvod__kdy">
+            <span class="uvod__datum">Sobota 13.&nbsp;3.&nbsp;2027</span>
+            <span class="uvod__cas">10–17&nbsp;h, Kulturní sál Říčany</span>
+          </p>
+          <p class="stitek stitek--ukazka">Ukázkové údaje</p>
+          <p class="uvod__perex">Šaty, prsteny, dort i&nbsp;místo na obřad. Místní svatební dodavatelé na jednom místě, za jedno sobotní odpoledne kousek od Prahy.</p>
+        </div>
+
+
+        <div class="stuhy">
+          <a class="stuha stuha--snoubenci" href="#vstupenky">
+            <span class="stuha__komu">Pro snoubence</span>
+            <span class="stuha__akce">Koupit vstupenku <svg class="stuha__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg></span>
+          </a>
+          <a class="stuha stuha--vystavovatele" href="#pro-vystavovatele">
+            <span class="stuha__komu">Pro vystavovatele</span>
+            <span class="stuha__akce">Chci vystavovat <svg class="stuha__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg></span>
+          </a>
+          <!-- Vývazek: mašle, myrta a špendlík v místě, kde se stuhy kříží -->
+          <svg class="vyvazek" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+            <g class="vyvazek__myrta">
+              <path d="M100 82C88 62 78 46 60 30" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M100 80C112 56 126 36 152 12" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+              <ellipse cx="111" cy="66" rx="10" ry="4.2" transform="rotate(-12 111 66)"/>
+              <ellipse cx="100" cy="56" rx="10" ry="4.2" transform="rotate(-88 100 56)"/>
+              <ellipse cx="124" cy="50" rx="10" ry="4.2" transform="rotate(-10 124 50)"/>
+              <ellipse cx="113" cy="39" rx="10" ry="4.2" transform="rotate(-86 113 39)"/>
+              <ellipse cx="138" cy="33" rx="9" ry="3.8" transform="rotate(-8 138 33)"/>
+              <ellipse cx="128" cy="22" rx="9" ry="3.8" transform="rotate(-84 128 22)"/>
+              <ellipse cx="86" cy="56" rx="9" ry="3.8" transform="rotate(-140 86 56)"/>
+              <ellipse cx="80" cy="42" rx="9" ry="3.8" transform="rotate(-48 80 42)"/>
+              <ellipse cx="70" cy="44" rx="8" ry="3.4" transform="rotate(-150 70 44)"/>
+              <ellipse cx="64" cy="32" rx="8" ry="3.4" transform="rotate(-50 64 32)"/>
+            </g>
+            <g class="vyvazek__kvet">
+              <circle cx="153" cy="11" r="7"/>
+              <circle cx="153" cy="11" r="2"/>
+              <circle cx="58" cy="27" r="5.5"/>
+              <circle cx="58" cy="27" r="1.6"/>
+            </g>
+            <defs>
+              <linearGradient id="vyvazek-saten" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="vyvazek__stop-svetly"/>
+                <stop offset="0.4" class="vyvazek__stop-svetly"/>
+                <stop offset="1" class="vyvazek__stop-stin"/>
+              </linearGradient>
+              <linearGradient id="vyvazek-saten-cip" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" class="vyvazek__stop-svetly"/>
+                <stop offset="0.5" class="vyvazek__stop-svetly"/>
+                <stop offset="1" class="vyvazek__stop-stin"/>
+              </linearGradient>
+            </defs>
+            <g class="vyvazek__masle">
+              <path class="vyvazek__cip" d="M92 86L104 90L80 206L72 192L60 198Z"/>
+              <path class="vyvazek__cip" d="M98 90L110 86L150 194L136 190L128 204Z"/>
+              <path class="vyvazek__ocko" d="M100 84C72 46 22 48 28 82C33 110 76 104 100 84Z"/>
+              <path class="vyvazek__ocko" d="M100 84C128 46 178 48 172 82C167 110 124 104 100 84Z"/>
+              <path class="vyvazek__vnitrek" d="M100 84C82 64 56 60 44 72C62 68 84 74 100 84Z"/>
+              <path class="vyvazek__vnitrek" d="M100 84C118 64 144 60 156 72C138 68 116 74 100 84Z"/>
+              <path class="vyvazek__zahyb" d="M96 82C76 64 52 62 40 76M104 82C124 64 148 62 160 76M90 92C70 100 50 98 40 90M110 92C130 100 150 98 160 90" fill="none"/>
+              <rect class="vyvazek__uzel" x="89" y="72" width="22" height="24" rx="5"/>
+            </g>
+            <g class="vyvazek__spendlik">
+              <path d="M58 118L140 46" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="142" cy="44" r="6.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <figure class="uvod__foto">
+          <img src="img/vyvazek-klopa-1280.webp"
+               srcset="img/vyvazek-klopa-640.webp 640w, img/vyvazek-klopa-1280.webp 1280w"
+               sizes="(min-width: 64rem) 30rem, 100vw"
+               width="1280" height="1920"
+               alt="Bílá růže s&nbsp;drobnými kvítky připnutá na klopě tmavého saka na ramínku"
+               fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Co na veletrhu čeká -->
+    <section class="den" id="co-vas-ceka" aria-labelledby="den-nadpis">
+      <div class="obal">
+        <h2 class="nadpis-sekce" id="den-nadpis">Jeden den. Všechno pro vaši svatbu.</h2>
+        <div class="den__mrizka">
+          <article class="zazitek zazitek--velky">
+            <div class="zazitek__obraz">
+              <img class="zazitek__foto" src="img/kytice-bilozelena-1280.webp"
+                   srcset="img/kytice-bilozelena-640.webp 640w, img/kytice-bilozelena-1280.webp 1280w"
+                   sizes="(min-width: 64rem) 44rem, 100vw"
+                   width="1280" height="853" loading="lazy"
+                   alt="Nevěsta drží bílozelenou kytici z&nbsp;růží, eukalyptu a&nbsp;bodláčů">
+              <p class="stitek zazitek__stitek">Celý den, hlavní sál</p>
+            </div>
+            <h3 class="zazitek__nadpis">Veletrh dodavatelů</h3>
+            <p class="zazitek__text">Místní dodavatelé od šatů po místa na obřad. Seznámíte se osobně, ochutnáte a&nbsp;domluvíte se bez spěchu.</p>
+          </article>
+          <article class="zazitek">
+            <div class="zazitek__obraz">
+              <img class="zazitek__foto zazitek__foto--na-vysku" src="img/saty-vyloha-960.webp"
+                   srcset="img/saty-vyloha-640.webp 640w, img/saty-vyloha-960.webp 960w"
+                   sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 100vw"
+                   width="960" height="1440" loading="lazy"
+                   alt="Svatební šaty bez ramínek na figuríně za sklem výlohy salonu">
+              <p class="stitek zazitek__stitek">14:30, pódium</p>
+            </div>
+            <h3 class="zazitek__nadpis">Módní přehlídka</h3>
+            <p class="zazitek__text">Svatební šaty a&nbsp;obleky salonů z&nbsp;Říčan a&nbsp;okolí.</p>
+          </article>
+          <article class="zazitek">
+            <div class="zazitek__obraz">
+              <img class="zazitek__foto zazitek__foto--na-vysku zazitek__foto--dort" src="img/dort-ruze-1280.webp"
+                   srcset="img/dort-ruze-640.webp 640w, img/dort-ruze-1280.webp 1280w"
+                   sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 100vw"
+                   width="1280" height="2276" loading="lazy"
+                   alt="Bílý patrový svatební dort zdobený lososovými růžemi a&nbsp;zelenými lístky">
+              <p class="stitek zazitek__stitek">Celý den, foyer</p>
+            </div>
+            <h3 class="zazitek__nadpis">Ochutnávky a&nbsp;tombola</h3>
+            <p class="zazitek__text">Dorty, víno a&nbsp;káva přímo od vystavovatelů.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program: svislá stuha dne 10:00–17:00 -->
+    <section class="program" id="program" aria-labelledby="program-nadpis">
+      <div class="obal program__vnitrek">
+        <div class="program__uvod">
+          <h2 class="nadpis-sekce" id="program-nadpis">Program dne</h2>
+          <p class="program__perex">Výstava běží celý den. Doprovodný program probíhá na pódiu v&nbsp;hlavním sále.</p>
+          <a class="tlacitko tlacitko--svetle" href="#vstupenky">Koupit vstupenku</a>
+        </div>
+        <ol class="program__seznam">
+          <li class="program__bod">
+            <time class="program__cas" datetime="2027-03-13T10:00">10:00</time>
+            <p class="program__kde">Celý sál</p>
+            <div class="program__co">
+              <h3 class="program__nazev">Otevření veletrhu</h3>
+              <p>Výstava dodavatelů v&nbsp;celém sále.</p>
+            </div>
+          </li>
+          <li class="program__bod">
+            <time class="program__cas" datetime="2027-03-13T11:30">11:30</time>
+            <p class="program__kde">Pódium</p>
+            <div class="program__co">
+              <h3 class="program__nazev">Jak naplánovat svatbu za rok</h3>
+              <p>Přednáška svatební koordinátorky.</p>
+            </div>
+          </li>
+          <li class="program__bod">
+            <time class="program__cas" datetime="2027-03-13T13:00">13:00</time>
+            <p class="program__kde">Pódium</p>
+            <div class="program__co">
+              <h3 class="program__nazev">Svatební účesy a&nbsp;líčení</h3>
+              <p>Ukázky kadeřnic a&nbsp;vizážistek.</p>
+            </div>
+          </li>
+          <li class="program__bod">
+            <time class="program__cas" datetime="2027-03-13T14:30">14:30</time>
+            <p class="program__kde">Pódium</p>
+            <div class="program__co">
+              <h3 class="program__nazev">Módní přehlídka</h3>
+              <p>Svatební šaty a&nbsp;obleky místních salonů.</p>
+            </div>
+          </li>
+          <li class="program__bod">
+            <time class="program__cas" datetime="2027-03-13T16:00">16:00</time>
+            <p class="program__kde">Pódium</p>
+            <div class="program__co">
+              <h3 class="program__nazev">Losování tomboly</h3>
+              <p>Výherci musí být přítomni v&nbsp;sále.</p>
+            </div>
+          </li>
+          <li class="program__bod program__bod--konec">
+            <time class="program__cas" datetime="2027-03-13T17:00">17:00</time>
+            <p class="program__kde">Celý sál</p>
+            <div class="program__co">
+              <h3 class="program__nazev">Konec veletrhu</h3>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Vystavovatelé: filtr bez JavaScriptu (radio + :has) -->
+    <section class="vystavovatele" id="vystavovatele" aria-labelledby="vystavovatele-nadpis">
+      <div class="obal">
+        <div class="vystavovatele__hlava">
+          <h2 class="nadpis-sekce" id="vystavovatele-nadpis">Vystavovatelé</h2>
+          <p>Seznam vystavovatelů průběžně doplňujeme.</p>
+        </div>
+        <fieldset class="filtr">
+          <legend class="filtr__legenda">Zobrazit obor</legend>
+          <label class="filtr__volba"><input class="filtr__vstup" type="radio" name="obor" value="vse" checked><span>Vše</span></label>
+          <label class="filtr__volba"><input class="filtr__vstup" type="radio" name="obor" value="saty"><span>Šaty a&nbsp;obleky</span></label>
+          <label class="filtr__volba"><input class="filtr__vstup" type="radio" name="obor" value="dorty"><span>Dorty</span></label>
+          <label class="filtr__volba"><input class="filtr__vstup" type="radio" name="obor" value="foto"><span>Foto a&nbsp;video</span></label>
+          <label class="filtr__volba"><input class="filtr__vstup" type="radio" name="obor" value="kvetiny"><span>Květiny</span></label>
+          <label class="filtr__volba"><input class="filtr__vstup" type="radio" name="obor" value="mista"><span>Místa na obřad</span></label>
+        </fieldset>
+        <!-- DOPLNIT: skuteční vystavovatelé. Jména níže jsou smyšlená ukázka. -->
+        <ul class="jmenovky" aria-label="Seznam vystavovatelů">
+          <li class="jmenovka" data-obor="saty"><span class="jmenovka__jmeno">Ateliér Bílá</span><span class="jmenovka__obor">Šaty a&nbsp;obleky</span></li>
+          <li class="jmenovka" data-obor="dorty"><span class="jmenovka__jmeno">Dortíky Lenka</span><span class="jmenovka__obor">Dorty</span></li>
+          <li class="jmenovka" data-obor="foto"><span class="jmenovka__jmeno">Foto Kroupa</span><span class="jmenovka__obor">Foto a&nbsp;video</span></li>
+          <li class="jmenovka" data-obor="kvetiny"><span class="jmenovka__jmeno">Květiny u&nbsp;Rybníka</span><span class="jmenovka__obor">Květiny</span></li>
+          <li class="jmenovka" data-obor="mista"><span class="jmenovka__jmeno">Statek Kuří</span><span class="jmenovka__obor">Místa na obřad</span></li>
+          <li class="jmenovka" data-obor="saty"><span class="jmenovka__jmeno">Pánský salon Gent</span><span class="jmenovka__obor">Šaty a&nbsp;obleky</span></li>
+          <li class="jmenovka" data-obor="foto"><span class="jmenovka__jmeno">Studio Světlo</span><span class="jmenovka__obor">Foto a&nbsp;video</span></li>
+          <li class="jmenovka" data-obor="mista"><span class="jmenovka__jmeno">Zámecký park Jažlovice</span><span class="jmenovka__obor">Místa na obřad</span></li>
+        </ul>
+        <p class="poznamka">Jména vystavovatelů jsou zatím ukázková.</p>
+      </div>
+    </section>
+
+    <!-- Ohlasy: jen skutečné, se souhlasem autora. Zatím zástupné rámečky. -->
+    <section class="ohlasy" id="ohlasy" aria-labelledby="ohlasy-nadpis">
+      <div class="obal">
+        <h2 class="nadpis-sekce" id="ohlasy-nadpis">Co říkají vystavovatelé a&nbsp;páry</h2>
+        <ul class="ohlasy__seznam">
+          <!-- DOPLNIT: citace vystavovatele, proč se přihlásil a co od veletrhu čeká -->
+          <li class="ohlas-misto">
+            <p class="ohlas-misto__popis">Místo pro citaci vystavovatele</p>
+            <p class="ohlas-misto__kdo">Jméno, firma</p>
+          </li>
+          <!-- DOPLNIT: citace partnera nebo místa konání -->
+          <li class="ohlas-misto">
+            <p class="ohlas-misto__popis">Místo pro citaci partnera nebo místa konání</p>
+            <p class="ohlas-misto__kdo">Jméno, role</p>
+          </li>
+          <!-- DOPLNIT: po veletrhu ohlas páru -->
+          <li class="ohlas-misto">
+            <p class="ohlas-misto__popis">Po veletrhu: ohlas páru na to, co na akci zařídil</p>
+            <p class="ohlas-misto__kdo">Křestní jména páru</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Vstupenky a cesta -->
+    <section class="navsteva" id="vstupenky" aria-labelledby="navsteva-nadpis">
+      <div class="obal navsteva__vnitrek">
+        <div class="navsteva__info">
+          <h2 class="nadpis-sekce" id="navsteva-nadpis">Navštivte veletrh</h2>
+          <dl class="fakta">
+            <div class="fakta__radek">
+              <dt><svg class="ikona" aria-hidden="true" focusable="false"><use href="#ikona-kalendar"/></svg>Kdy</dt>
+              <dd>Sobota 13.&nbsp;3.&nbsp;2027, 10:00–17:00</dd>
+            </div>
+            <div class="fakta__radek">
+              <dt><svg class="ikona" aria-hidden="true" focusable="false"><use href="#ikona-misto"/></svg>Kde</dt>
+              <dd>Kulturní sál, Masarykovo náměstí, Říčany</dd>
+            </div>
+            <div class="fakta__radek">
+              <dt><svg class="ikona" aria-hidden="true" focusable="false"><use href="#ikona-auto"/></svg>Autem</dt>
+              <dd>20 minut z&nbsp;Prahy po D1, parkování zdarma</dd>
+            </div>
+            <div class="fakta__radek">
+              <dt><svg class="ikona" aria-hidden="true" focusable="false"><use href="#ikona-vlak"/></svg>Vlakem</dt>
+              <dd>Linka S9 z&nbsp;Prahy hlavního nádraží</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="cenik">
+          <div class="cenik__hlava">
+            <h3 class="cenik__nadpis">Vstupenky</h3>
+            <p class="stitek stitek--ukazka">Ukázkové ceny</p>
+          </div>
+          <ul class="cenik__seznam">
+            <li class="cenova-stuha"><span class="cenova-stuha__cena">150&nbsp;Kč</span><span class="cenova-stuha__pro">1&nbsp;osoba</span></li>
+            <li class="cenova-stuha"><span class="cenova-stuha__cena">250&nbsp;Kč</span><span class="cenova-stuha__pro">pár</span></li>
+            <li class="cenova-stuha"><span class="cenova-stuha__cena">0&nbsp;Kč</span><span class="cenova-stuha__pro">děti do 12&nbsp;let</span></li>
+          </ul>
+          <!-- DOPLNIT: odkaz na externího prodejce vstupenek (jediné místo, kde se mění) -->
+          <a class="tlacitko tlacitko--svetle" href="https://example.com/vstupenky" target="_blank" rel="noopener">
+            Koupit vstupenku online
+            <svg class="tlacitko__ikona" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg>
+          </a>
+          <p class="cenik__poznamka">Vstupenky prodáváme online přes externího prodejce, odkaz se otevře v&nbsp;novém okně. Na místě bude také pokladna.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Časté dotazy -->
+    <section class="dotazy" id="dotazy" aria-labelledby="dotazy-nadpis">
+      <div class="obal dotazy__vnitrek">
+        <div>
+          <h2 class="nadpis-sekce" id="dotazy-nadpis">Časté dotazy</h2>
+          <p>Nenašli jste odpověď? Napište na <a href="mailto:info@svatebniveletrh-ricany.cz">info@svatebniveletrh-ricany.cz</a>.</p>
+        </div>
+        <div class="dotazy__seznam">
+          <details class="dotaz">
+            <summary class="dotaz__otazka">Musím si vstupenku koupit předem?</summary>
+            <p class="dotaz__odpoved">Nemusíte, na místě bude pokladna.</p>
+          </details>
+          <details class="dotaz">
+            <summary class="dotaz__otazka">Můžu vzít rodiče nebo svědky?</summary>
+            <p class="dotaz__odpoved">Ano. Vstupenka pro pár platí pro dva, další doprovod si koupí vlastní vstupenku.</p>
+          </details>
+          <details class="dotaz">
+            <summary class="dotaz__otazka">Je na místě občerstvení?</summary>
+            <p class="dotaz__odpoved">Ano, kavárna v&nbsp;sále a&nbsp;ochutnávky u&nbsp;vystavovatelů.</p>
+          </details>
+          <details class="dotaz">
+            <summary class="dotaz__otazka">Smím vzít děti?</summary>
+            <p class="dotaz__odpoved">Děti do 12&nbsp;let mají vstup zdarma.</p>
+          </details>
+          <details class="dotaz">
+            <summary class="dotaz__otazka">Bude se na akci fotit?</summary>
+            <p class="dotaz__odpoved">Ano, pro web a&nbsp;sociální sítě veletrhu. Pokud nechcete být na fotkách, řekněte to prosím fotografovi.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pro vystavovatele: druhá stuha -->
+    <section class="vystavujte" id="pro-vystavovatele" aria-labelledby="vystavujte-nadpis">
+      <div class="obal vystavujte__vnitrek">
+        <figure class="vystavujte__foto">
+          <img src="img/saty-raminko-1280.webp"
+               srcset="img/saty-raminko-640.webp 640w, img/saty-raminko-1280.webp 1280w"
+               sizes="(min-width: 64rem) 28rem, 100vw"
+               width="1280" height="1920" loading="lazy"
+               alt="Krajkové svatební šaty na dřevěném ramínku zavěšené na kovaném zábradlí">
+        </figure>
+        <div class="vystavujte__text">
+          <h2 class="nadpis-sekce" id="vystavujte-nadpis">Vystavujte s&nbsp;námi</h2>
+          <p class="vystavujte__perex">Setkejte se osobně s&nbsp;páry, které svatbu teprve plánují.</p>
+          <ul class="vystavujte__vyhody">
+            <li>Propagace na webu a&nbsp;sociálních sítích veletrhu</li>
+            <li>Stánek 2&nbsp;×&nbsp;2&nbsp;m, stůl, dvě židle a&nbsp;elektřina v&nbsp;ceně</li>
+            <li>Přihlášky přijímáme do 31.&nbsp;ledna</li>
+          </ul>
+          <div class="vystavujte__cena">
+            <p class="cenova-stuha"><span class="cenova-stuha__cena">od 2&nbsp;900&nbsp;Kč</span><span class="cenova-stuha__pro">stánek</span></p>
+            <p class="stitek stitek--ukazka">Ukázková cena</p>
+          </div>
+          <!-- DOPLNIT: ceník a přihláška (e-mail, formulář nebo PDF) -->
+          <a class="tlacitko tlacitko--svetle" href="mailto:info@svatebniveletrh-ricany.cz?subject=Ceník%20a%20přihláška%20vystavovatele">
+            Ceník a&nbsp;přihláška
+            <svg class="tlacitko__ikona" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checklist zdarma -->
+    <section class="checklist" id="checklist" aria-labelledby="checklist-nadpis">
+      <div class="obal checklist__vnitrek">
+        <div>
+          <h2 class="nadpis-sekce" id="checklist-nadpis">Svatební checklist zdarma</h2>
+          <p>Co zařídit rok, půl roku a&nbsp;měsíc před svatbou. Pošleme ho e-mailem spolu s&nbsp;novinkami o&nbsp;veletrhu.</p>
+        </div>
+        <!-- DOPLNIT: action = adresa skriptu pro odesílání pošty na webhostingu. Dokud je prázdný, formulář nic neodešle. -->
+        <form class="formular" action="" method="post" data-napojeno="ne">
+          <div class="pole">
+            <label class="pole__popisek" for="checklist-email">Váš e-mail</label>
+            <div class="pole__radek">
+              <input class="pole__vstup" id="checklist-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="checklist-email-chyba checklist-poznamka">
+              <button class="tlacitko" type="submit">Poslat checklist</button>
+            </div>
+            <p class="pole__chyba" id="checklist-email-chyba" aria-live="polite"></p>
+          </div>
+          <p class="formular__poznamka" id="checklist-poznamka">Odhlásit se můžete jedním klikem v&nbsp;každém e-mailu.</p>
+          <p class="formular__stav" role="status"></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="paticka">
+    <div class="obal paticka__vnitrek">
+      <div class="paticka__znacka">
+        <svg class="znacka__myrta" aria-hidden="true" focusable="false"><use href="#myrta"/></svg>
+        <p class="paticka__nazev">Svatební veletrh Říčany</p>
+        <!-- DOPLNIT: pořadatel a IČO -->
+        <p>Pořadatel: doplníme</p>
+      </div>
+      <div>
+        <h2 class="paticka__nadpis">Kontakt</h2>
+        <ul class="paticka__seznam">
+          <li><svg class="ikona" aria-hidden="true" focusable="false"><use href="#ikona-mail"/></svg><a href="mailto:info@svatebniveletrh-ricany.cz">info@svatebniveletrh-ricany.cz</a></li>
+          <li><svg class="ikona" aria-hidden="true" focusable="false"><use href="#ikona-telefon"/></svg><a href="tel:+420555123456">+420 555 123 456</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="paticka__nadpis">Místo konání</h2>
+        <p>Kulturní sál<br>Masarykovo náměstí, Říčany</p>
+      </div>
+      <!-- DOPLNIT: odkazy na Instagram, Facebook a stránky Ochrana osobních údajů, Cookies, Podmínky pro vystavovatele -->
+      <p class="paticka__ukazka">Všechny údaje o&nbsp;akci (datum, místo, program, ceny, kontakty a&nbsp;vystavovatelé) jsou zatím ukázkové. Fotografie: Unsplash.</p>
+    </div>
+  </footer>
 </body>
 </html>
