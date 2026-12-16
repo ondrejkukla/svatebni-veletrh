@@ -1,9 +1,18 @@
 {
   "detector": {
-    "ignoreRules": [],
-    "ignoreFiles": [
-      "index_example.html"
+    "ignoreRules": [
+      "cream-palette"
     ],
-    "ignoreValues": []
+    "ignoreFiles": [
+      "index_example.html",
+      "rozcestnik-hero.html"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-14T19:51:50.766Z"
+      }
+    ]
   }
 }

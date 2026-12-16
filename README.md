@@ -21,9 +21,9 @@ Bez serveru (otevřením `index.html` přímo ze složky) se nemusí správně n
 | Soubor / složka | Obsah |
 |---|---|
 | `index.html` | celá stránka: úvod, program, vystavovatelé, ohlasy, vstupenky a cesta, dotazy, pro vystavovatele, checklist, patička |
-| `css/style.css` | styly. Barvy, písma a mezery jsou jen v proměnných v `:root`, tmavý režim přes `prefers-color-scheme` |
+| `css/style.css` | styly. Barvy, písma a mezery jsou jen v proměnných v `:root`. Web je vždy světlý (`color-scheme: light`), tmavý režim záměrně nemá |
 | `js/main.js` | zavření mobilního menu po kliknutí na odkaz a české chybové hlášky formuláře. Bez JS web funguje také |
-| `fonts/` | písmo Bricolage Grotesque (WOFF2, latinka i české znaky) a jeho licence `OFL.txt` |
+| `fonts/` | písma Newsreader (nadpisy) a Instrument Sans (text), WOFF2 s latinkou i českými znaky, a jejich licence `OFL-*.txt` |
 | `img/` | zástupné fotky (WebP), favicon a `zdroje.md` s autory a licencí |
 | `PRODUCT.md` | produktový kontext: pro koho web je, co má dělat, co je potvrzené |
 | `DESIGN.md` | vizuální systém webu (barvy, písmo, komponenty) |
@@ -51,7 +51,7 @@ grep -rn "DOPLNIT" index.html js/
 
 ## Licence podkladů
 
-- Písmo **Bricolage Grotesque**: SIL Open Font License 1.1 (`fonts/OFL.txt`). Je hostované lokálně, nic se nenačítá z Google Fonts.
+- Písma **Newsreader** a **Instrument Sans**: SIL Open Font License 1.1 (`fonts/OFL-newsreader.txt`, `fonts/OFL-instrument-sans.txt`). Jsou hostovaná lokálně, nic se nenačítá z Google Fonts.
 - **Fotografie:** Unsplash License, autoři v `img/zdroje.md`.
 
 ## Hosting a nasazení

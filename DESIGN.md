@@ -1,310 +1,311 @@
 ---
 name: Svatební veletrh Říčany
-description: Vývazky. Saténově bílé stuhy s vlaštovčím ostřihem, myrta a špendlík na myrtově zeleném poli.
+description: Vždy světlá svatební stránka podle předlohy. Slonovina a krém nesou plochy, len linky, inkoust text i tlačítka, zlatá jen jako nit a myrtová zeleň jen v monogramu.
 colors:
-  myrta-950: "#0b1812"
-  myrta-900: "#11241a"
-  myrta-800: "#173326"
-  myrta-700: "#1f4433"
-  myrta-600: "#2c5843"
-  myrta-500: "#4a7560"
-  myrta-300: "#a3bbad"
-  myrta-200: "#c9d7ce"
-  myrta-100: "#e4ece6"
-  myrta-50: "#f4f7f4"
-  saten: "#fdfdfb"
-  saten-lesk: "#e3e9e4"
-  saten-hrana: "#cdd8d0"
-  chyba: "#a3202f"
-  chyba-tmavy-rezim: "#ff9aa4"
+  inkoust: "#1f1d1a"
+  inkoust-hover: "#464441"
+  zlato: "#b08a3e"
+  myrta: "#3f5145"
+  bila: "#ffffff"
+  slonovina: "#faf7f1"
+  krem: "#f1ebdf"
+  len: "#e3d9c6"
+  len-tmavy: "#cfc3ab"
+  hneda-linka: "#8f8572"
+  grafit: "#6a645b"
+  grafit-tmavy: "#575148"
+  color-chyba: "#a3202f"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(3rem, 1.6rem + 5.2vw, 5.25rem)"
-    fontWeight: 800
-    lineHeight: 0.94
-    letterSpacing: "-0.035em"
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "clamp(3rem, 1.7rem + 5.4vw, 5.5rem)"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem)"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.025em"
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.015em"
   title:
-    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
     fontSize: "1.625rem"
-    fontWeight: 800
+    fontWeight: 500
     lineHeight: 1.1
     letterSpacing: "-0.015em"
-  title-sm:
-    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
+  body-large:
+    fontFamily: "Instrument Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 750
-    lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    fontWeight: 400
+    lineHeight: 1.55
   body:
-    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Instrument Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
-  body-sm:
-    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
+  body-small:
+    fontFamily: "Instrument Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.55
   label:
-    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Instrument Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "0.75rem"
-    fontWeight: 650
-    lineHeight: 1.55
+    fontWeight: 600
+    lineHeight: 1.4
     letterSpacing: "0.14em"
 rounded:
   none: "0"
-  perla: "50%"
+  kruh: "50%"
 spacing:
-  3xs: "0.25rem"
-  2xs: "0.5rem"
-  xs: "0.75rem"
-  s: "1rem"
-  m: "1.5rem"
-  l: "2rem"
-  xl: "3rem"
-  2xl: "4.5rem"
-  3xl: "7rem"
-  sekce: "clamp(4rem, 2.5rem + 5vw, 7.5rem)"
+  space-3xs: "0.25rem"
+  space-2xs: "0.5rem"
+  space-xs: "0.75rem"
+  space-s: "1rem"
+  space-m: "1.5rem"
+  space-l: "2rem"
+  space-xl: "3rem"
+  space-2xl: "4.5rem"
+  sekce-odsazeni: "clamp(4rem, 2.5rem + 5vw, 7.5rem)"
+  obal-max: "75rem"
+  vyska-zahlavi: "4.5rem"
+  nad-uvodem: "7.75rem (mobil), 6.5rem (od 48rem)"
 components:
   tlacitko:
-    backgroundColor: "{colors.myrta-700}"
-    textColor: "{colors.saten}"
-    typography: "{typography.body}"
+    backgroundColor: "{colors.inkoust}"
+    textColor: "{colors.slonovina}"
     rounded: "{rounded.none}"
     padding: "0.75rem 1.5rem"
     height: "3rem"
   tlacitko-hover:
-    backgroundColor: "{colors.myrta-600}"
-  tlacitko-svetle:
-    backgroundColor: "{colors.saten}"
-    textColor: "{colors.myrta-900}"
-    rounded: "{rounded.none}"
-    padding: "0.75rem 1.5rem"
-    height: "3rem"
-  tlacitko-svetle-hover:
-    backgroundColor: "{colors.saten-lesk}"
-  stuha:
-    backgroundColor: "{colors.saten}"
-    textColor: "{colors.myrta-900}"
-    typography: "{typography.title-sm}"
-    rounded: "{rounded.none}"
-    padding: "0.75rem 7rem 0.75rem 2.5rem"
+    backgroundColor: "{colors.inkoust-hover}"
+    textColor: "{colors.slonovina}"
+  lista:
+    backgroundColor: "{colors.inkoust}"
+    textColor: "{colors.slonovina}"
+    typography: "{typography.body-small}"
+  zahlavi:
+    backgroundColor: "{colors.slonovina}"
+    textColor: "{colors.inkoust}"
     height: "4.5rem"
-  stitek:
-    backgroundColor: "{colors.myrta-700}"
-    textColor: "{colors.saten}"
-    typography: "{typography.label}"
+  uvod:
+    backgroundColor: "{colors.krem}"
+    textColor: "{colors.inkoust}"
+  cesta:
+    backgroundColor: "{colors.slonovina}"
+    textColor: "{colors.inkoust}"
     rounded: "{rounded.none}"
+    padding: "1rem 1.5rem"
+  rozcestnik-nebo:
+    backgroundColor: "{colors.slonovina}"
+    textColor: "{colors.grafit}"
+    rounded: "{rounded.kruh}"
+    size: "3.5rem"
+  stitek:
+    backgroundColor: "{colors.krem}"
+    textColor: "{colors.inkoust}"
+    typography: "{typography.label}"
     padding: "0.5rem 1.625rem 0.5rem 1rem"
   stitek-ukazka:
-    backgroundColor: "{colors.saten}"
-    textColor: "{colors.myrta-900}"
-    typography: "{typography.label}"
-    padding: "0.5rem 1.625rem 0.5rem 1rem"
-  cenova-stuha:
-    backgroundColor: "{colors.saten}"
-    textColor: "{colors.myrta-900}"
-    typography: "{typography.title}"
-    rounded: "{rounded.none}"
-    padding: "0.75rem 3rem 0.75rem 1.5rem"
+    backgroundColor: "{colors.len}"
+    textColor: "{colors.inkoust}"
   filtr-volba:
-    backgroundColor: "{colors.myrta-100}"
-    textColor: "{colors.myrta-950}"
-    typography: "{typography.body-sm}"
+    backgroundColor: "{colors.krem}"
+    textColor: "{colors.inkoust}"
     padding: "0.5rem 1.625rem 0.5rem 1rem"
-  filtr-volba-zvolena:
-    backgroundColor: "{colors.myrta-700}"
-    textColor: "{colors.saten}"
-  jmenovka:
-    backgroundColor: "{colors.saten}"
-    textColor: "{colors.myrta-950}"
-    typography: "{typography.title-sm}"
-    rounded: "{rounded.none}"
-    padding: "3rem 0.75rem 1.5rem"
-    height: "7.5rem"
+  filtr-volba-hover:
+    backgroundColor: "{colors.len}"
+  filtr-volba-vybrana:
+    backgroundColor: "{colors.inkoust}"
+    textColor: "{colors.slonovina}"
   pole-vstup:
-    backgroundColor: "{colors.saten}"
-    textColor: "{colors.myrta-950}"
-    typography: "{typography.body}"
+    backgroundColor: "{colors.bila}"
+    textColor: "{colors.inkoust}"
     rounded: "{rounded.none}"
     padding: "0.75rem 1rem"
     height: "3rem"
-  ohlas-misto:
-    textColor: "{colors.myrta-600}"
-    typography: "{typography.title-sm}"
+  cenova-stuha:
+    backgroundColor: "{colors.bila}"
+    textColor: "{colors.inkoust}"
+    padding: "0.75rem 3rem 0.75rem 1.5rem"
+  jmenovka:
+    backgroundColor: "{colors.bila}"
+    textColor: "{colors.inkoust}"
     rounded: "{rounded.none}"
-    padding: "1.5rem"
-    height: "11rem"
+    padding: "3rem 0.75rem 1.5rem"
 ---
 
 # Design System: Svatební veletrh Říčany
 
 ## Overview
 
-**Creative North Star: "Vývazky"**
+**Creative North Star: „Slonovinové pozvánky“**
 
-Veletrh je místo, kde se potkávají dvě stuhy: snoubenci a vystavovatelé. Celý systém stojí na jednom předmětu, svatebním vývazku: saténově bílé stuhy s vlaštovčím ostřihem, ratolest myrty kreslená linkou a špendlík s perlovou hlavičkou, to vše na myrtově zelené ploše. Velká pole (úvod, program, pro vystavovatele, ceník, patička) jsou sytě myrtová, světlé sekce leží na téměř bílé myrtové ploše a obsah i akce nesou stuhy.
+Stránka se chová jako tištěná svatební tiskovina: slonovinový a krémový papír, patkové nadpisy, inkoustový text a tenká zlatá nit, která se objeví jen tam, kde by ji grafik na pozvánce vytiskl ražbou. Je klidná, elegantní a konzervativní; nic nebliká, nic se neodráží a jediný pohyb v úvodu je mírné roztažení poloviny rozcestníku pod myší.
 
-Hustota je střední a čtivá: velké sekce s velkorysým odsazením, uvnitř přísné mřížky (program jako tabulka s pevnými sloupci, fakta jako dvousloupcový seznam). Hrany jsou ostré, jediné zaoblení má perla špendlíku. Saténový lesk je jemný, vždy jako vodorovný pruh v gradientu, nikdy jako odlesk přes text. Stíny jsou měkké, padají dolů a mají odsazení, jako by stuha ležela kousek nad podkladem.
+Plochy střídají slonovinu (základ) a krém (úvod, pásy programu, ceníku a pro vystavovatele), patička leží na lnu. Úvod má teplý krémový podklad, aby nesplýval se slonovinovou stránkou; slonovinový úvod uživateli připadal prázdný. Hloubku nesou jen předměty, které ji mají i ve skutečnosti: fotka s bílým okrajem jako fotografie na stole, jmenovka jako stolní místenka, stuha s cenou a špendlík v ose programu. Všechno ostatní je ploché a s ostrými hranami.
 
-Svět výslovně odmítá typický svatební web: fotku přes celou šířku, patkový nadpis uprostřed a zlaté linky na krémovém podkladu.
+Web je vždy světlý. Tmavou verzi uživatel odmítl: na počítači s tmavým režimem systému působila jako černé pozadí. Odmítnutá je také varianta rozcestníku se scénou, velkými slovy v pozadí a rozbalovacím popisem, a dřívější schéma s myrtovou lištou, myrtovými tlačítky a šalvějovou polovinou.
 
 **Key Characteristics:**
-- Jedna barevná stupnice (myrta) pro zelená pole i všechny neutrální tóny; satén jako jediný protipól.
-- Vlaštovčí ostřih jako podpis tvaru: stuhy, štítky, cenové stuhy, volby filtru, odrážky.
-- Jedna groteska s charakterem (Bricolage Grotesque) v těžkých řezech pro nadpisy, prostrkané verzálky pro popisky na stuhách.
-- Ostré hrany, měkký stín s odsazením, jemný saténový lesk.
-- Jeden orchestrovaný vstup při načtení, jinak klid.
+- Vždy světlý web (`color-scheme: light`), bez tmavého režimu.
+- Slonovina a krém nesou plochy, len kreslí linky, inkoust nese text i všechny akce.
+- Zlatá jen jako nit a drobnosti, myrtová zeleň jen v monogramu.
+- Newsreader na nadpisy, Instrument Sans na text.
+- Ostré hrany, kruh jen pro kroužek „nebo“ a hlavičku špendlíku.
+- Motiv stuhy s ostřihem vpravo u štítků, filtrů, cen a odrážek.
+- Přichycené záhlaví, krémový úvod a v něm rozcestník ze dvou slonovinových polovin.
 
 ## Colors
 
-Myrtová zeleň od nejhlubší po vybledlou a k ní saténová bílá; mimo tuto stupnici je jen chybová červená.
+Teplá papírová paleta bez sytých barev: tři světlé plochy, dva odstíny lnu, inkoust a jediná kovová ozdoba.
 
 ### Primary
-- **Myrtová zeleň** (myrta-700): barva velkých polí (úvod, program, ceník, pro vystavovatele) a hlavní akce na světlé ploše (tlačítko, zvolená volba filtru, štítek). V CSS jako `--color-pole` a `--color-akce`.
-- **Hluboká myrta** (myrta-900): oznamovací lišta a patička (`--color-pole-hluboke`), text na stuhách (`--color-stuha-text`), obrysy kresby vývazku a perly špendlíku.
+- **Inkoust** (`--inkoust`): text, tlačítka, vybraná volba filtru, oznamovací lišta, obrys zaměření a výběr textu. Přes význam `--color-akce`, `--color-text`, `--color-lista`, `--color-focus`.
+- **Inkoust po najetí** (`--inkoust-hover`): jediný stav najetí u tlačítek (`--color-akce-hover`).
 
 ### Secondary
-- **Satén** (saten): plocha stuh, štítku s ukázkovými údaji, karet a polí formuláře; text na zelených polích (`--color-pole-text`).
-- **Saténový lesk** (saten-lesk): středový pruh gradientu stuhy, hover světlého tlačítka, uzel mašle.
-- **Tkaná hrana** (saten-hrana): tenké linky tkaného okraje uvnitř stuhy, obrys a vnitřky oček mašle, jehla špendlíku v programu.
+- **Zlatá nit** (`--zlato`, význam `--color-ozdoba`): spodní linka oznamovací lišty, podtržení odkazů rozcestníku, obrys kroužku „nebo“, obrys hlavičky špendlíku v programu a odrážky ve tvaru stuhy. Nikdy plocha, text ani tlačítko.
+
+### Tertiary
+- **Myrta** (`--myrta`, význam `--color-monogram`): jen ratolest ve slovní značce a favicon.
 
 ### Neutral
-- **Vybledlá myrta** (myrta-50): základní plocha stránky ve světlém režimu (`--color-plocha`).
-- **Tónovaná myrta** (myrta-100): tónovaná sekce (ohlasy), stav formuláře, nezvolené volby filtru (`--color-plocha-tonovana`); v tmavém režimu plocha stuh.
-- **Myrtová linka** (myrta-200): dělicí linky a rámečky na světlé ploše (`--color-linka`).
-- **Šalvějová myrta** (myrta-300): tlumený text na zelených polích (`--color-pole-text-tlumeny`), tlumený text v tmavém režimu.
-- **Střední myrta** (myrta-500): výrazná linka (`--color-linka-vyrazna`): rámeček pole formuláře, přerušovaný rámeček ohlasů, přehyb jmenovky; listy myrty ve vývazku.
-- **Tlumená myrta** (myrta-600): tlumený text na světlé ploše a na stuhách, linky na zelených polích, hover hlavního tlačítka.
-- **Nejhlubší myrta** (myrta-950): hlavní text ve světlém režimu, plocha stránky v tmavém režimu.
-- **Chybová červená** (chyba, v tmavém režimu chyba-tmavy-rezim): jen rámeček a hláška nevalidního pole.
+- **Bílá** (`--bila`, `--color-karta`, `--color-stuha`): okraj fotek, jmenovky, cenové stuhy, vstupní pole, hlavička špendlíku.
+- **Slonovina** (`--slonovina`, `--color-plocha`, `--color-cesta`, `--color-akce-text`, `--color-lista-text`): základní plocha stránky, záhlaví, obě poloviny rozcestníku, výplň kroužku „nebo“ a text na inkoustu.
+- **Krém** (`--krem`, `--color-uvod`, `--color-plocha-tonovana`, `--color-pole`): podklad úvodu, tónované pásy sekcí, štítky a nevybrané volby filtru.
+- **Len** (`--len`, `--color-linka`, `--color-pole-hluboke`, `--color-stitek`): tenké linky na slonovině, plocha patičky, štítek s ukázkovými údaji, volba filtru po najetí.
+- **Tmavý len** (`--len-tmavy`, `--color-pole-linka`): linky na krémových plochách, šev mezi polovinami rozcestníku.
+- **Hnědá linka** (`--hneda-linka`, `--color-linka-vyrazna`): rámeček tlačítka menu, vstupního pole a stavové zprávy, přerušovaná linka jmenovky a rámečku ohlasu, posuvník.
+- **Grafit** (`--grafit`, `--color-text-tlumeny`): tlumený text, perexy, popisky.
+- **Tmavý grafit** (`--grafit-tmavy`, `--color-pole-text-tlumeny`): tlumený text na krému a lnu, kde by grafit ztrácel kontrast.
+- **Chyba** (`--color-chyba`): rámeček neplatného pole a text chybové hlášky.
 
 ### Named Rules
-**The Jedna stupnice Rule.** Každý zelený i neutrální tón pochází ze stupnice `--myrta-*`. Šedá, krémová, zlatá ani jiný odstín se nepřidává; nový tón se doplní jako další krok stupnice myrty.
+**The Vždy světlý Rule.** Web má `color-scheme: light` a žádný tmavý režim, žádné `prefers-color-scheme: dark` ani tmavé tokeny. Uživatel tmavou verzi odmítl: na počítači s tmavým systémem působila jako černé pozadí.
 
-**The Jen přes proměnné Rule.** Barvy, písmo a mezery se v komponentách používají výhradně přes proměnné v `:root`, a to přes významové tokeny (`--color-pole`, `--color-stuha`, `--color-text-tlumeny`…), ne přes kroky stupnice. Tmavý režim pak funguje sám.
+**The Zlatá nit Rule.** Zlatá (`--color-ozdoba`) je jen linka do 2 px nebo drobnost menší než 1 rem. Kde by zlatá vyplnila plochu nebo nesla text, patří tam inkoust.
 
-**The Satén v noci Rule.** Při `prefers-color-scheme: dark` se přepínají jen významové tokeny: plocha klesne na myrta-950, pole na myrta-800 a stuhy zůstávají saténové, jen ztlumené na myrta-100 s leskem myrta-200. Stuha nikdy nezčerná.
+**The Myrtový monogram Rule.** Myrtová zeleň (`--color-monogram`) žije jen v ratolesti značky a ve faviconu. Žádné zelené plochy, tlačítka ani linky.
+
+**The Uzavřená sada Rule.** Mimo tokeny v `:root` žádné další odstíny. Každá barva v CSS jde přes významový token `--color-*`.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque (variabilní 200–800, lokálně ve `fonts/`, OFL), záloha system-ui
-**Body Font:** Bricolage Grotesque, stejná rodina
+**Display Font:** Newsreader (s Georgia, Times New Roman, serif)
+**Body Font:** Instrument Sans (s system-ui, -apple-system, Segoe UI, sans-serif)
 
-**Character:** Groteska s charakterem a optickými velikostmi: v těžkých řezech (750–800) se staženým prostrkem je sebevědomá a trochu ručně řezaná, v základním řezu klidná a čtivá. Jedna rodina pro všechno; kontrast nesou váha a velikost, ne druhé písmo.
+**Character:** Vzpřímený patkový Newsreader v lehké váze 400–500 dává nadpisům tichou eleganci tiskoviny, Instrument Sans drží text, popisky a ovládání střízlivé a čitelné. Obě písma jsou variabilní a hostovaná lokálně. Instrument Sans je vědomá volba uživatele, výjimka detektoru overused-font je záměrná.
 
 ### Hierarchy
-- **Display** (800, plynule 3 až 5,25 rem, řádkování 0.94, prostrk −0.035em): jen `h1` v úvodu.
-- **Headline** (800, plynule 2,125 až 3,25 rem, 1.02, −0.025em): nadpisy sekcí; velký zážitek.
-- **Title** (800, 1.625rem, 1.1): nadpisy zážitků, ceníku, časy programu, ceny na cenových stuhách, datum v úvodu (750), odkazy v mobilním menu.
-- **Title-sm** (700–750, 1.25rem): akce na stuze, otázky v dotazech, jména na jmenovkách, názvy bodů programu.
-- **Body** (400, 1.0625rem, 1.55): běžný text, míra nejvýš 62ch (`--mira-textu`), perexy 34–48ch.
-- **Body-sm** (400–650, 0.9375rem): poznámky, popisky polí, volby filtru, položky menu na počítači.
-- **Label** (650, 0.75rem, prostrk 0.14em, verzálky): popisek na stuze („Pro snoubence“), štítky, obor na jmenovce, místo v programu, legenda filtru, nadpisy v patičce.
+- **Display** (400, `--text-2xl`, 0.98, −0.02 em): jen h1 v úvodu.
+- **Headline** (400, `--text-xl`, 1.04, `--tracking-nadpis`): nadpisy sekcí; velký zážitek v sekci „Co vás čeká“.
+- **Title** (400–500, `--text-l`, 1.1): názvy polovin rozcestníku, zážitků, ceníku, datum v úvodu, časy programu a ceny. Číslice `lining-nums`, u časů a cen i `tabular-nums`.
+- **Body large** (400–600, `--text-m`): perex pro vystavovatele, otázky v dotazech, jména na jmenovkách (Newsreader 500), název značky.
+- **Body** (400, `--text-base`, 1.55): běžný text, šířka nejvýše `--mira-textu` (62ch), perexy 36–48ch.
+- **Body small** (`--text-s`): poznámky, menu na počítači, popisky polí, ceny „pro koho“.
+- **Label** (600–650, `--text-2xs`, `--tracking-verzalky`, verzálky): štítky, místo ve značce, místo v programu, obor na jmenovce, legenda filtru, nadpisy v patičce.
 
 ### Named Rules
-**The Prostrkané verzálky Rule.** Verzálky se sázejí jen ve velikosti label s prostrkem `--tracking-verzalky` a jen jako popisek, který patří k obsahu (komu stuha patří, kde a kdy se zážitek koná, obor vystavovatele). Nad nadpisem sekce nikdy nestojí.
+**The Vzpřímený Newsreader Rule.** Nadpisy jsou vždy Newsreader v řezu normal, váha 400–500. Žádná kurzíva a žádné tučné patkové nadpisy.
 
-**The Tabulková čísla Rule.** Data, časy a ceny používají `font-variant-numeric: tabular-nums`, aby sloupce programu a ceníku seděly pod sebou.
+**The Verzálky jen v drobném Rule.** Verzálky s prostrkáním 0,14 em jen ve velikosti `--text-2xs` u metadat (místo, čas, obor, popisek). Nadpisy a text verzálkami nikdy.
 
 ## Layout
 
-Mobile-first, obsah v obalu široký nejvýš 75rem s okrajem 1.125rem, od 48rem 2rem, od 64rem 4rem. Sekce mají svislé odsazení `--sekce-odsazeni` a střídají světlou plochu se zelenými poli; dvě zelené sekce za sebou nestojí bez důvodu. Mezery jdou po stupnici 3xs až 3xl (0.25 až 7rem).
+Obsah sedí v obalu `--obal-max` (75 rem) s bočním okrajem `--obal-okraj`, který roste 1,125 → 2 → 4 rem na zlomech 48 rem a 64 rem. CSS je mobile-first; na mobilu je vše v jednom sloupci, na 64 rem se sekce dělí asymetricky (4/8, 7/5, 5/7 z dvanácti dílů). Sekce mají svislé odsazení `--sekce-odsazeni` a střídají slonovinu s krémovými pásy.
 
-Na počítači (od 64rem) jsou rozvržení asymetrická: úvod na dvanáctisloupcové mřížce (text sloupce 1–7, fotka v saténovém rámu 9–12), program a dotazy 4 : 8 s lepivým úvodem sekce, návštěva 7 : 5, vystavovatelé 5 : 7, zážitky 1.7 : 1 : 1. Jmenovky se skládají v automatické mřížce (min. 9.5rem, od 48rem 14rem).
+Záhlaví je přichycené (`position: sticky`, `top: 0`, `z-index: 5`), oznamovací lišta nad ním při posouvání odjede. Výška záhlaví `--vyska-zahlavi` (4,5 rem) slouží pro `scroll-padding-top` a pro odsazení přichyceného úvodu programu na počítači. Úvod vyplní celé okno pod lištou a záhlavím (`min-height: calc(100svh - var(--nad-uvodem))`), takže při načtení není vidět nadpis další sekce. `--nad-uvodem` je výška lišty a záhlaví zaokrouhlená dolů, aby úvod vždy sahal až ke spodnímu okraji okna. Na počítači horní řádek úvodu zabere zbylou výšku, fotka ji vyplní a rozcestník sedí u spodního okraje.
 
-Úvod: na mobilu leží stuhy pod sebou s mírným náklonem (−2.5° a +2°) a přesahují okraj obalu, takže obě akce jsou v prvním zobrazení. Na počítači se obě stuhy táhnou přes celou šířku úvodu a kříží se ve středu obalu pod úhly −11° a +9°; vývazek sedí přesně v křížení. Tím se build vědomě odchyluje od kontraktu (křížení jen přes pravou část, −7° a +5°): při mělčích úhlech zakrývalo místo překryvu popisky stuh.
+Úvod leží na krému (`--color-uvod`), aby se oddělil od slonovinového záhlaví a zbytku stránky. Na počítači: vlevo text (sloupce 1–7), vpravo fotka (8–12), pod nimi rozcestník přes celou šířku. Na mobilu je fotka až pod rozcestníkem, aby oba odkazy byly v prvním zobrazení.
 
-**The Stejná váha Rule.** Cesta pro snoubence a cesta pro vystavovatele mají vždy stejnou velikost, stejný tvar a stejné umístění vůči ose; žádná nesmí být menší, níž nebo tlumenější.
+Mezery jdou jen po stupnici `--space-3xs` až `--space-2xl` (0,25–4,5 rem).
+
+### Named Rules
+**The Přichycené záhlaví Rule.** Každý nový přichycený prvek nebo cíl kotvy počítá s `--vyska-zahlavi`, aby nezajel pod záhlaví.
 
 ## Elevation & Depth
 
-Hybrid: plochy jsou ploché a hloubku dávají střídání pole a plochy, stuhy a předměty (fotky v rámu, jmenovky, perly špendlíků) ale leží nad podkladem s měkkým stínem, který padá dolů. Stín stuh nese vždy rodič (`filter: drop-shadow` na skupině), protože ořez `clip-path` by stín na samotné stuze uřízl.
+Systém je plochý, hloubku mají jen fotky, místenky a špendlíky. Stuhy jsou jednobarevné, bez stínu a bez přechodů (na přání uživatele). Stíny jsou měkké, svislé a vychází z inkoustu se 7 % (`--color-stin-jemny`) nebo 16 % (`--color-stin`) krytí. Žádné tvrdé posunuté stíny a žádné stíny u tlačítek a ploch.
 
 ### Shadow Vocabulary
-- **Stín stuh** (`filter: drop-shadow(0 0.5rem 0.75rem var(--color-stin))`): skupina stuh v úvodu.
-- **Stín cenových stuh** (`filter: drop-shadow(0 0.375rem 0.5rem var(--color-stin))`): seznam cen v ceníku a cena stánku.
-- **Stín fotky v rámu** (`box-shadow: 0 1rem 2rem var(--color-stin)`): fotky v saténovém rámu na zelených polích.
-- **Stín jmenovky** (`box-shadow: 0 0.375rem 0.75rem var(--color-stin-jemny)`): místenky vystavovatelů na světlé ploše.
-- **Stín perly** (`box-shadow: 0 0.125rem 0.25rem var(--color-stin)`): hlavičky špendlíků v ose programu.
+- **Fotografie** (`box-shadow: 0 1rem 2rem var(--color-stin-jemny)`): fotka s bílým okrajem `--space-2xs` v úvodu a u vystavovatelů.
+- **Místenka** (`box-shadow: 0 0.375rem 0.75rem var(--color-stin-jemny)`): jmenovky vystavovatelů.
+- **Špendlík** (`box-shadow: 0 0.125rem 0.25rem var(--color-stin)`): hlavička špendlíku v ose programu.
 
 ### Named Rules
-**The Stín nese rodič Rule.** Prvek ořezaný vlaštovčím ostřihem nikdy nemá vlastní `box-shadow`; stín dostává jeho obal přes `drop-shadow`, aby kopíroval tvar ostřihu.
+**The Papírový stín Rule.** Stín dostane jen to, co by vrhalo stín i na stole: fotka, místenka, špendlík. Stuhy, plochy, tlačítka a rozcestník jsou ploché.
 
 ## Shapes
 
-Všechny hrany jsou ostré (radius 0); jediný kruh je perla špendlíku. Podpisovým tvarem je vlaštovčí ostřih přes `clip-path`: oboustranný (`--vlastovci-ostrih`, hloubka 1.5rem) u velkých stuh, jednostranný vpravo (`--ostrih-vpravo`, 0.625rem) u štítků a voleb filtru, vpravo s hloubkou 1.5rem u cenových stuh, miniaturní u odrážek výhod. Osa programu je svislá stuha zakončená ostřihem dole. Linky jsou tenké (1px, u polí 1.5px), přehyb jmenovky a rámeček zástupných ohlasů jsou přerušované.
+Hrany jsou ostré (poloměr 0) u všeho: tlačítek, polí, ploch, fotek i jmenovek. Kruh (50 %) mají jen kroužek „nebo“ a hlavička špendlíku. Podpisový tvar je stuha s ostřihem vpravo: `--ostrih-vpravo` (zářez `--stuha-ostrih-maly`) u štítků a voleb filtru, větší zářez `--stuha-ostrih` u cenové stuhy, malá zlatá stuha jako odrážka a svislá bílá stuha s ostřihem dole jako osa programu.
 
-**The Ostřih místo rohu Rule.** Kde jiný systém zaoblí roh, tady se stuha ostřihne. Nový prvek, který má působit jako stuha, dostane jeden z ostřihů v `:root`, ne `border-radius`.
+### Named Rules
+**The Ostrá hrana Rule.** Žádné zaoblené rohy. Měkkost nese papírová barva a stuha, ne poloměr.
 
 ## Components
 
-### Stuha (signature)
-Široká saténová stuha jako odkaz na hlavní akci. Satén s vodorovným leskem uprostřed (gradient 178°), tkaný okraj ze dvou tenkých linek 0.3125rem od hrany, oboustranný vlaštovčí ostřih. Obsah: popisek verzálkami nahoře, akce se šipkou pod ním. Hover zvedne stuhu o 0.125rem a posune šipku o 0.25rem. Zaměření je obrys 3px v barvě textu stuhy, vtažený o 0.625rem dovnitř, aby ho ostřih neuřízl.
+### Buttons
+Inkoustové, střízlivé, s šipkou, která se při najetí posune.
+- **Shape:** ostré hrany (0), výška nejméně 3 rem.
+- **Primary:** inkoust (`--color-akce`) s textem ve slonovině (`--color-akce-text`), Instrument Sans 600, `--text-base`, odsazení `--space-xs` `--space-m`.
+- **Hover / Focus:** pozadí přejde na `--color-akce-hover` za `--cas-kratky`; šipka se posune o `--space-3xs` s `--ease-out-expo`. Zaměření: obrys 2 px `--color-focus`, odsazení 3 px.
+- **Secondary (menu, zavřít):** průhledné s rámečkem 1 px `--color-linka-vyrazna`, `--text-s` 600, výška 2,75 rem.
 
-### Vývazek (signature)
-Inline SVG mašle s myrtovou ratolestí, dvěma kvítky a špendlíkem s perlovou hlavičkou. Očka a cípy mají saténové gradienty (satén do myrty 300 jako stín v záhybu), jemný obrys v barvě tkané hrany, vnitřky oček ve stínu tkané hrany; tmavou linkou je kreslená jen myrtová ratolest, listy ve střední myrtě. Barvy mašle jdou přes tokeny stuhy (`--color-stuha`, `-lesk`, `-hrana`), takže se v tmavém režimu ztlumí spolu se stuhami. Dekorativní (`aria-hidden`), bez událostí myši. Sedí v křížení stuh, na počítači 11rem široký.
+### Chips (filtr oborů)
+- **Style:** stuha s ostřihem vpravo, krém (`--color-plocha-tonovana`), inkoustový text, `--text-s` 650.
+- **State:** najetí → len (`--color-linka`); vybraná → inkoust s textem ve slonovině. Je to skupina přepínačů, zaměření je obrys 2 px v barvě textu uvnitř volby.
 
-### Tlačítka
-- **Shape:** ostré hrany, výška nejméně 3rem.
-- **Hlavní:** myrtová zeleň se saténovým textem, tučně (700), vnitřní okraj 0.75 × 1.5rem; hover zesvětlí na tlumenou myrtu.
-- **Světlé (`--svetle`):** satén s hlubokou myrtou na zelených polích; hover saténový lesk.
-- **Šipka:** volitelná ikona 1.25rem se při hoveru posune o 0.25rem doprava (180 ms, expo).
-- **Focus:** obrys 2px s odsazením 3px; na zelených polích saténový.
+### Cards / Containers
+- **Jmenovka (místenka):** bílá (`--color-karta`), rámeček 1 px `--color-linka`, přerušovaná linka přehybu `--color-linka-vyrazna` v horní části, jméno v Newsreader 500, obor jako label, stín Místenka.
+- **Ceník:** krémový blok (`--color-pole`) s cenovými stuhami; na počítači stuhy přesahují doprava přes okraj bloku.
+- **Ohlas (zástupný):** přerušovaný rámeček 2 px `--color-linka-vyrazna` bez výplně, dokud nejsou skutečné ohlasy.
+- **Fotka:** bílý okraj `--space-2xs` a stín Fotografie.
+
+### Inputs / Fields
+- **Style:** bílé pole, rámeček 1,5 px `--color-linka-vyrazna`, ostré hrany, výška 3 rem; tlačítko odeslat stojí vedle v jednom řádku.
+- **Focus:** obrys 2 px bez odsazení a rámeček v `--color-focus`; najetí ztmaví rámeček na `--color-text-tlumeny`.
+- **Error:** rámeček a hláška v `--color-chyba`, hláška `--text-s` 600 pod polem, česky a s návodem na opravu.
+
+### Navigation
+- **Oznamovací lišta:** inkoust se slonovinovým textem a zlatou spodní linkou 2 px, `--text-xs`, text a tučný odkaz na společném účaří; zaměření ve slonovině.
+- **Záhlaví:** přichycené, slonovina se spodní linkou `--color-linka`; vlevo značka (myrtová ratolest, název v Newsreader 500, místo jako label).
+- **Menu na počítači (od 64 rem):** řádek odkazů Instrument Sans 500 `--text-s`, podtržení při najetí.
+- **Menu na mobilu:** tlačítko „Menu“ otevře popover přes celou obrazovku na krému; odkazy v Newsreader `--text-l` oddělené linkou `--color-pole-linka`, po kliknutí se popover zavře.
+
+### Rozcestník „pás“ (podpisový prvek)
+Nízký pás přes celou šířku pod textem a fotkou úvodu, rozdělený na dvě poloviny: Snoubenci a Vystavovatelé. Poloviny jsou slonovinové karty na krémovém úvodu, pás obtahuje linka 1 px `--color-linka`.
+- **Polovina:** slonovina (`--color-cesta`), každá v jednom řádku: vlevo popisek (label v `--color-text-tlumeny`) a název (Newsreader `--text-l`), vpravo odkaz se šipkou podtržený zlatou nití 1 px (při najetí 2 px). Klikací je celá polovina; zaměření je obrys 2 px `--color-focus` vsazený 0,375 rem dovnitř poloviny.
+- **Šev a „nebo“:** poloviny dělí linka 1 px `--color-pole-linka`; na švu sedí kroužek „nebo“ (3,5 rem, na mobilu 2,5 rem) ve slonovině se zlatým obrysem 1 px a slovem „nebo“ v Newsreader.
+- **Pohyb:** od 48 rem se polovina pod myší roztáhne (`flex-grow: 1.15`) za `--cas-rozcestnik` s `--ease-out-expo` a šipka se posune o `--space-2xs`. Bez úvodní animace; při `prefers-reduced-motion` je pohyb vypnutý.
+- **Mobil:** poloviny pod sebou, obě s odkazem v prvním zobrazení.
+
+### Program (osa dne)
+Svislá jednobarevná bílá stuha jako osa; každý bod má špendlík s bílou hlavičkou se zlatým obrysem a tenkou jehlou `--color-linka-vyrazna`. Čas v Newsreader `--text-l`, místo jako label, název bodu Instrument Sans 600. Na počítači je úvod programu přichycený pod záhlavím.
 
 ### Štítky
-- **Štítek:** malá stuha s ostřihem vpravo, verzálky velikosti label, myrtová zeleň se saténovým textem. Nese obsah (kdy a kde se zážitek koná), na fotce zážitku přiléhá k levé hraně.
-- **Štítek ukázky (`--ukazka`):** saténová varianta, která na zelených polích zřetelně označuje ukázkové údaje a ceny.
-
-### Cenová stuha
-Saténový pruh s ostřihem vpravo; cena (title, tabulková čísla) vlevo, pro koho vpravo tlumeně. Lesk jen u horní a dolní hrany, nikdy přes text. V ceníku přesahuje okraj zeleného bloku doprava.
-
-### Osa programu
-Svislá saténová stuha (0.875rem) s leskem uprostřed a ostřihem dole. Každý bod programu má perlu špendlíku (kruh 1rem, satén s obrysem hluboké myrty) a šikmou jehlu. Body tvoří tabulku s pevnými sloupci čas, místo, co (od 48rem), oddělenou linkami pole.
-
-### Volby filtru (chips)
-- **Style:** malé stuhy s ostřihem vpravo, tónovaná myrta s textem body-sm 650; hover myrtová linka.
-- **State:** zvolená volba je myrtová zeleň se saténovým textem. Filtr je čisté CSS (radio + `:has()`), focus je obrys 2px v barvě textu vtažený dovnitř.
-
-### Jmenovka
-Svatební místenka: satén s jemnou linkou a stínem jmenovky, přerušovaný přehyb 1.5rem od horní hrany, jméno (title-sm) a obor (label) na středu.
-
-### Pole formuláře
-- **Style:** satén, rámeček 1.5px střední myrty, ostré hrany, výška 3rem; hover ztmaví rámeček.
-- **Focus:** obrys 2px bez odsazení a rámeček v barvě zaměření.
-- **Error:** rámeček a hláška pod polem v chybové červené; stav formuláře v rámečku na tónované ploše.
-
-### Místo pro ohlas
-Přerušovaný rámeček 2px střední myrty bez výplně, popis tlumeně (title-sm 600) a podpis verzálkami. Prázdné místo, dokud nedorazí skutečný ohlas.
-
-### Navigace
-Na zelené hlavičce slovní značka (ratolest myrty, název 800, místo verzálkami) a menu. Na mobilu tlačítko s obrysem otevře popover přes celou obrazovku na myrtové zeleni s odkazy velikosti title oddělenými linkami; na počítači vodorovný seznam body-sm 600 s podtržením při hoveru.
-
-### Pohyb
-Jeden orchestrovaný vstup: stuha pro snoubence vyjede zleva, stuha pro vystavovatele zprava se zpožděním 120 ms (1100 ms, expo), vývazek se po 700 ms „připíchne“ (650 ms, z měřítka 1.35 a průhlednosti). Přechody stavů trvají 180 ms. Při `prefers-reduced-motion: reduce` se vstup vůbec nespustí a přechody se zkrátí na nulu.
+Malá stuha s ostřihem vpravo v krému (`--color-pole`), label verzálkami. Na fotkách zážitků nese čas a místo. Varianta s ukázkovými údaji je lněná (`--color-stitek`) a označuje zástupný obsah.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** brát všechny zelené a neutrální tóny ze stupnice `--myrta-*` a v komponentách používat významové tokeny.
-- **Do** dávat stuhám, štítkům a cenám vlaštovčí ostřih z `:root` a stín přes `drop-shadow` na rodiči.
-- **Do** držet obě cesty (snoubenci, vystavovatelé) ve stejné váze, tvaru a pozici.
-- **Do** označit každý ukázkový údaj viditelně štítkem ukázky nebo poznámkou.
-- **Do** vtáhnout obrys zaměření dovnitř prvku ořezaného přes `clip-path`.
-- **Do** psát česky, vykat a za jednopísmennými předložkami a spojkami dávat `&nbsp;`.
+- **Do** držet web vždy světlý: `color-scheme: light`, slonovina jako základní plocha.
+- **Do** používat inkoust (`--color-akce`) pro každou akci a `--color-akce-hover` pro najetí.
+- **Do** používat zlatou (`--color-ozdoba`) jen jako linku do 2 px nebo drobnost: podtržení, obrys kroužku, odrážku, špendlík, linku lišty.
+- **Do** psát všechny barvy, písma a mezery přes tokeny z `:root`.
+- **Do** dávat nadpisy do Newsreaderu 400–500 a text do Instrument Sans.
+- **Do** používat stuhu s ostřihem vpravo pro štítky, volby a ceny.
+- **Do** počítat s přichyceným záhlavím (`--vyska-zahlavi`) u kotev a přichycených prvků.
+- **Do** nechat úvod na krému (`--color-uvod`) a poloviny rozcestníku slonovinové (`--color-cesta`).
+- **Do** u rozcestníku zachovat variantu pás: jeden řádek na polovinu, celá polovina klikací, roztažení 1,15 jen na počítači.
 
 ### Don't:
-- **Don't** používat fotku přes celou šířku, patkový nadpis uprostřed ani zlaté linky na krémovém podkladu.
-- **Don't** přidávat šedé, krémové nebo zlaté tóny mimo stupnici myrty.
-- **Don't** zaoblovat rohy; jediný kruh je perla špendlíku.
-- **Don't** vést saténový lesk přes text ani dávat stín přímo prvku s `clip-path`.
-- **Don't** stavět nad nadpis sekce verzálkový popisek.
-- **Don't** vymýšlet ohlasy, počty vystavovatelů nebo návštěvníků ani superlativy; místo nich zůstává přerušovaný rámeček.
-- **Don't** přidávat další vstupní animace; podpisový pohyb je jen jeden a jen jednou.
+- **Don't** přidávat tmavý režim, `prefers-color-scheme: dark` ani tmavé tokeny; uživatel ho odmítl, na tmavém systému působil jako černé pozadí.
+- **Don't** dávat myrtovou zeleň na plochy, tlačítka, lištu ani polovinu rozcestníku; jen monogram.
+- **Don't** vyplňovat zlatou plochy ani psát zlatou text.
+- **Don't** přidávat odstíny mimo sadu v `:root`.
+- **Don't** vracet odmítnutou variantu rozcestníku: vysokou scénu, velká slova v pozadí a rozbalovací popis.
+- **Don't** zaoblovat rohy; kruh jen pro kroužek „nebo“ a špendlík.
+- **Don't** dávat stíny plochám a tlačítkům, ani tvrdé posunuté stíny.
+- **Don't** psát nadpisy kurzívou, tučně ani verzálkami, ani dávat nad nadpisy sekcí verzálkové nadtitulky.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Svatební veletrh Říčany 2027: sobota 13. 3., Kulturní sál</title>
   <meta name="description" content="Svatební veletrh v Říčanech kousek od Prahy. Šaty, prsteny, dort i místo na obřad za jedno sobotní odpoledne. Vstupenky pro páry, stánky pro svatební dodavatele.">
-  <meta name="theme-color" content="#1f4433">
+  <meta name="theme-color" content="#faf7f1">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:title" content="Svatební veletrh Říčany 2027">
@@ -41,7 +41,7 @@
   <a class="preskocit" href="#obsah">Přeskočit na obsah</a>
 
   <p class="lista">
-    <span>Předprodej vstupenek běží do 28.&nbsp;února.</span>
+    <span class="lista__text">Předprodej vstupenek běží do 28.&nbsp;února.</span>
     <a class="lista__odkaz" href="#vstupenky">Koupit vstupenku</a>
   </p>
 
@@ -70,7 +70,7 @@
   </header>
 
   <main id="obsah">
-    <!-- Úvod: dvě stuhy, snoubenci a vystavovatelé, se kříží ve vývazku -->
+    <!-- Úvod: název a termín, pod nimi rozcestník pro snoubence a vystavovatele -->
     <section class="uvod" id="uvod" aria-labelledby="uvod-nadpis">
       <div class="uvod__vnitrek">
         <div class="uvod__text">
@@ -83,75 +83,35 @@
           <p class="uvod__perex">Šaty, prsteny, dort i&nbsp;místo na obřad. Místní svatební dodavatelé na jednom místě, za jedno sobotní odpoledne kousek od Prahy.</p>
         </div>
 
-
-        <div class="stuhy">
-          <a class="stuha stuha--snoubenci" href="#vstupenky">
-            <span class="stuha__komu">Pro snoubence</span>
-            <span class="stuha__akce">Koupit vstupenku <svg class="stuha__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg></span>
-          </a>
-          <a class="stuha stuha--vystavovatele" href="#pro-vystavovatele">
-            <span class="stuha__komu">Pro vystavovatele</span>
-            <span class="stuha__akce">Chci vystavovat <svg class="stuha__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg></span>
-          </a>
-          <!-- Vývazek: mašle, myrta a špendlík v místě, kde se stuhy kříží -->
-          <svg class="vyvazek" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
-            <g class="vyvazek__myrta">
-              <path d="M100 82C88 62 78 46 60 30" fill="none" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M100 80C112 56 126 36 152 12" fill="none" stroke-width="2.4" stroke-linecap="round"/>
-              <ellipse cx="111" cy="66" rx="10" ry="4.2" transform="rotate(-12 111 66)"/>
-              <ellipse cx="100" cy="56" rx="10" ry="4.2" transform="rotate(-88 100 56)"/>
-              <ellipse cx="124" cy="50" rx="10" ry="4.2" transform="rotate(-10 124 50)"/>
-              <ellipse cx="113" cy="39" rx="10" ry="4.2" transform="rotate(-86 113 39)"/>
-              <ellipse cx="138" cy="33" rx="9" ry="3.8" transform="rotate(-8 138 33)"/>
-              <ellipse cx="128" cy="22" rx="9" ry="3.8" transform="rotate(-84 128 22)"/>
-              <ellipse cx="86" cy="56" rx="9" ry="3.8" transform="rotate(-140 86 56)"/>
-              <ellipse cx="80" cy="42" rx="9" ry="3.8" transform="rotate(-48 80 42)"/>
-              <ellipse cx="70" cy="44" rx="8" ry="3.4" transform="rotate(-150 70 44)"/>
-              <ellipse cx="64" cy="32" rx="8" ry="3.4" transform="rotate(-50 64 32)"/>
-            </g>
-            <g class="vyvazek__kvet">
-              <circle cx="153" cy="11" r="7"/>
-              <circle cx="153" cy="11" r="2"/>
-              <circle cx="58" cy="27" r="5.5"/>
-              <circle cx="58" cy="27" r="1.6"/>
-            </g>
-            <defs>
-              <linearGradient id="vyvazek-saten" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" class="vyvazek__stop-svetly"/>
-                <stop offset="0.4" class="vyvazek__stop-svetly"/>
-                <stop offset="1" class="vyvazek__stop-stin"/>
-              </linearGradient>
-              <linearGradient id="vyvazek-saten-cip" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" class="vyvazek__stop-svetly"/>
-                <stop offset="0.5" class="vyvazek__stop-svetly"/>
-                <stop offset="1" class="vyvazek__stop-stin"/>
-              </linearGradient>
-            </defs>
-            <g class="vyvazek__masle">
-              <path class="vyvazek__cip" d="M92 86L104 90L80 206L72 192L60 198Z"/>
-              <path class="vyvazek__cip" d="M98 90L110 86L150 194L136 190L128 204Z"/>
-              <path class="vyvazek__ocko" d="M100 84C72 46 22 48 28 82C33 110 76 104 100 84Z"/>
-              <path class="vyvazek__ocko" d="M100 84C128 46 178 48 172 82C167 110 124 104 100 84Z"/>
-              <path class="vyvazek__vnitrek" d="M100 84C82 64 56 60 44 72C62 68 84 74 100 84Z"/>
-              <path class="vyvazek__vnitrek" d="M100 84C118 64 144 60 156 72C138 68 116 74 100 84Z"/>
-              <path class="vyvazek__zahyb" d="M96 82C76 64 52 62 40 76M104 82C124 64 148 62 160 76M90 92C70 100 50 98 40 90M110 92C130 100 150 98 160 90" fill="none"/>
-              <rect class="vyvazek__uzel" x="89" y="72" width="22" height="24" rx="5"/>
-            </g>
-            <g class="vyvazek__spendlik">
-              <path d="M58 118L140 46" fill="none" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="142" cy="44" r="6.5"/>
-            </g>
-          </svg>
-        </div>
-
         <figure class="uvod__foto">
           <img src="img/vyvazek-klopa-1280.webp"
                srcset="img/vyvazek-klopa-640.webp 640w, img/vyvazek-klopa-1280.webp 1280w"
-               sizes="(min-width: 64rem) 30rem, 100vw"
+               sizes="(min-width: 64rem) 24rem, 100vw"
                width="1280" height="1920"
                alt="Bílá růže s&nbsp;drobnými kvítky připnutá na klopě tmavého saka na ramínku"
                fetchpriority="high">
         </figure>
+
+        <!-- Rozcestník: dvě poloviny pásu, každá v jednom řádku, „nebo“ uprostřed -->
+        <div class="rozcestnik rozcestnik--pas">
+          <div class="rozcestnik__cesty">
+            <div class="cesta cesta--snoubenci">
+              <div>
+                <p class="cesta__kdo">Plánujete svatbu</p>
+                <p class="cesta__nadpis">Snoubenci</p>
+              </div>
+              <a class="cesta__odkaz" href="#vstupenky">Koupit vstupenku <svg class="cesta__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg></a>
+            </div>
+            <span class="rozcestnik__nebo" aria-hidden="true">nebo</span>
+            <div class="cesta cesta--vystavovatele">
+              <div>
+                <p class="cesta__kdo">Nabízíte svatební služby</p>
+                <p class="cesta__nadpis">Vystavovatelé</p>
+              </div>
+              <a class="cesta__odkaz" href="#pro-vystavovatele">Chci vystavovat <svg class="cesta__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -200,13 +160,13 @@
       </div>
     </section>
 
-    <!-- Program: svislá stuha dne 10:00–17:00 -->
+    <!-- Program: osa dne 10:00–17:00 -->
     <section class="program" id="program" aria-labelledby="program-nadpis">
       <div class="obal program__vnitrek">
         <div class="program__uvod">
           <h2 class="nadpis-sekce" id="program-nadpis">Program dne</h2>
           <p class="program__perex">Výstava běží celý den. Doprovodný program probíhá na pódiu v&nbsp;hlavním sále.</p>
-          <a class="tlacitko tlacitko--svetle" href="#vstupenky">Koupit vstupenku</a>
+          <a class="tlacitko" href="#vstupenky">Koupit vstupenku</a>
         </div>
         <ol class="program__seznam">
           <li class="program__bod">
@@ -350,7 +310,7 @@
             <li class="cenova-stuha"><span class="cenova-stuha__cena">0&nbsp;Kč</span><span class="cenova-stuha__pro">děti do 12&nbsp;let</span></li>
           </ul>
           <!-- DOPLNIT: odkaz na externího prodejce vstupenek (jediné místo, kde se mění) -->
-          <a class="tlacitko tlacitko--svetle" href="https://example.com/vstupenky" target="_blank" rel="noopener">
+          <a class="tlacitko" href="https://example.com/vstupenky" target="_blank" rel="noopener">
             Koupit vstupenku online
             <svg class="tlacitko__ikona" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg>
           </a>
@@ -414,7 +374,7 @@
             <p class="stitek stitek--ukazka">Ukázková cena</p>
           </div>
           <!-- DOPLNIT: ceník a přihláška (e-mail, formulář nebo PDF) -->
-          <a class="tlacitko tlacitko--svetle" href="mailto:info@svatebniveletrh-ricany.cz?subject=Ceník%20a%20přihláška%20vystavovatele">
+          <a class="tlacitko" href="mailto:info@svatebniveletrh-ricany.cz?subject=Ceník%20a%20přihláška%20vystavovatele">
             Ceník a&nbsp;přihláška
             <svg class="tlacitko__ikona" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg>
           </a>
