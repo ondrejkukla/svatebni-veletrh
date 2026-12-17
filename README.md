@@ -48,6 +48,7 @@ grep -rn "DOPLNIT" index.html js/
 7. **Patička:** pořadatel a IČO, kontakty, odkazy na sociální sítě, stránky Ochrana osobních údajů, Cookies a Podmínky pro vystavovatele.
 8. **Doména a sdílení:** kanonická adresa a absolutní URL obrázku pro `og:image` v hlavičce.
 9. **Logo:** zatím se používá slovní značka s ratolestí myrty.
+10. **Indexování:** v hlavičce smazat `<meta name="robots" content="noindex">`, aby web začaly zobrazovat vyhledávače.
 
 ## Licence podkladů
 
@@ -56,7 +57,11 @@ grep -rn "DOPLNIT" index.html js/
 
 ## Hosting a nasazení
 
-Zatím nerozhodnuto. Web jsou statické soubory, stačí nahrát obsah repozitáře (kromě `index_example.html`, `.impeccable/`, `.claude/` a souborů `*.md`) na libovolný webhosting.
+Vercel napojený na GitHub repozitář: každý push se nasadí sám. Projekt je statický, bez buildu (Framework Preset „Other“, Build Command prázdný). Produkční je větev `main`, ostatní větve dostanou náhledovou adresu.
+
+Co se nenasadí, určuje `.vercelignore`: soubory `*.md`, předlohy (`index_example.html`, `rozcestnik-hero.html`) a nastavení nástrojů (`.claude/`, `.impeccable/` a další). Na web jde jen `index.html`, `css/`, `js/`, `img/` a `fonts/`.
+
+Na jiný webhosting stačí nahrát tytéž soubory.
 
 ## Práce s Claude Code
 

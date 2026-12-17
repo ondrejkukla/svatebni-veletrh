@@ -64,7 +64,7 @@ js/                   vanilla JS (vytvořit, až bude potřeba)
 ## [DOPLNIT PRO PROJEKT]
 - Název projektu:
 - Doména:
-- Hosting a nasazení:
+- Hosting a nasazení: Vercel napojený na GitHub, statický web bez buildu; co se nenasadí, určuje `.vercelignore` (podrobnosti v README).
 
 ## Logo design
 Pro návrh log se používá globální skill `logo-design`. Pokud není dostupný, řekni mi to, nabídni `/setup` a napiš instalační příkazy:

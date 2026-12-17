@@ -1,0 +1,18 @@
+# Soubory, které Vercel nenasadí: interní podklady a nastavení nástrojů.
+# Na web jde jen index.html, css/, js/, img/ a fonts/ (i s licencemi OFL).
+
+# Dokumentace a podklady (CLAUDE.md, PRODUCT.md, DESIGN.md, README.md, img/zdroje.md)
+*.md
+
+# Předlohy a inspirace
+index_example.html
+rozcestnik-hero.html
+
+# Nastavení nástrojů
+.claude/
+.impeccable/
+.playwright-mcp/
+.mcp.json
+.gitattributes
+.gitignore
+.vercelignore
