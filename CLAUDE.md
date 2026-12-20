@@ -13,7 +13,7 @@ U nového projektu nejdřív spusť `/impeccable init`.
 ```
 index.html            vstupní stránka
 css/style.css         styly, proměnné v :root
-img/                  obrázky, ikony; img/logo/ monogram v SVG, img/mobil/ menší verze fotek
+img/                  obrázky, ikony; img/logo/ logo (myrta) v SVG, img/mobil/ menší verze fotek
 favicon.ico, apple-touch-icon.png, site.webmanifest  ikony webu
 js/main.js            mobilní menu, filtr vystavovatelů, formulář
 fonts/                lokální písma (woff2)

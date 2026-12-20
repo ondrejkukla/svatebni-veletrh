@@ -136,7 +136,7 @@ Rozvržení je redakční. Velké fotografie přes celou šířku střídají kl
 Vzhled je jen světlý. Tmavý režim systému ho nemění, papír zůstává papírem.
 
 **Key Characteristics:**
-- Ostré hrany všude, zaoblení jen v monogramu
+- Ostré hrany všude, obliny jen v logu (ratolest myrty) a v kroužku „nebo“
 - Teplé světlé plochy oddělené tenkou linkou, bez stínů
 - Patkové nadpisy a čísla, bezpatkový text
 - Prostrkané verzálky jen pro menu, tlačítka a metadata
@@ -152,14 +152,14 @@ Paleta papíru a inkoustu: teplé světlé plochy, téměř černý text a jeden
 
 ### Secondary
 - **Zlato** (#b08a3e): linka pod nadpisem, horní hrana důležitých karet, předěly tmavých ploch. Text a čísla jen na inkoustu.
-- **Šampaň** (#a88a57): oblouk a prsteny v monogramu, zaměření prvků na tmavém pozadí.
+- **Šampaň** (#a88a57): zaměření prvků na tmavém pozadí a posuvník.
 
 ### Tertiary
-- **Myrta** (#3f5145): ratolest v monogramu a hláška o úspěchu ve formuláři. Nikde jinde.
+- **Myrta** (#3f5145): logo (ratolest myrty) a hláška o úspěchu ve formuláři. Nikde jinde.
 
 ### Neutral
 - **Slonovina** (#faf7f1): hlavní pozadí, světlý text na inkoustu.
-- **Krém** (#f1ebdf): střídající se pásy.
+- **Krém** (#f1ebdf): střídající se pásy. Sekce se střídají tak, aby dvě sousední nikdy neměly stejné pozadí: úvod (fotka), Co můžete očekávat (krém), Program (slonovina), Vystavovatelé (krém), Praktické info (inkoust), Dotazy (slonovina), Vystavujte s námi (krém), Checklist (slonovina).
 - **Len** (#e3d9c6): rámečky a oddělovače, výplň neaktivního tlačítka.
 - **Grafit** (#6a645b): doplňkový text, popisky, metadata.
 - **Bílá** (#ffffff): jen vnitřek formulářových polí.
@@ -168,7 +168,7 @@ Paleta papíru a inkoustu: teplé světlé plochy, téměř černý text a jeden
 ### Named Rules
 **The Gold Line Rule.** Zlatá je na světlém pozadí jen linka, nikdy text. Na slonovině má kontrast 3,0 : 1, na krému méně. Časy programu jsou proto inkoustové v manuálu i na webu.
 
-**The Myrtle Rule.** Zelená patří monogramu a potvrzení úspěchu. Jako barva plochy nebo tlačítka se nepoužívá.
+**The Myrtle Rule.** Zelená patří logu a potvrzení úspěchu. Jako barva plochy nebo tlačítka se nepoužívá.
 
 ## Typography
 
@@ -197,11 +197,11 @@ Paleta papíru a inkoustu: teplé světlé plochy, téměř černý text a jeden
 
 Obsah je široký nejvýše 1200 px a má plynulé boční okraje od 18 do 64 px. Fotografie a barevné pásy jdou přes celou šířku okna. Sekce dělí velkorysá svislá mezera 56 až 112 px.
 
-Centrují se jen úvodní a redakční bloky a přehled vystavovatelů. Informace, program a dotazy jsou zarovnané vlevo ve dvou sloupcích, kde užší sloupec nese nadpis a širší obsah.
+Centrují se jen úvodní a redakční bloky a přehled vystavovatelů. Informace a program jsou zarovnané vlevo ve dvou sloupcích, kde užší sloupec nese nadpis a širší obsah.
 
-Styly jdou od mobilu. Od 721 px vznikají sloupce a úvodní karta se přesune na střed fotografie. Od 861 px se menu rozbalí na vlastní řádek pod logem. Od 961 px jsou vystavovatelé po čtyřech (tablet po třech, mobil po dvou).
+Styly jdou od mobilu. Od 721 px vznikají sloupce a úvodní karta se zúží na 640 px uprostřed. Od 961 px jsou vystavovatelé po čtyřech (tablet po třech, mobil po dvou). Od 1081 px se menu rozbalí na vlastní řádek pod názvem.
 
-Na mobilu jsou tlačítka v úvodu přes celou šířku a úvodní karta překrývá spodní okraj fotografie o 112 px. Větší přesah vyrovnává výšku monogramu, aby hlavní tlačítko nekleslo.
+Úvodní fotografie je pozadím celého úvodu. Nad ní je nahoře karta s nadpisem a pod kartou rozcestník, obojí na slonovinové ploše. Úvod je vysoký nejméně 90 % okna (`min-height: 90vh`), delší obsah ho prodlouží. Fotka ho celý vyplní (`object-fit: cover`), mezera nad kartou, mezi kartou a rozcestníkem i pod rozcestníkem je stejná.
 
 ## Elevation & Depth
 
@@ -212,27 +212,27 @@ Systém je plochý a stíny nepoužívá. Hloubku nahrazuje střídání slonovi
 
 ## Motion
 
-Pohyb vychází z papírnictví: linka se kreslí, inkoust se rozlévá, papír vyjíždí. Má vysvětlit změnu nebo potvrdit akci. Hlavní moment stránky je jediný, kreslený monogram v úvodu.
+Pohyb vychází z papírnictví: linka se kreslí, inkoust se rozlévá, papír vyjíždí. Má vysvětlit změnu nebo potvrdit akci. Hlavní moment stránky je jediný: kreslená myrta v úvodu.
 
 - **160 ms** (`--duration-fast`): barva textu a rámečku.
 - **280 ms** (`--duration-medium`): výplň tlačítka, linka v menu, otevření dotazu, plus a minus, ryska programu.
 - **420 ms**: přesun karet po změně filtru (nastaveno v `js/main.js`).
-- **500 ms** (`--duration-slow`): prolnutí fotek programu, vyjetí štítku, zvětšení fotky akce, ztmavnutí hlavičky.
-- **700 ms** (`--duration-draw`): kreslená linka. Celý monogram trvá 1,5 s.
-- **Doběh:** `--ease` pro ovládání a příjezdy, `--ease-draw` pro kreslení monogramu. Bez odskoků a pružení.
+- **500 ms** (`--duration-slow`): vyjetí štítku, zvětšení fotky akce, ztmavnutí hlavičky.
+- **700 ms** (`--duration-draw`): kreslená linka. Celá myrta trvá 1,3 s.
+- **Doběh:** `--ease` pro ovládání a příjezdy, `--ease-draw` pro kreslení myrty. Bez odskoků a pružení.
 
 ### Named Rules
-**The Drawn Line Rule.** Kreslí se jen linky, které už na stránce jsou: monogram, předěl pod nadpisem, osa programu, podtržení menu. Žádná nevzniká kvůli animaci.
+**The Drawn Line Rule.** Kreslí se jen linky, které už na stránce jsou: stonek myrty, předěl pod nadpisem, osa programu, podtržení menu. Žádná nevzniká kvůli animaci.
 
 **The Still Target Rule.** Ovládací prvek při najetí zůstává na místě, hýbe se jen jeho výplň nebo obsah. Sousední prvky se nikdy neposunou.
 
 **The No Reveal Rule.** Sekce, nadpisy ani odstavce se při posunu neodkrývají. Text je čitelný hned.
 
-**The Quiet Mode Rule.** Při omezeném pohybu jsou monogram, linky i osa rovnou hotové, filtr karty jen přepne a fotka se vymění bez prolnutí. Žádná informace nezmizí.
+**The Quiet Mode Rule.** Při omezeném pohybu jsou myrta, linky i osa rovnou hotové, filtr karty jen přepne a fotka se vymění bez prolnutí. Žádná informace nezmizí.
 
 ## Shapes
 
-Všechny hrany jsou ostré (poloměr 0): tlačítka, karty, pole i fotografie. Jediné obliny nese monogram s obloukem, ratolestí a dvěma prsteny.
+Všechny hrany jsou ostré (poloměr 0): tlačítka, karty, pole i fotografie. Obliny nese jen logo, ratolest myrty, a kroužek „nebo“ v rozcestníku.
 
 Opakují se tři linky: tenká lněná 1 px pro rámečky a oddělovače, zlatá 2 px pro krátký předěl (56 px široký) a zlatá 3 px pro horní hranu úvodní karty, vstupenek, obálky checklistu a patičky.
 
@@ -251,14 +251,15 @@ Komponenty jsou střídmé a přesné. Na ovládání reagují rozlitím barvy n
 - **Disabled:** lněná plocha, grafitový text.
 
 ### Chips
-- **Style:** filtr kategorií, výška 44 px, slonovinová plocha, lněný rámeček, verzálky, za názvem počet vystavovatelů.
-- **State:** vybraný je vyplněný inkoustem. Při najetí ztmavne rámeček. Zlatou spodní linku z manuálu web nepoužívá.
+- **Style:** filtr kategorií jako stuhy (převzato z verze „ondrej“): výška 44 px, slonovinová plocha bez rámečku, ostřih vpravo (`--clip-ribbon`), verzálky, za názvem počet vystavovatelů.
+- **State:** vybraná stuha je inkoustová se slonovinovým textem, při najetí se plocha zbarví lnem. Zaměření z klávesnice má obrys 2 px v barvě textu uvnitř stuhy, protože ostřih by vnější obrys usekl. Zlatou spodní linku z manuálu web nepoužívá.
 - **Změna filtru:** zbylé karty přejedou na nová místa, přibylé se objeví mírným zvětšením z 96 %.
 
 ### Cards / Containers
 - **Corner Style:** ostré rohy.
 - **Karta vystavovatele:** slonovinová plocha s lněným rámečkem, čtvercová fotografie, pod ní jméno, kategorie a znaménko plus. Při najetí, klepnutí nebo stisku klávesy Enter se prolne druhá fotografie, přes její spodní část vyjede papírový štítek se zlatou horní hranou, rámeček ztmavne a plus se změní v minus. Štítek má dvě krátké části: jednu větu o dodavateli (do 60 znaků) a „U stánku:“ s tím, co si návštěvník vyzkouší. Klepnutím je otevřená nejvýš jedna karta, zavírá ji i Escape.
-- **Karta akce:** bez plochy a rámečku, centrovaná. Fotografie, řádek metadat, nadpis, text a obrysové tlačítko. Při najetí se fotografie zvětší o 3 % během 500 ms.
+- **Karta akce:** bez plochy a rámečku, centrovaná. Fotografie se stuhou času a místa, nadpis, text a obrysové tlačítko. Při najetí se fotografie zvětší o 3 % během 500 ms. První karta (Veletrh dodavatelů) je hlavní (`event--featured`): má nadpis o velikosti nadpisu sekce a perex. Od 961 px leží ve sloupci širokém 1,7 dílu, ostatní karty mají po 1 dílu a všechny fotky jsou stejně vysoké (20–25 rem). Na tabletu jde přes celou šířku (16 : 9) a zbylé dvě karty jsou pod ní vedle sebe (4 : 5). Na mobilu jsou všechny karty pod sebou.
+- **Stuha (`ribbon`):** krémový štítek s ostřihem vpravo (`--size-ribbon-notch`, 10 px), inkoustové verzálky 12 px. Na kartě akce leží na levém okraji fotky 16 px nad jejím spodkem. Převzato z verze „ondrej“.
 - **Shadow Strategy:** žádné stíny, viz Elevation & Depth.
 - **Internal Padding:** 12–16 px u vystavovatelů, 48 px u úvodní karty (na mobilu 24–32 px).
 
@@ -268,24 +269,55 @@ Komponenty jsou střídmé a přesné. Na ovládání reagují rozlitím barvy n
 - **Error:** červený rámeček a pod polem hláška, která říká, co opravit.
 
 ### Navigation
-- Hlavička zůstává při posouvání nahoře. Nad úvodní fotkou je slonovinová, po jejím opuštění inkoustová se zlatou spodní linkou, světlým logem a světlým tlačítkem, aby nesplývala se stránkou. Od 861 px má logo uprostřed, tlačítko vstupenek vpravo a menu ve verzálkách na vlastním řádku; odkazu se při najetí zleva dokreslí zlatá linka.
-- Na menších šířkách se menu otevírá tlačítkem a položky jsou velké patkové řádky oddělené linkou, pod nimi tlačítko přes celou šířku. Zavírá se i klávesou Escape.
+- Hlavička zůstává při posouvání nahoře. Nad úvodní fotkou je slonovinová, po jejím opuštění inkoustová se zlatou spodní linkou, aby nesplývala se stránkou.
+- **Horní řádek (logo):** myrta (28 px, od 721 px 32 px) a vedle ní „Svatební veletrh – Svatba s klidem“ patkovým písmem, uprostřed. Heslo je grafitové, pomlčka zlatá. Na mobilu jsou název a heslo pod sebou (heslo menší, bez pomlčky). Celé logo je odkaz na začátek stránky.
+- **Spodní řádek (od 1081 px):** položky menu ve verzálkách a za nimi stuha „Vstupenky“, vše zarovnané na střed. Odkazu se při najetí zleva dokreslí zlatá linka. Výška celé hlavičky je 110 px (`--size-header`).
+- **Stuha Vstupenky:** inkoustová se slonovinovým textem a ostřihem vpravo (`--clip-ribbon`), výška 44 px. Při najetí světlejší inkoust. Na tmavé hlavičce je slonovinová s inkoustovým textem a při najetí zezlátne. Zaměření z klávesnice má obrys uvnitř stuhy.
+- **Do 1080 px:** menu se otevírá tlačítkem Menu v horním řádku. Položky jsou velké patkové řádky oddělené linkou, pod nimi stuha Vstupenky. Otevírá se jako panel přes obsah stránky (stránka pod ním se neposune), dole ho uzavírá zlatá linka. Rozbalí se i zabalí plynule (280 ms, animace výšky v js/main.js). Zavírá se klávesou Escape nebo klepnutím mimo záhlaví. Když je delší než okno, roluje se uvnitř. Hranice je tak vysoko, protože šest položek a stuha potřebují zhruba 900 px.
+
+### Rozcestník v úvodu
+Leží v úvodu nad fotografií, pod úvodní kartou, a je převzatý z verze „ondrej“. Nahrazuje dvojici tlačítek v kartě: dvě slonovinové poloviny v lněném rámečku, vlevo „Snoubenci“ (Koupit vstupenku), vpravo „Vystavovatelé“ (Chci vystavovat). Na šev mezi nimi je posazený kroužek „nebo“ se zlatým obrysem. Každá polovina má nahoře popisek ve verzálkách, pod ním patkový název a vpravo tučný odkaz se šipkou, v klidu bez podtržení. Klikací je celá polovina a zaměření z klávesnice ji orámuje.
+
+- **Hover:** pozadí poloviny zbéžoví (krém), odkaz dostane zlaté podtržení 2 px (i při zaměření z klávesnice) a šipka se posune o 8 px. Obojí plynule za 280 ms. Od 721 px se polovina pod myší roztáhne na poměr 1,15 : 1 (500 ms).
+- **Mobil:** poloviny jsou pod sebou a kroužek leží na vodorovném švu.
 
 ### Program dne
 Řádky oddělené lněnou linkou. Vlevo čas patkovým písmem, vpravo tučný název bezpatkovým a pod ním grafitový popis.
 
 - **Osa:** lněná linka 2 px po levé straně, přes kterou se podle posunu stránky kreslí zlatá. Ryska ukazuje vybraný bod.
-- **Fotografie:** každý bod má vlastní, ve stejném pořadí jako program. Mění se posunem stránky, najetím, klepnutím i zaměřením z klávesnice. Na počítači a tabletu leží pod tlačítkem v levém sloupci (4 : 3), na mobilu drží při čtení pod hlavičkou (21 : 9).
 - **Den akce:** probíhající bod dostane inkoustový štítek „Právě probíhá“ podle pražského času. Bod platí do začátku dalšího.
 
 ### Dotazy
-Řádky oddělené lněnou linkou se znaménkem plus, které se po otevření změní v minus. Odpověď se plynule rozbalí, v prohlížeči bez podpory se otevře hned.
+Nadpis je nahoře na střed se zlatou linkou pod ním, stejně jako u sekce „Co můžete očekávat?“. Pod ním je seznam na střed v šířce pro čtení (`--size-text`), text zarovnaný doleva. Řádky oddělené lněnou linkou se znaménkem plus, které se po otevření změní v minus. Odpověď se plynule rozbalí i zabalí (500 ms, `--ease`) ve všech prohlížečích, animaci řídí js/main.js. Při zavírání se minus změní v plus hned. Při omezeném pohybu se odpověď otevře a zavře bez animace.
 
-### Monogram v úvodu
-Stojí nad hlavním nadpisem (56 px široký, na mobilu 36 px). Po načtení se jednou nakreslí v pořadí oblouk, stonek, lístky odspodu, prsteny. Stejně se jednou nakreslí na obálce checklistu. V hlavičce a patičce zůstává v klidu a nikde se neopakuje ve smyčce.
+### Logo: ratolest myrty
+Převzaté z verze „ondrej“: šikmá ratolest se šesti lístky na čtvercové mřížce 32 × 32, myrtovou barvou (na tmavém slonovinovou). Nahradilo dřívější monogram s obloukem a prsteny.
+
+- **Hlavička:** myrta v horním řádku před názvem a heslem (viz Navigation).
+- **Úvod:** myrta nad hlavním nadpisem (56 px, na mobilu 40 px). Po načtení se jednou nakreslí: stonek odspodu, pak tři páry lístků odspodu nahoru. Stejně se jednou nakreslí na obálce checklistu. Obálka (300 px) od 721 px lícuje s levým okrajem obsahu a text s formulářem s pravým, volné místo je jen mezi nimi. V hlavičce a patičce zůstává v klidu a nikde se neopakuje ve smyčce.
+- **Patička:** slonovinová myrta 36 px vedle názvu.
+- **Soubory:** `img/logo/myrta.svg` (barevná), `myrta-inkoust.svg`, `myrta-cerna.svg`, `myrta-bila.svg`. Favicona `img/favicon.svg` je převzatá z verze „ondrej“: krémové pozadí a silnější tah, aby byla čitelná i v 16 px. Z ní jsou `favicon.ico`, `apple-touch-icon.png` a ikony v `img/icon-*.png`.
+
+### Vystavujte s námi
+Krémový pás bez bočních okrajů. Od 721 px je text vlevo a fotografie vpravo přes celou výšku pásu. Text lícuje levým okrajem s obsahem ostatních sekcí. Na mobilu je fotografie nahoře a text pod ní.
+
+### Patička
+Inkoustová se zlatou horní linkou. Nahoře myrta s názvem, kontakt a místo konání. Pod linkou vlevo copyright, vpravo „Web vytvořilo onji.cz“ s tučným slonovinovým odkazem na https://onji.cz (na mobilu pod sebou).
+
+### Navštivte veletrh
+Údaje Kdy, Kde, Autem a Vlakem mají místo popisku zlatou ikonu 24 px (kalendář, špendlík, auto, vlak; převzato z verze „ondrej“, tah 1,5 px). Text popisku zůstává jen pro čtečky. Ikona je vlevo a údaj vpravo na stejném řádku.
 
 ### Vstupenky
 Orámovaný lístek na inkoustovém pásu se zlatou horní hranou. Typ vstupenky vlevo, cena zlatým patkovým písmem vpravo, pod nimi tlačítka.
+
+### Rolování k sekcím
+Odkazy uvnitř stránky (menu, rozcestník, tlačítka) rolují plynule vlastní animací v js/main.js (500–1000 ms podle vzdálenosti, zrychlení a zpomalení). Firefox totiž plynulé posouvání podle svého nastavení vypíná. Cíl dojede těsně pod záhlaví a kolečko nebo dotyk animaci přeruší. Při omezeném pohybu se skočí hned.
+
+### Mobil (do 720 px): zjednodušení
+- **Záhlaví:** vysoké 56 px (`--size-bar`, tablet 76 px). Vlevo jen myrta 28 px (odkaz s plochou 44 × 44 px), vpravo tlačítko Menu. Název a heslo jsou skryté jen vizuálně, čtečka odkaz přečte jako „Svatební veletrh – Svatba s klidem“. Text by opakoval nadpis úvodní karty hned pod záhlavím.
+- **Co můžete očekávat:** karty bez vlastních tlačítek, pod nimi jedno inkoustové tlačítko „Koupit vstupenku“ na střed. Od 721 px má každá karta své obrysové tlačítko a společné tlačítko zmizí.
+- **Vystavujte s námi:** bez fotografie, jen krémový pás s textem. Fotka má `loading="lazy"`, takže se na mobilu ani nestáhne.
+- **Svatební checklist:** bez ozdobné obálky nad nadpisem.
 
 ## Do's and Don'ts
 

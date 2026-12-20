@@ -1,17 +1,42 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Mobilní menu
+const rootStyle = getComputedStyle(document.documentElement);
+const EASING = rootStyle.getPropertyValue('--ease').trim();
+const DURATION_MEDIUM = parseFloat(rootStyle.getPropertyValue('--duration-medium'));
+const DURATION_SLOW = parseFloat(rootStyle.getPropertyValue('--duration-slow'));
+
+// Mobilní menu: rozbalí se a zabalí plynule (animuje se výška)
 const toggle = document.querySelector('.header__toggle');
 const menu = document.querySelector('#menu');
+let menuAnimation = null;
 
 const setMenu = (open) => {
-  menu.classList.toggle('nav--open', open);
+  if (open === (toggle.getAttribute('aria-expanded') === 'true')) return;
   toggle.setAttribute('aria-expanded', String(open));
+  const startHeight = menu.classList.contains('nav--open') ? menu.offsetHeight : 0;
+  menuAnimation?.cancel();
+  menu.classList.add('nav--open');
+  if (reducedMotion.matches) {
+    menu.classList.toggle('nav--open', open);
+    return;
+  }
+  const endHeight = open ? menu.offsetHeight : 0;
+  menu.style.overflow = 'hidden';
+  menuAnimation = menu.animate({ height: [`${startHeight}px`, `${endHeight}px`] }, { duration: DURATION_MEDIUM, easing: EASING });
+  menuAnimation.onfinish = () => {
+    menuAnimation = null;
+    menu.style.overflow = '';
+    if (!open) menu.classList.remove('nav--open');
+  };
 };
 
 toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 menu.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
+});
+// Menu překrývá obsah, proto ho zavře i klepnutí mimo hlavičku
+document.addEventListener('click', (event) => {
+  if (toggle.getAttribute('aria-expanded') === 'true' && !event.target.closest('.header')) setMenu(false);
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
@@ -20,10 +45,45 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Program dne: zlatá osa a fotka k bodu, který návštěvník právě čte, vybral nebo má pod myší
+// Plynulé rolování k odkazům uvnitř stránky. Vlastní animace, protože Firefox
+// plynulé posouvání podle svého nastavení vypíná. Cíl se přepočítává každý snímek,
+// takže sedí i tehdy, když se mezitím zavírá menu a stránka se posune.
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+let anchorFrame = 0;
+
+const scrollToTarget = (target) => {
+  cancelAnimationFrame(anchorFrame);
+  const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const targetY = () => target.getBoundingClientRect().top + window.scrollY - offset;
+  const startY = window.scrollY;
+  const duration = Math.min(Math.max(Math.abs(targetY() - startY) * 0.4, DURATION_SLOW), DURATION_SLOW * 2);
+  const startTime = performance.now();
+
+  const step = (now) => {
+    const progress = Math.min((now - startTime) / duration, 1);
+    window.scrollTo({ top: startY + (targetY() - startY) * easeInOut(progress), behavior: 'instant' });
+    if (progress < 1) anchorFrame = requestAnimationFrame(step);
+  };
+  anchorFrame = requestAnimationFrame(step);
+};
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || reducedMotion.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  if (!target) return;
+  event.preventDefault();
+  history.pushState(null, '', link.hash);
+  scrollToTarget(target);
+  // Fokus jako při běžném skoku na kotvu (např. „Přeskočit na obsah“), bez dalšího posunu
+  if (target.tabIndex >= 0 || target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
+});
+// Kolečko nebo dotyk během animace ji přeruší, aby rolování nebojovalo s uživatelem
+['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, () => cancelAnimationFrame(anchorFrame), { passive: true }));
+
+// Program dne: zlatá osa a zvýraznění bodu, který návštěvník právě čte, vybral nebo má pod myší
 const timeline = document.querySelector('.timeline');
 const programItems = [...timeline.querySelectorAll('.timeline__item')];
-const programPhotos = [...document.querySelectorAll('.program__photo')];
 const READING_LINE = 0.62; // výška okna, u které je konec zlaté osy
 let scrolledItem = 0;
 let selectedItem = 0;
@@ -35,10 +95,6 @@ const showProgramItem = () => {
     item.classList.toggle('timeline__item--active', index === active);
     item.querySelector('button').setAttribute('aria-pressed', String(index === active));
   });
-  // Bod bez vlastní fotky nechá na místě poslední zobrazenou
-  if (programPhotos[active]) {
-    programPhotos.forEach((photo, index) => photo.classList.toggle('program__photo--active', index === active));
-  }
 };
 
 const selectProgramItem = (index) => {
@@ -105,7 +161,6 @@ setInterval(updateNow, 30000);
 
 // Úvodní fotka a hlavička při posouvání
 const header = document.querySelector('.header');
-const headerBar = header.querySelector('.header__bar');
 const heroMedia = document.querySelector('.hero__media');
 const BLUR_DISTANCE = 0.6; // plné rozostření po odscrollování 60 % výšky fotky
 let scrollFrame = 0;
@@ -114,9 +169,7 @@ const updateScroll = () => {
   scrollFrame = 0;
   const photo = heroMedia.getBoundingClientRect();
   const progress = Math.min(Math.max(window.scrollY / (photo.height * BLUR_DISTANCE), 0), 1);
-  // Otevřené mobilní menu hlavičku prodlouží, proto se pak měří jen její horní řádek
-  const edge = menu.classList.contains('nav--open') ? headerBar : header;
-  const isPast = photo.bottom <= edge.getBoundingClientRect().bottom;
+  const isPast = photo.bottom <= header.getBoundingClientRect().bottom;
   heroMedia.style.setProperty('--hero-progress', progress.toFixed(3));
   header.classList.toggle('header--dark', isPast);
   updateProgram();
@@ -212,29 +265,60 @@ categories.forEach((category) => {
   filter.append(button);
 });
 
-// Linky pod nadpisy a monogram na obálce se nakreslí, až přijdou na obrazovku
+// Linky pod nadpisy a myrta na obálce se nakreslí, až přijdou na obrazovku
 const coverMark = document.querySelector('.cover__mark');
 const drawOnView = [...document.querySelectorAll('.rule'), coverMark];
 
 if (!reducedMotion.matches) {
-  // Odkaz <use> nejde animovat po částech, obálka si proto půjčí rozložený monogram z úvodu
+  // Odkaz <use> nejde animovat po částech, obálka si proto půjčí rozloženou myrtu z úvodu
   const parts = document.querySelector('.hero__mark');
   coverMark.setAttribute('viewBox', parts.getAttribute('viewBox'));
   coverMark.replaceChildren(...parts.cloneNode(true).childNodes);
 
   const observer = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
-      const block = target === coverMark ? 'monogram' : 'rule';
+      const block = target === coverMark ? 'myrta' : 'rule';
       target.classList.replace(`${block}--waiting`, `${block}--draw`);
       observer.unobserve(target);
     });
   }, { rootMargin: '0px 0px -15% 0px' });
 
   drawOnView.forEach((element) => {
-    element.classList.add(element === coverMark ? 'monogram--waiting' : 'rule--waiting');
+    element.classList.add(element === coverMark ? 'myrta--waiting' : 'rule--waiting');
     observer.observe(element);
   });
 }
+
+// Časté dotazy: odpověď se plynule rozbalí i zabalí (animuje se výška celé položky).
+// Při omezeném pohybu se otevře a zavře hned, jak to dělá prohlížeč.
+document.querySelectorAll('.faq__item').forEach((item) => {
+  const question = item.querySelector('.faq__question');
+  let animation = null;
+
+  question.addEventListener('click', (event) => {
+    if (reducedMotion.matches) return;
+    event.preventDefault();
+
+    const closing = item.open && !item.classList.contains('faq__item--closing');
+    const startHeight = item.offsetHeight; // i uprostřed rozběhnuté animace
+    animation?.cancel();
+    item.classList.toggle('faq__item--closing', closing);
+    item.open = true;
+
+    const border = item.offsetHeight - item.clientHeight;
+    const endHeight = closing ? question.offsetHeight + border : item.offsetHeight;
+    item.style.overflow = 'hidden';
+    animation = item.animate({ height: [`${startHeight}px`, `${endHeight}px`] }, { duration: DURATION_SLOW, easing: EASING });
+    animation.onfinish = () => {
+      animation = null;
+      item.style.overflow = '';
+      if (closing) {
+        item.open = false;
+        item.classList.remove('faq__item--closing');
+      }
+    };
+  });
+});
 
 // Formulář checklistu
 const form = document.querySelector('.form');
