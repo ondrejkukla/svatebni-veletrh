@@ -1,28 +1,140 @@
 /* ==========================================================================
-   Proměnné: barvy, fonty a mezery se používají pouze odsud.
-   Hodnoty jsou výchozí, v projektu je nahradí design z DESIGN.md.
+   Fonty: variabilní soubory hostované lokálně (GDPR)
    ========================================================================== */
-:root {
-  /* Barvy */
-  --color-text: #1a1a1a;
-  --color-background: #ffffff;
-  --color-accent: #0b57d0;
-  --color-focus: #0b57d0;
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/newsreader-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
-  /* Fonty (soubory hostovat lokálně, žádné cizí CDN) */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-body);
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-  /* Mezery */
-  --space-xs: 0.25rem;
-  --space-s: 0.5rem;
-  --space-m: 1rem;
-  --space-l: 2rem;
-  --space-xl: 4rem;
+@font-face {
+  font-family: "Instrument Sans";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/instrument-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/instrument-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ==========================================================================
-   Malý reset
+   Proměnné: tokeny z design manuálu v2.1
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Barvy */
+  --color-slonovina: #faf7f1;
+  --color-krem: #f1ebdf;
+  --color-len: #e3d9c6;
+  --color-sampan: #a88a57;
+  --color-zlato: #b08a3e;
+  --color-inkoust: #1f1d1a;
+  --color-grafit: #6a645b;
+  --color-myrta: #3f5145;
+  --color-bila: #ffffff;
+  --color-chyba: #a1182c;
+
+  /* Odvozené barvy */
+  --color-inkoust-hover: color-mix(in srgb, var(--color-inkoust) 82%, var(--color-slonovina));
+  --color-text-dark: color-mix(in srgb, var(--color-slonovina) 80%, var(--color-inkoust));
+  --color-line-dark: color-mix(in srgb, var(--color-slonovina) 25%, var(--color-inkoust));
+  --color-line-field: color-mix(in srgb, var(--color-grafit) 80%, var(--color-slonovina));
+  --color-focus: var(--color-inkoust);
+
+  /* Fonty */
+  --font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Velikosti písma */
+  --text-meta: 0.75rem;
+  --text-button: 0.8125rem;
+  --text-small: 0.875rem;
+  --text-note: 0.9375rem;
+  --text-body: 1rem;
+  --text-body-wide: 1.0625rem;
+  --text-lead: 1.1875rem;
+  --text-card: 1.375rem;
+  --text-number: 1.5rem;
+  --text-number-wide: 1.875rem;
+  --text-logo: clamp(1.375rem, 2.6vw, 1.75rem);
+  --text-heading: clamp(1.875rem, 4.4vw, 2.875rem);
+  --text-display: clamp(2.25rem, 5.6vw, 3.875rem);
+  --tracking-meta: 0.16em;
+  --tracking-place: 0.34em;
+
+  /* Mezery */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-gutter: clamp(1.125rem, 5vw, 4rem);
+  --space-columns: clamp(1.75rem, 5vw, 5rem);
+  --space-cards: clamp(1.125rem, 3vw, 2.25rem);
+  --space-section: clamp(3.5rem, 9vw, 7rem);
+
+  /* Rozměry */
+  --size-control: 3.125rem;
+  --size-touch: 2.75rem;
+  --size-bar: 3.5rem; /* mobil: nižší horní řádek, tablet a počítač mají vlastní hodnoty níž */
+  --size-header: 3.5rem;
+  --size-content: 75rem;
+  --size-text: 60ch;
+  --line: 1px solid var(--color-len);
+  --line-dark: 1px solid var(--color-line-dark);
+  --line-gold: 2px solid var(--color-zlato);
+  --line-gold-strong: 3px solid var(--color-zlato);
+  --size-ribbon-notch: 0.625rem;
+  --clip-ribbon: polygon(0 0, 100% 0, calc(100% - var(--size-ribbon-notch)) 50%, 100% 100%, 0 100%);
+
+  /* Pohyb */
+  --duration-fast: 160ms;
+  --duration-medium: 280ms;
+  --duration-slow: 500ms;
+  --duration-draw: 700ms;
+  --delay-hover: 80ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --blur-hero: clamp(0.5rem, 1.2vw, 1rem);
+}
+
+@media (min-width: 721px) {
+  :root {
+    --size-bar: 4.75rem;
+    --size-header: 4.75rem;
+  }
+}
+
+@media (min-width: 1081px) {
+  :root {
+    --size-bar: 3.5rem;
+    --size-header: 6.875rem; /* oba řádky hlavičky včetně linek */
+  }
+}
+
+/* ==========================================================================
+   Základ
    ========================================================================== */
 *,
 *::before,
@@ -37,38 +149,46 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: var(--size-header);
+  scrollbar-color: var(--color-sampan) var(--color-krem);
 }
 
 body {
   min-height: 100vh;
   font-family: var(--font-body);
-  line-height: 1.5;
-  color: var(--color-text);
-  background-color: var(--color-background);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--color-inkoust);
+  background-color: var(--color-slonovina);
+  caret-color: var(--color-zlato);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: var(--color-slonovina);
+  background-color: var(--color-inkoust);
 }
 
 img,
-picture,
-svg,
-video {
+svg {
   display: block;
   max-width: 100%;
+}
+
+img {
   height: auto;
 }
 
 input,
-button,
-textarea,
-select {
+button {
   font: inherit;
 }
 
 h1,
 h2,
-h3,
-h4 {
+h3 {
   font-family: var(--font-heading);
-  line-height: 1.2;
+  font-weight: 400;
   text-wrap: balance;
 }
 
@@ -76,19 +196,1858 @@ p {
   text-wrap: pretty;
 }
 
-/* Viditelné zaměření pro ovládání klávesnicí */
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+ul[role="list"],
+ol[role="list"] {
+  padding: 0;
+  list-style: none;
 }
 
+[hidden] {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Na tmavém pozadí je zaměření šampaňské, na světlém inkoustové (kontrast aspoň 3 : 1) */
+.announcement,
+.section--ink,
+.footer {
+  --color-focus: var(--color-sampan);
+}
+
+@media (min-width: 721px) {
+  body {
+    font-size: var(--text-body-wide);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ==========================================================================
+   Pomocné třídy
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--size-content);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sprite {
+  position: absolute;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  padding: var(--space-3) var(--space-5);
+  color: var(--color-slonovina);
+  background-color: var(--color-inkoust);
+  transform: translateY(-110%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.meta {
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.text-link {
+  color: inherit;
+  text-decoration-color: var(--color-zlato);
+  text-underline-offset: 0.2em;
+}
+
+.heading {
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  max-width: var(--size-text);
+  margin-top: var(--space-4);
+  color: var(--color-grafit);
+}
+
+.rule {
+  width: 3.5rem;
+  height: 2px;
+  margin: var(--space-6) auto 0;
+  border: 0;
+  background-color: var(--color-zlato);
+}
+
+/* Linka se při příchodu na obrazovku roztáhne od středu (třídy přidává js/main.js) */
+.rule--waiting {
+  clip-path: inset(0 50%);
+}
+
+.rule--draw {
+  animation: rule-draw var(--duration-draw) var(--ease);
+}
+
+@keyframes rule-draw {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0); }
+}
+
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Logo: ratolest myrty */
+.myrta {
+  color: var(--color-myrta);
+}
+
+.myrta--light {
+  color: var(--color-slonovina);
+}
+
+/* Kreslení myrty: stonek odspodu, pak lístky po párech odspodu nahoru. Celkem 1,3 s.
+   Výchozí stav je hotová myrta, animace jen dočasně začíná od prázdna. */
+.myrta--waiting {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .myrta--draw .myrta__stem {
+    animation: myrta-stem var(--duration-draw) var(--ease-draw) backwards;
+  }
+
+  /* Pár lístků vyroste z místa, kde sedí na stonku (souřadnice ve viewBoxu 32 × 32) */
+  .myrta--draw .myrta__leaf {
+    transform-box: view-box;
+    transform-origin: 10px 23px;
+    animation: myrta-leaf var(--duration-slow) var(--ease) backwards;
+    animation-delay: 350ms;
+  }
+
+  .myrta--draw .myrta__leaf:nth-child(2) {
+    transform-origin: 14px 17px;
+    animation-delay: 550ms;
+  }
+
+  .myrta--draw .myrta__leaf:nth-child(3) {
+    transform-origin: 19px 10.5px;
+    animation-delay: 750ms;
+  }
+}
+
+@keyframes myrta-stem {
+  from { opacity: 0; stroke-dasharray: 0 1; }
+  10% { opacity: 1; }
+  to { opacity: 1; stroke-dasharray: 1 1; }
+}
+
+@keyframes myrta-leaf {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Tlačítko
+   ========================================================================== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control);
+  padding: 0 var(--space-6);
+  border: 1px solid var(--color-inkoust);
+  border-radius: 0;
+  font-size: var(--text-button);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-meta);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-slonovina);
+  background: linear-gradient(var(--button-fill), var(--button-fill)) right / 0 100% no-repeat var(--color-inkoust);
+  cursor: pointer;
+  transition: background-size var(--duration-medium) var(--ease), border-color var(--duration-fast), color var(--duration-fast);
+
+  --button-fill: var(--color-inkoust-hover);
+}
+
+/* Inkoust se do tlačítka rozlije zleva a po odjetí odteče doprava. Dvě tlačítka vedle sebe
+   se tak při přejetí myší pohnou stejným směrem. Plochá barva --button-fill, ne barevný přechod. */
+.button:hover {
+  border-color: var(--button-fill);
+  background-position: left;
+  background-size: 100% 100%;
+}
+
+.button:disabled {
+  background-image: none;
+  border-color: var(--color-len);
+  color: var(--color-grafit);
+  background-color: var(--color-len);
+  cursor: not-allowed;
+}
+
+.button--outline {
+  --button-fill: var(--color-inkoust);
+
+  color: var(--color-inkoust);
+  background-color: transparent;
+}
+
+.button--outline:hover {
+  color: var(--color-slonovina);
+}
+
+.button--light {
+  --button-fill: var(--color-zlato);
+
+  border-color: var(--color-slonovina);
+  color: var(--color-inkoust);
+  background-color: var(--color-slonovina);
+}
+
+.button--outline-light {
+  --button-fill: var(--color-slonovina);
+
+  border-color: var(--color-text-dark);
+  background-color: transparent;
+}
+
+.button--outline-light:hover {
+  color: var(--color-inkoust);
+}
+
+/* ==========================================================================
+   Oznamovací lišta a hlavička
+   ========================================================================== */
+.announcement {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--line-gold);
+  font-size: var(--text-small);
+  text-align: center;
+  color: var(--color-slonovina);
+  background-color: var(--color-inkoust);
+}
+
+.announcement__link {
+  display: inline-block;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: var(--line);
+  color: var(--color-inkoust);
+  background-color: var(--color-slonovina);
+  transition: background-color var(--duration-slow) var(--ease), border-color var(--duration-slow) var(--ease), color var(--duration-slow) var(--ease);
+}
+
+/* Za úvodní fotkou ztmavne, aby nesplývala se stránkou (třídu přidává js/main.js) */
+.header--dark {
+  --color-focus: var(--color-sampan);
+  --line: var(--line-dark);
+
+  border-bottom-color: var(--color-zlato);
+  color: var(--color-slonovina);
+  background-color: var(--color-inkoust);
+}
+
+.header--dark .myrta {
+  color: var(--color-slonovina);
+}
+
+/* Horní řádek. Mobil: logo vlevo, Menu vpravo. Od tabletu: Menu vlevo, logo uprostřed. */
+.header__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--size-bar);
+}
+
+.header__toggle {
+  display: none;
+  grid-row: 1;
+  grid-column: 2;
+  gap: var(--space-3);
+  align-items: center;
+  justify-self: end;
+  min-height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: inherit;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.header__toggle-icon {
+  width: 1.125rem;
+  height: 0.8125rem;
+  border-block: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+
+/* Na mobilu jen myrta a heslo, od tabletu název a heslo na jednom řádku s pomlčkou */
+.logo {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: start;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  font-family: var(--font-heading);
+  font-size: var(--text-lead);
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+}
+
+/* Na mobilu je vidět jen myrta (28 px) s plochou pro klepnutí aspoň 44 × 44 px */
+.logo__mark {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.logo__text {
+  display: flex;
+}
+
+/* Na mobilu název i heslo jen pro čtečky, aby odkaz dál nesl celé jméno veletrhu */
+.logo__name,
+.logo__claim {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.logo__dash {
+  display: none;
+}
+
+/* Spodní řádek: menu */
+.nav {
+  border-top: var(--line);
+}
+
+.nav__list {
+  padding-block: var(--space-2) var(--space-5);
+  list-style: none;
+}
+
+.nav__link {
+  display: block;
+  padding-block: var(--space-3);
+  border-bottom: var(--line);
+  font-family: var(--font-heading);
+  font-size: var(--text-card);
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav__ticket {
+  margin-top: var(--space-5);
+}
+
+/* Vstupenky jako stuha s ostřihem vpravo, inkoustová, na tmavé hlavičce slonovinová */
+.nav__ticket-ribbon {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  padding: 0 calc(var(--size-ribbon-notch) + var(--space-5)) 0 var(--space-5);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  letter-spacing: var(--tracking-meta);
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--color-slonovina);
+  background-color: var(--color-inkoust);
+  clip-path: var(--clip-ribbon);
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.nav__ticket-ribbon:hover {
+  background-color: var(--color-inkoust-hover);
+}
+
+/* Ostřih by vnější obrys usekl, obrys zaměření je proto uvnitř stuhy */
+.nav__ticket-ribbon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -0.3125rem;
+}
+
+.header--dark .nav__ticket-ribbon {
+  color: var(--color-inkoust);
+  background-color: var(--color-slonovina);
+}
+
+.header--dark .nav__ticket-ribbon:hover {
+  background-color: var(--color-zlato);
+}
+
+@media (min-width: 721px) {
+  .header__bar {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .header__toggle {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .logo {
+    grid-column: 2;
+    justify-self: auto;
+    gap: var(--space-3);
+    font-size: var(--text-logo);
+  }
+
+  .logo__mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .logo__text {
+    gap: var(--space-2);
+    align-items: baseline;
+  }
+
+  .logo__name,
+  .logo__claim {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .logo__claim {
+    color: var(--color-grafit);
+  }
+
+  .header--dark .logo__claim {
+    color: var(--color-text-dark);
+  }
+
+  .logo__dash {
+    display: inline;
+    color: var(--color-zlato);
+  }
+}
+
+/* Menu se skrývá jen tam, kde ho JavaScript umí otevřít */
+@media (scripting: enabled) and (max-width: 1080px) {
+  .header__toggle {
+    display: inline-flex;
+  }
+
+  /* Menu se otevře jako panel přes obsah, stránka pod ním se neposune */
+  .nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    max-height: calc(100dvh - var(--size-header));
+    overflow-y: auto;
+    border-top: 0;
+    border-bottom: var(--line-gold); /* zlatá hrana odliší menu od obsahu pod ním */
+    background-color: inherit;
+  }
+
+  .nav--open {
+    display: block;
+  }
+}
+
+/* Počítač: položky menu a stuha vstupenek na jednom řádku, zarovnané na střed */
+@media (min-width: 1081px) {
+  .nav__list {
+    display: flex;
+    gap: var(--space-cards);
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--space-1);
+  }
+
+  .nav__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--size-touch);
+    padding-block: 0;
+    border-bottom: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: linear-gradient(var(--color-zlato), var(--color-zlato)) left bottom 0.5rem / 0 2px no-repeat;
+    transition: background-size var(--duration-medium) var(--ease);
+  }
+
+  .nav__link:hover {
+    background-size: 100% 2px;
+  }
+
+  .nav__ticket {
+    margin-top: 0;
+  }
+}
+
+/* ==========================================================================
+   Úvod: fotografie s kartou
+   ========================================================================== */
+/* Fotka je pozadím celého úvodu: karta i rozcestník leží nad ní ve stejné buňce mřížky */
+/* Úvod zabere 85 % výšky okna, delší obsah ho může prodloužit */
+.hero {
+  display: grid;
+  min-height: 85vh;
+}
+
+.hero__media,
+.hero__content {
+  grid-area: 1 / 1;
+}
+
+.hero__media {
+  position: relative;
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Stejná mezera nad kartou, mezi kartou a rozcestníkem i pod rozcestníkem:
+   odsazení a mezera mají stejnou hodnotu a volné místo se rozdělí rovným dílem */
+.hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+}
+
+/* Fotka se při posouvání rozostřuje. --hero-progress (0 až 1) nastavuje js/main.js,
+   mírné zvětšení schová průsvitné okraje rozostření. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__media {
+    overflow: hidden;
+  }
+
+  .hero__image {
+    filter: blur(calc(var(--hero-progress, 0) * var(--blur-hero)));
+    transform: scale(calc(1 + var(--hero-progress, 0) * 0.06));
+  }
+}
+
+.hero__card {
+  padding: var(--space-8) var(--space-6);
+  border: var(--line);
+  border-top: var(--line-gold-strong);
+  text-align: center;
+  background-color: var(--color-slonovina);
+}
+
+.hero__mark {
+  width: 2.5rem;
+  height: auto;
+  margin: 0 auto var(--space-3);
+}
+
+.hero__title {
+  font-size: var(--text-display);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.hero__text {
+  margin-top: var(--space-4);
+  color: var(--color-grafit);
+}
+
+.hero__when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 721px) {
+  .hero__content {
+    gap: var(--space-12);
+    padding-block: var(--space-12);
+  }
+
+  .hero__card {
+    align-self: center;
+    width: min(40rem, 100%);
+    padding: var(--space-12);
+  }
+
+  .hero__mark {
+    width: 3.5rem;
+    margin-bottom: var(--space-4);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Rozcestník v úvodu pod kartou: dvě poloviny se švem a kroužkem „nebo“ uprostřed.
+   Každá polovina má název vlevo a odkaz se šipkou vpravo, na úzkém mobilu se odkaz zalomí.
+   -------------------------------------------------------------------------- */
+.rozcestnik__cesty {
+  display: flex;
+  flex-direction: column;
+  border: var(--line);
+}
+
+.cesta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--color-slonovina);
+  transition:
+    flex-grow var(--duration-slow) var(--ease),
+    background-color var(--duration-medium) var(--ease);
+}
+
+.cesta--snoubenci {
+  border-bottom: var(--line);
+}
+
+/* Odsazení shora, aby kroužek „nebo“ nezakryl text druhé poloviny */
+.cesta--vystavovatele {
+  padding-top: var(--space-8);
+}
+
+.cesta__kdo {
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--color-grafit);
+}
+
+.cesta__nadpis {
+  margin-top: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-number);
+  line-height: 1.1;
+}
+
+.cesta__odkaz {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  font-weight: 600;
+  color: var(--color-inkoust);
+  /* Podtržení je jen při najetí: v klidu průhledné, aby se při změně barvy plynule objevilo */
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--duration-medium) var(--ease);
+}
+
+/* Klikací je celá polovina */
+.cesta__odkaz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cesta__odkaz:focus-visible {
+  outline: none;
+}
+
+.cesta:has(.cesta__odkaz:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -0.375rem;
+}
+
+.cesta__sipka {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: translate var(--duration-medium) var(--ease);
+}
+
+/* Najetí na polovinu: béžové pozadí a zlaté podtržení odkazu */
+.cesta:hover {
+  background-color: var(--color-krem);
+}
+
+.cesta:hover .cesta__odkaz,
+.cesta__odkaz:focus-visible {
+  text-decoration-color: var(--color-zlato);
+}
+
+.cesta:hover .cesta__sipka {
+  translate: var(--space-2) 0;
+}
+
+/* Kroužek „nebo“ sedí na švu mezi polovinami */
+.rozcestnik__nebo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-block: -1.25rem;
+  border: 1px solid var(--color-zlato);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: var(--text-small);
+  color: var(--color-grafit);
+  background-color: var(--color-slonovina);
+  pointer-events: none;
+}
+
+@media (min-width: 721px) {
+  .rozcestnik__cesty {
+    flex-direction: row;
+  }
+
+  /* Poloviny se dělí o šířku rovným dílem */
+  .cesta {
+    flex: 1 1 0;
+  }
+
+  .cesta--snoubenci {
+    padding-right: var(--space-12);
+    border-right: var(--line);
+    border-bottom: 0;
+  }
+
+  .cesta--vystavovatele {
+    padding-top: var(--space-5);
+    padding-left: var(--space-12);
+  }
+
+  .rozcestnik__nebo {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-block: 0;
+    margin-inline: -1.75rem;
+  }
+
+  /* Polovina pod myší se mírně roztáhne */
+  .cesta:hover {
+    flex-grow: 1.15;
+  }
+}
+
+/* ==========================================================================
+   Sekce a sloupce
+   ========================================================================== */
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--center {
+  text-align: center;
+}
+
+.section--center .lead {
+  margin-inline: auto;
+}
+
+.section--cream {
+  background-color: var(--color-krem);
+}
+
+.section--ink {
+  color: var(--color-slonovina);
+  background-color: var(--color-inkoust);
+}
+
+.section--ink .lead {
+  color: var(--color-text-dark);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-columns);
+}
+
+.split__action {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 721px) {
+  .split {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  }
+
+  .split--even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Obálka u levého okraje, text u pravého, volné místo jen mezi nimi */
+  .split--guide {
+    grid-template-columns: auto minmax(0, var(--size-text));
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   Karty akcí
+   ========================================================================== */
+.events {
+  display: grid;
+  gap: var(--space-12);
+  margin-top: var(--space-12);
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.event__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.event__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease);
+}
+
+/* Výřez, který co nejvíc skryje cizí obchodní značku na panelu */
+.event__image--stand,
+.vendor__image--stand {
+  object-position: 12% 50%;
+}
+
+.event:hover .event__image {
+  transform: scale(1.03);
+}
+
+/* Stuha s časem a místem leží na spodním okraji fotky */
+.event__ribbon {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 0;
+}
+
+.event__title {
+  margin-top: var(--space-6);
+  font-size: var(--text-card);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.event__text {
+  margin-block: var(--space-2) var(--space-5);
+  color: var(--color-grafit);
+}
+
+/* Na mobilu jen jedno společné tlačítko pod kartami, od tabletu tlačítko u každé karty */
+.event__action {
+  display: none;
+  margin-top: auto;
+}
+
+.events__action {
+  margin-top: var(--space-12);
+}
+
+/* Hlavní příspěvek má větší nadpis a text */
+.event--featured .event__title {
+  font-size: var(--text-heading);
+  line-height: 1.1;
+}
+
+.event--featured .event__text {
+  max-width: 44ch;
+  font-size: var(--text-lead);
+}
+
+/* Tablet: hlavní příspěvek přes celou šířku, další dva vedle sebe */
+@media (min-width: 721px) {
+  .event__action {
+    display: inline-flex;
+  }
+
+  .events__action {
+    display: none;
+  }
+
+  .events {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-cards);
+  }
+
+  .event--featured {
+    grid-column: 1 / -1;
+  }
+
+  .event__image {
+    aspect-ratio: 4 / 5;
+  }
+
+  .event--featured .event__image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Počítač: hlavní příspěvek v širším sloupci, fotky ve stejné výšce */
+@media (min-width: 961px) {
+  .events {
+    grid-template-columns: 1.7fr 1fr 1fr;
+  }
+
+  .event--featured {
+    grid-column: auto;
+  }
+
+  .event__image,
+  .event--featured .event__image {
+    height: clamp(20rem, 27vw, 25rem);
+    aspect-ratio: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Stuha: krátký štítek s ostřihem vpravo (čas a místo u akcí)
+   -------------------------------------------------------------------------- */
+.ribbon {
+  display: inline-block;
+  padding: var(--space-1) calc(var(--size-ribbon-notch) + var(--space-4)) var(--space-1) var(--space-4);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--color-inkoust);
+  background-color: var(--color-krem);
+  clip-path: var(--clip-ribbon);
+}
+
+/* ==========================================================================
+   Program
+   ========================================================================== */
+/* Na mobilu je osa pod úvodem programu, od tabletu vedle něj */
+.program__intro {
+  margin-bottom: var(--space-8);
+}
+
+/* Vlevo lněná osa dne, přes ni se podle posunu kreslí zlatá (--program-progress nastavuje js/main.js) */
+.timeline {
+  position: relative;
+  border-top: var(--line);
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  background-color: var(--color-len);
+}
+
+.timeline::after {
+  background-color: var(--color-zlato);
+  transform: scaleY(var(--program-progress, 1));
+  transform-origin: top;
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: var(--space-6);
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: baseline;
+  padding-block: var(--space-5);
+  border-bottom: var(--line);
+}
+
+/* Ryska na ose ukazuje bod, ke kterému patří fotka */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 2.125rem;
+  left: 0;
+  width: var(--space-4);
+  height: 2px;
+  background-color: var(--color-zlato);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-medium) var(--ease);
+}
+
+.timeline__item--active::before {
+  transform: none;
+}
+
+/* Tlačítko přidává js/main.js, jeho plocha pokrývá celý řádek */
+.timeline__button {
+  display: block;
+  padding: 0;
+  border: 0;
+  font-weight: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: default; /* bod jen zvýrazní, nikam neodkazuje, proto bez ručičky */
+}
+
+.timeline__button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.timeline__button:focus-visible {
+  outline: none;
+}
+
+.timeline__button:focus-visible::after {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.timeline__now {
+  display: inline-block;
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-slonovina);
+  background-color: var(--color-inkoust);
+}
+
+/* Čas je v inkoustu: zlato na slonovině je s kontrastem 3 : 1 na samé hraně */
+.timeline__time {
+  font-family: var(--font-heading);
+  font-size: var(--text-number);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+}
+
+.timeline__title {
+  font-family: var(--font-body);
+  font-size: var(--text-body-wide);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.timeline__text {
+  margin-top: var(--space-1);
+  font-size: var(--text-note);
+  color: var(--color-grafit);
+}
+
+@media (min-width: 721px) {
+  .program {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 0.85fr) minmax(0, 1.5fr);
+    column-gap: var(--space-columns);
+  }
+
+  .program__intro {
+    margin-bottom: 0;
+  }
+
+  .timeline {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: start;
+  }
+
+  .timeline__item {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .timeline__time {
+    font-size: var(--text-number-wide);
+  }
+}
+
+/* ==========================================================================
+   Vystavovatelé
+   ========================================================================== */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+
+/* Kategorie jako stuhy s ostřihem vpravo (převzato z verze „ondrej“) */
+.filter__button {
+  min-height: var(--size-touch);
+  padding: 0 calc(var(--size-ribbon-notch) + var(--space-4)) 0 var(--space-4);
+  border: 0;
+  border-radius: 0;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--color-inkoust);
+  background-color: var(--color-slonovina);
+  clip-path: var(--clip-ribbon);
+  cursor: pointer;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.filter__button:hover {
+  background-color: var(--color-len);
+}
+
+.filter__button[aria-pressed="true"] {
+  color: var(--color-slonovina);
+  background-color: var(--color-inkoust);
+}
+
+/* Ostřih by vnější obrys usekl, proto je obrys zaměření uvnitř stuhy v barvě textu */
+.filter__button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -0.3125rem;
+}
+
+.filter__count {
+  margin-left: var(--space-1);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.vendors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  text-align: left;
+}
+
+.vendor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--line);
+  background-color: var(--color-slonovina);
+  transition: border-color var(--duration-fast);
+}
+
+.vendor[hidden] {
+  display: none;
+}
+
+/* Fotky a štítek leží v jedné buňce: delší text ji zvětší a nikdy se neořízne */
+.vendor__media {
+  display: grid;
+  flex: 1;
+  overflow: hidden;
+}
+
+.vendor__image,
+.vendor__note {
+  grid-area: 1 / 1;
+}
+
+.vendor__image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.vendor__image--second {
+  opacity: 0;
+  transition: opacity var(--duration-medium);
+}
+
+/* Papírový štítek vyjede přes spodní část fotky */
+.vendor__note {
+  z-index: 1;
+  align-self: end;
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--line-gold);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  background-color: var(--color-slonovina);
+}
+
+.vendor__try {
+  margin-top: var(--space-1);
+}
+
+.vendor__try strong {
+  font-weight: 600;
+}
+
+/* Bez JavaScriptu zůstává štítek vidět, jinak by se na dotyku nedal otevřít */
+@media (scripting: enabled) {
+  .vendor__note {
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform var(--duration-medium) var(--ease), visibility 0s var(--duration-medium);
+  }
+
+  .vendor--open .vendor__note {
+    visibility: visible;
+    transform: none;
+    transition: transform var(--duration-slow) var(--ease), visibility 0s;
+  }
+}
+
+.vendor--open {
+  border-color: var(--color-inkoust);
+}
+
+.vendor--open .vendor__image--second {
+  opacity: 1;
+}
+
+/* Tlačítko se jménem přidává js/main.js, jeho plocha pokrývá celou kartu */
+.vendor__button {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font-weight: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.vendor__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.vendor__button:focus-visible {
+  outline: none;
+}
+
+.vendor__button:focus-visible::before {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Znaménko plus, po otevření minus. Stejné má i rozbalovací dotaz. */
+.vendor__button::after,
+.faq__question::after {
+  content: "";
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  transition: background-size var(--duration-medium) var(--ease);
+}
+
+/* Při zavírání se minus změní v plus hned, ne až po doběhnutí animace (třídu přidává js/main.js) */
+.vendor--open .vendor__button::after,
+.faq__item[open]:not(.faq__item--closing) .faq__question::after {
+  background-size: 100% 1px, 1px 0;
+}
+
+/* Krátké zpoždění, aby karty neblikaly při přejíždění myší */
+@media (hover: hover) {
+  .vendor:hover {
+    border-color: var(--color-inkoust);
+  }
+
+  .vendor:hover .vendor__image--second {
+    opacity: 1;
+    transition-delay: var(--delay-hover);
+  }
+
+  .vendor:hover .vendor__note {
+    visibility: visible;
+    transform: none;
+    transition: transform var(--duration-slow) var(--ease) var(--delay-hover), visibility 0s var(--delay-hover);
+  }
+
+  .vendor:hover .vendor__button::after {
+    background-size: 100% 1px, 1px 0;
+  }
+}
+
+.vendor__body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.vendor__name {
+  font-size: var(--text-body-wide);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.vendor__category {
+  font-size: var(--text-small);
+  color: var(--color-grafit);
+}
+
+@media (min-width: 721px) {
+  .vendors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .vendor__name {
+    font-size: var(--text-lead);
+  }
+}
+
+@media (min-width: 961px) {
+  .vendors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Ohlasy
+   ========================================================================== */
+.quotes {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  text-align: left;
+}
+
+.quote {
+  padding-top: var(--space-5);
+  border-top: var(--line-gold);
+}
+
+.quote__text {
+  font-family: var(--font-heading);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-grafit);
+}
+
+.quote__author {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 721px) {
+  .quotes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* ==========================================================================
+   Praktické informace a vstupenky
+   ========================================================================== */
+/* Údaje o návštěvě: ikona vlevo, text vpravo; název řádku čte jen čtečka */
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  margin-top: var(--space-8);
+}
+
+.facts__term {
+  display: flex;
+  color: var(--color-zlato);
+}
+
+.facts__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.tickets {
+  align-self: start;
+  padding: var(--space-6) var(--space-5);
+  border: var(--line-dark);
+  border-top: var(--line-gold-strong);
+}
+
+.tickets__title {
+  font-size: var(--text-number-wide);
+  line-height: 1.1;
+}
+
+.prices {
+  margin-top: var(--space-5);
+  border-top: var(--line-dark);
+}
+
+.prices__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: var(--space-4);
+  border-bottom: var(--line-dark);
+}
+
+.prices__amount {
+  font-family: var(--font-heading);
+  font-size: var(--text-number-wide);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-zlato);
+}
+
+.tickets__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.tickets__actions .button {
+  flex: 1 1 auto;
+}
+
+.tickets__note {
+  margin-top: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-text-dark);
+}
+
+@media (min-width: 961px) {
+  .facts {
+    column-gap: var(--space-6);
+  }
+
+  .tickets {
+    padding: var(--space-8);
+  }
+}
+
+/* ==========================================================================
+   Časté dotazy
+   ========================================================================== */
+/* Seznam pod nadpisem: na střed, v šířce pro čtení, text zarovnaný doleva */
+.faq {
+  max-width: var(--size-text);
+  margin: var(--space-12) auto 0;
+  border-top: var(--line);
+  text-align: left;
+}
+
+.faq__item {
+  border-bottom: var(--line);
+}
+
+.faq__question {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-2) var(--space-5) 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-lead);
+  font-weight: 500;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__answer {
+  max-width: var(--size-text);
+  margin-bottom: var(--space-5);
+  color: var(--color-grafit);
+}
+
+/* ==========================================================================
+   Pro vystavovatele
+   ========================================================================== */
+.exhibit {
+  display: grid;
+  background-color: var(--color-krem);
+}
+
+/* Na mobilu bez fotky; díky loading="lazy" se ani nestáhne */
+.exhibit__media {
+  display: none;
+}
+
+.exhibit__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 12% 50%;
+}
+
+.exhibit__body {
+  padding: var(--space-section) var(--space-gutter);
+}
+
+.exhibit__list {
+  margin-top: var(--space-5);
+  padding-left: var(--space-5);
+  color: var(--color-grafit);
+}
+
+.exhibit__list li + li {
+  margin-top: var(--space-2);
+}
+
+.exhibit__list li::marker {
+  color: var(--color-zlato);
+}
+
+.exhibit__price {
+  width: fit-content;
+  min-width: 11.25rem;
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--line-gold);
+  font-family: var(--font-heading);
+  font-size: var(--text-number-wide);
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+}
+
+.exhibit__price-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-grafit);
+}
+
+.exhibit__action {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 721px) {
+  .exhibit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Na šířce text vlevo a fotka vpravo; na mobilu zůstává fotka nahoře */
+  .exhibit__media {
+    display: block;
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 27.5rem;
+  }
+
+  .exhibit__image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* Text drží u středu, aby levým okrajem lícoval s obsahem ostatních sekcí */
+  .exhibit__body {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: 100%;
+    max-width: calc(var(--size-content) / 2);
+    padding-block: var(--space-columns);
+  }
+}
+
+/* ==========================================================================
+   Checklist a formulář
+   ========================================================================== */
+/* Obálka checklistu je jen ozdoba, na mobilu se skrývá */
+.cover {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 13.75rem;
+  aspect-ratio: 3 / 4;
+  padding: var(--space-5);
+  border: var(--line);
+  border-top: var(--line-gold-strong);
+  text-align: center;
+  background-color: var(--color-krem);
+}
+
+.cover__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-number-wide);
+  line-height: 1.1;
+}
+
+.cover__note {
+  color: var(--color-grafit);
+}
+
+.form {
+  margin-top: var(--space-6);
+}
+
+.form__label {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.form__input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: var(--size-control);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-line-field);
+  border-radius: 0;
+  color: inherit;
+  background-color: var(--color-bila);
+}
+
+.form__input[aria-invalid="true"] {
+  border-color: var(--color-chyba);
+}
+
+.form__row .button {
+  flex: 1 0 auto;
+}
+
+.form__hint,
+.form__status {
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-grafit);
+}
+
+.form__status {
+  overflow-wrap: anywhere;
+}
+
+.form__status:empty {
+  margin-top: 0;
+}
+
+.form__status--info {
+  color: var(--color-inkoust);
+}
+
+.form__status--error {
+  font-weight: 500;
+  color: var(--color-chyba);
+}
+
+.form__status--success {
+  font-weight: 600;
+  color: var(--color-myrta);
+}
+
+@media (min-width: 721px) {
+  .cover {
+    display: flex;
+    justify-self: start;
+    width: 18.75rem;
+    max-width: 100%;
+  }
+
+  .form__row .button {
+    flex-grow: 0;
+  }
+}
+
+/* ==========================================================================
+   Sociální sítě
+   ========================================================================== */
+.socials {
+  border-top: var(--line);
+}
+
+.socials__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-8);
+}
+
+.socials__title {
+  font-size: var(--text-number-wide);
+  line-height: 1.1;
+}
+
+.socials__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.socials__link {
+  display: inline-flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--size-touch);
+  padding: 0 var(--space-4);
+  border: var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+
+.socials__link:hover {
+  border-color: var(--color-zlato);
+}
+
+/* ==========================================================================
+   Patička
+   ========================================================================== */
+.footer {
+  padding-block: var(--space-16) var(--space-8);
+  border-top: var(--line-gold-strong);
+  font-size: var(--text-note);
+  color: var(--color-text-dark);
+  background-color: var(--color-inkoust);
+}
+
+.footer__inner {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.footer__brand {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  align-self: start;
+}
+
+.footer__name {
+  font-family: var(--font-heading);
+  font-size: var(--text-card);
+  line-height: 1.2;
+  color: var(--color-slonovina);
+}
+
+.footer__title {
+  margin-bottom: var(--space-3);
+  color: var(--color-zlato);
+}
+
+.footer__link {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+/* Spodní řádek: copyright a autor webu (na mobilu pod sebou, od tabletu na krajích) */
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  justify-content: space-between;
+  padding-top: var(--space-5);
+  border-top: var(--line-dark);
+  font-size: var(--text-button);
+}
+
+.footer__maker {
+  font-weight: 600;
+  color: var(--color-slonovina);
+}
+
+@media (min-width: 721px) {
+  .footer__inner {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .footer__bottom {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   Omezení pohybu
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
     transition-duration: 0.01ms;
-    scroll-behavior: auto;
+    transition-delay: 0s;
+  }
+
+  .event:hover .event__image {
+    transform: none;
   }
 }

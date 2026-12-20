@@ -13,8 +13,14 @@ U nového projektu nejdřív spusť `/impeccable init`.
 ```
 index.html            vstupní stránka
 css/style.css         styly, proměnné v :root
-img/                  obrázky
-js/                   vanilla JS (vytvořit, až bude potřeba)
+img/                  obrázky, ikony; img/logo/ logo (myrta) v SVG, img/mobil/ menší verze fotek
+favicon.ico, apple-touch-icon.png, site.webmanifest  ikony webu
+js/main.js            mobilní menu, filtr vystavovatelů, formulář
+fonts/                lokální písma (woff2)
+PRODUCT.md            cíle, publikum, potvrzené a nepotvrzené údaje
+DESIGN.md             vizuální pravidla a tokeny
+tasklist.md           úkoly do spuštění webu
+Design manuál Svatební veletrh Říčany/  zadání: manuál a wireframe, neupravovat
 .claude/skills/       Impeccable + web-quality-skills
 .claude/agents/       agenti Impeccable
 .claude/settings.json hooky (Impeccable, kontrola prostředí), deklarace logo pluginu
@@ -61,10 +67,14 @@ js/                   vanilla JS (vytvořit, až bude potřeba)
 - Necommitovat bez mého schválení, nikdy nepushovat.
 - Neupravovat soubory v `.claude/skills/` (aktualizují se ze zdroje, viz README).
 
-## [DOPLNIT PRO PROJEKT]
-- Název projektu:
-- Doména:
-- Hosting a nasazení:
+## Projekt
+- Název projektu: Svatební veletrh Říčany (pracovní název)
+- Doména: svatebniveletrh-ricany.cz (podle manuálu, zatím nepotvrzená)
+- Hosting a nasazení: zatím nevybráno
+- Stav: hotová úvodní stránka s ukázkovými údaji. Co je potvrzené, je v PRODUCT.md.
+- Nepotvrzené údaje nevydávat za skutečné a nevymýšlet ohlasy, vystavovatele ani kontakty.
+- `noindex` v `index.html` odstranit až před spuštěním, po potvrzení údajů a s mým souhlasem.
+- Dokončené úkoly odškrtávat v `tasklist.md`.
 
 ## Logo design
 Pro návrh log se používá globální skill `logo-design`. Pokud není dostupný, řekni mi to, nabídni `/setup` a napiš instalační příkazy:

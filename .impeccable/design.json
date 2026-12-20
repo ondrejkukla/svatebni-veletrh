@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T20:44:44.349Z",
+  "title": "Design System: Svatební veletrh Říčany",
+  "extensions": {
+    "colorMeta": {
+      "inkoust": {
+        "role": "primary",
+        "displayName": "Inkoust",
+        "canonical": "#1f1d1a",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282624",
+          "#474541",
+          "#65635f",
+          "#888682",
+          "#aaa7a3",
+          "#cccac7",
+          "#efeeed"
+        ]
+      },
+      "zlato": {
+        "role": "secondary",
+        "displayName": "Zlato",
+        "canonical": "#b08a3e",
+        "tonalRamp": [
+          "#130900",
+          "#372200",
+          "#5f3e00",
+          "#805c00",
+          "#a58033",
+          "#c8a156",
+          "#e0c799",
+          "#f5eedf"
+        ]
+      },
+      "sampan": {
+        "role": "secondary",
+        "displayName": "Šampaň",
+        "canonical": "#a88a57",
+        "tonalRamp": [
+          "#110a01",
+          "#342303",
+          "#5a4009",
+          "#7a5e2b",
+          "#9f814e",
+          "#c1a36f",
+          "#dcc8a7",
+          "#f4eee3"
+        ]
+      },
+      "myrta": {
+        "role": "tertiary",
+        "displayName": "Myrta",
+        "canonical": "#3f5145",
+        "tonalRamp": [
+          "#080d09",
+          "#1f2922",
+          "#394a3e",
+          "#56695c",
+          "#788c7f",
+          "#99aea0",
+          "#c1cec5",
+          "#ebf0ed"
+        ]
+      },
+      "slonovina": {
+        "role": "neutral",
+        "displayName": "Slonovina",
+        "canonical": "#faf7f1",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282623",
+          "#474540",
+          "#65635e",
+          "#888680",
+          "#aaa7a2",
+          "#cccac6",
+          "#efeeed"
+        ]
+      },
+      "krem": {
+        "role": "neutral",
+        "displayName": "Krém",
+        "canonical": "#f1ebdf",
+        "tonalRamp": [
+          "#0c0b08",
+          "#292620",
+          "#49443b",
+          "#686358",
+          "#8b867b",
+          "#ada79c",
+          "#cecac3",
+          "#efeeec"
+        ]
+      },
+      "len": {
+        "role": "neutral",
+        "displayName": "Len",
+        "canonical": "#e3d9c6",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2b261c",
+          "#4c4435",
+          "#6b6251",
+          "#8e8574",
+          "#b0a794",
+          "#d0cabe",
+          "#f0eeea"
+        ]
+      },
+      "grafit": {
+        "role": "neutral",
+        "displayName": "Grafit",
+        "canonical": "#6a645b",
+        "tonalRamp": [
+          "#0d0b08",
+          "#292621",
+          "#4a443c",
+          "#686259",
+          "#8b857c",
+          "#ada79d",
+          "#cecac3",
+          "#f0eeec"
+        ]
+      },
+      "bila": {
+        "role": "neutral",
+        "displayName": "Bílá",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#636363",
+          "#868686",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "chyba": {
+        "role": "neutral",
+        "displayName": "Chyba",
+        "canonical": "#a1182c",
+        "tonalRamp": [
+          "#1f0002",
+          "#51000c",
+          "#88001a",
+          "#af2937",
+          "#d95259",
+          "#ff7579",
+          "#ffaeac",
+          "#ffe6e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hlavní nadpis stránky."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nadpisy sekcí."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nadpisy karet."
+      },
+      "number": {
+        "displayName": "Number",
+        "purpose": "Časy a ceny."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Běžný text."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Tlačítka, verzálky."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, menu a popisky, verzálky."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "160ms",
+        "purpose": "Změna barvy textu a rámečku při najetí."
+      },
+      {
+        "name": "duration-slow",
+        "value": "500ms",
+        "purpose": "Prolnutí fotek programu, vyjetí štítku vystavovatele, zvětšení fotky akce, ztmavnutí hlavičky."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Doběh ovládacích prvků, štítků a přesunu karet."
+      },
+      {
+        "name": "duration-medium",
+        "value": "280ms",
+        "purpose": "Výplň tlačítka, linka v menu, otevření dotazu, ryska programu."
+      },
+      {
+        "name": "duration-draw",
+        "value": "700ms",
+        "purpose": "Kreslení linek a částí monogramu."
+      },
+      {
+        "name": "delay-hover",
+        "value": "80ms",
+        "purpose": "Zpoždění štítku vystavovatele při přejíždění myší."
+      },
+      {
+        "name": "ease-draw",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Kreslení monogramu."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "721px"
+      },
+      {
+        "name": "menu",
+        "value": "861px"
+      },
+      {
+        "name": "desktop",
+        "value": "961px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hlavní tlačítko",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hlavní akce, jedna na pohled.",
+      "html": "<button class=\"ds-btn-primary\">Koupit vstupenku</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: 0 1.5rem; border: 1px solid var(--color-inkoust); border-radius: 0; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms; color: var(--color-slonovina); background: var(--color-inkoust); } .ds-btn-primary:hover { border-color: var(--color-inkoust-hover); background: var(--color-inkoust-hover); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ds-focus, var(--color-inkoust)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Obrysové tlačítko",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Vedlejší akce na světlém pozadí.",
+      "html": "<button class=\"ds-btn-outline\">Chci vystavovat</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: 0 1.5rem; border: 1px solid var(--color-inkoust); border-radius: 0; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms; color: var(--color-inkoust); background: transparent; } .ds-btn-outline:hover { color: var(--color-slonovina); background: var(--color-inkoust); } .ds-btn-outline:focus-visible { outline: 2px solid var(--ds-focus, var(--color-inkoust)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Světlé tlačítko",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Hlavní akce na inkoustovém pásu.",
+      "html": "<div class=\"ds-ink\"><button class=\"ds-btn-light\">Objednat e-mailem</button></div>",
+      "css": ".ds-ink { padding: 1.5rem; background: var(--color-inkoust); --ds-focus: var(--color-sampan); } .ds-btn-light { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: 0 1.5rem; border: 1px solid var(--color-inkoust); border-radius: 0; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms; border-color: var(--color-slonovina); color: var(--color-inkoust); background: var(--color-slonovina); } .ds-btn-light:hover { border-color: var(--color-zlato); background: var(--color-zlato); } .ds-btn-light:focus-visible { outline: 2px solid var(--ds-focus, var(--color-inkoust)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Filtr kategorií",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Přepínání kategorií vystavovatelů.",
+      "html": "<div class=\"ds-filter\"><button class=\"ds-chip\" aria-pressed=\"true\">Vše</button><button class=\"ds-chip\" aria-pressed=\"false\">Šaty</button><button class=\"ds-chip\" aria-pressed=\"false\">Dorty</button></div>",
+      "css": ".ds-filter { display: flex; gap: 0.5rem; } .ds-chip { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--color-len); border-radius: 0; font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-inkoust); background: var(--color-slonovina); cursor: pointer; transition: border-color 160ms; } .ds-chip:hover { border-color: var(--color-inkoust); } .ds-chip[aria-pressed=\"true\"] { border-color: var(--color-inkoust); color: var(--color-slonovina); background: var(--color-inkoust); } .ds-chip:focus-visible { outline: 2px solid var(--color-inkoust); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pole pro e-mail",
+      "kind": "input",
+      "refersTo": "input-email",
+      "description": "Popisek vždy nad polem.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-email\">Váš e-mail</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\"></div>",
+      "css": ".ds-label { display: block; margin-bottom: 0.5rem; font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-inkoust); } .ds-input { width: 100%; min-height: 3.125rem; padding: 0 1rem; border: 1px solid var(--color-line-field); border-radius: 0; font-family: var(--font-body); font-size: 1.0625rem; color: var(--color-inkoust); background: var(--color-bila); } .ds-input:focus-visible { outline: 2px solid var(--color-inkoust); outline-offset: 3px; } .ds-input[aria-invalid=\"true\"] { border-color: var(--color-chyba); }"
+    },
+    {
+      "name": "Hlavní menu",
+      "kind": "nav",
+      "description": "Menu na počítači, podtržení zlatou linkou.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">Program</a><a class=\"ds-nav-link\" href=\"#\">Vystavovatelé</a><a class=\"ds-nav-link\" href=\"#\">Dotazy</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 2rem; border-block: 1px solid var(--color-len); padding-block: 0.25rem; background: var(--color-slonovina); } .ds-nav-link { display: flex; align-items: center; min-height: 2.75rem; font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-inkoust); text-decoration: underline transparent 2px; text-underline-offset: 0.6em; transition: text-decoration-color 160ms; } .ds-nav-link:hover { text-decoration-color: var(--color-zlato); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-inkoust); outline-offset: 3px; }"
+    },
+    {
+      "name": "Karta vystavovatele",
+      "kind": "card",
+      "refersTo": "vendor-card",
+      "description": "Čtvercová fotografie, jméno a kategorie.",
+      "html": "<article class=\"ds-vendor\"><div class=\"ds-vendor-photo\"></div><div class=\"ds-vendor-body\"><h3 class=\"ds-vendor-name\">Jméno vystavovatele</h3><p class=\"ds-vendor-cat\">Kategorie</p></div></article>",
+      "css": ".ds-vendor { max-width: 16rem; border: 1px solid var(--color-len); background: var(--color-slonovina); } .ds-vendor-photo { aspect-ratio: 1; background: var(--color-krem); } .ds-vendor-body { padding: 0.75rem 1rem 1rem; } .ds-vendor-name { margin: 0; font-family: var(--font-heading); font-size: 1.1875rem; font-weight: 500; line-height: 1.25; color: var(--color-inkoust); } .ds-vendor-cat { margin: 0; font-family: var(--font-body); font-size: 0.875rem; color: var(--color-grafit); }"
+    },
+    {
+      "name": "Řádek programu",
+      "kind": "custom",
+      "description": "Čas patkovým písmem, název a popis.",
+      "html": "<div class=\"ds-row\"><time class=\"ds-time\">14:30</time><div><h3 class=\"ds-row-title\">Módní přehlídka</h3><p class=\"ds-row-text\">Svatební šaty a obleky místních salonů.</p></div></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 6rem 1fr; gap: 1.25rem; align-items: baseline; padding-block: 1.25rem; border-block: 1px solid var(--color-len); color: var(--color-inkoust); } .ds-time { font-family: var(--font-heading); font-size: 1.875rem; line-height: 1; } .ds-row-title { margin: 0; font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; line-height: 1.35; } .ds-row-text { margin: 0.25rem 0 0; font-family: var(--font-body); font-size: 0.9375rem; color: var(--color-grafit); }"
+    },
+    {
+      "name": "Vstupenky",
+      "kind": "custom",
+      "description": "Orámovaný lístek se zlatou horní hranou na inkoustu.",
+      "html": "<div class=\"ds-tickets\"><div class=\"ds-price\"><span>1 osoba</span><strong>150 Kč</strong></div><div class=\"ds-price\"><span>pár</span><strong>250 Kč</strong></div></div>",
+      "css": ".ds-tickets { padding: 2rem; border: 1px solid var(--color-line-dark); border-top: 3px solid var(--color-zlato); color: var(--color-slonovina); background: var(--color-inkoust); font-family: var(--font-body); } .ds-price { display: flex; justify-content: space-between; align-items: baseline; padding-block: 1rem; border-bottom: 1px solid var(--color-line-dark); } .ds-price strong { font-family: var(--font-heading); font-size: 1.875rem; font-weight: 400; line-height: 1; color: var(--color-zlato); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Svatební papírnictví",
+    "overview": "Web vypadá jako sada svatebních tiskovin: krémový papír, černý inkoust a tenká zlatá linka. Elegance vzniká z prostoru a přesného zarovnání, ne z ozdob. Hlavní roli mají fotografie, barva se drží zpátky.\n\nRozvržení je redakční. Velké fotografie přes celou šířku střídají klidné textové plochy a informace jako datum, čas a cena jsou vysázené patkovým písmem, protože právě ony jsou hlavním prvkem. Značka působí čistě, profesionálně a vřele.\n\nVzhled je jen světlý. Tmavý režim systému ho nemění, papír zůstává papírem.",
+    "keyCharacteristics": [
+      "Ostré hrany všude, zaoblení jen v monogramu",
+      "Teplé světlé plochy oddělené tenkou linkou, bez stínů",
+      "Patkové nadpisy a čísla, bezpatkový text",
+      "Prostrkané verzálky jen pro menu, tlačítka a metadata",
+      "Zlatá jen jako linka nebo číslo na tmavém pásu"
+    ],
+    "rules": [
+      {
+        "name": "The Gold Line Rule",
+        "body": "Zlatá je na světlém pozadí jen linka, nikdy text. Na slonovině má kontrast 3,0 : 1, na krému méně. Časy programu jsou proto inkoustové v manuálu i na webu.",
+        "section": "colors"
+      },
+      {
+        "name": "The Myrtle Rule",
+        "body": "Zelená patří monogramu a potvrzení úspěchu. Jako barva plochy nebo tlačítka se nepoužívá.",
+        "section": "colors"
+      },
+      {
+        "name": "The Upright Rule",
+        "body": "Vše se sází vzpřímeně. Kurzíva, rukopisná ani ozdobná písma se nepoužívají a řezy nepřesahují 600.",
+        "section": "typography"
+      },
+      {
+        "name": "The Caps Rule",
+        "body": "Verzálky patří menu, tlačítkům, filtrům a řádkům metadat. Nadpisy ani odstavce se jimi nesázejí.",
+        "section": "typography"
+      },
+      {
+        "name": "The Czech Spacing Rule",
+        "body": "Za jednopísmennou předložkou a spojkou a uvnitř data, času a ceny je nezlomitelná mezera.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Rule",
+        "body": "Karta leží na fotografii jako papír: plná barva, tenký rámeček, zlatá horní hrana. Stín, průhlednost ani rozostření k ní nepatří. Rozostřuje se jen úvodní fotka pod kartou, postupně podle posunu stránky, a při omezeném pohybu zůstává ostrá.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do brát barvy, písma a mezery jen z proměnných v `:root`.",
+      "Do sázet data, časy a ceny písmem Newsreader, aby byly hlavním prvkem. V řádcích metadat zůstává Instrument Sans.",
+      "Do držet kontrast textu podle WCAG AA: 4,5 : 1, u velkého textu 3 : 1.",
+      "Do dělat dotykové plochy aspoň 44 px vysoké.",
+      "Do používat světlé, přirozené a mírně teplé fotografie s klidným místem pro kartu.",
+      "Do respektovat nastavení omezeného pohybu."
+    ],
+    "donts": [
+      "Don't přidávat stíny, přechody, vzory ani ornamenty.",
+      "Don't zaoblovat rohy.",
+      "Don't psát zlatou na světlé pozadí.",
+      "Don't používat kurzívu, rukopisná písma ani nadpisy ve verzálkách.",
+      "Don't klást text přímo přes fotografii. Patří na kartu.",
+      "Don't deformovat, otáčet ani přebarvovat logo.",
+      "Don't používat plné, barevné ani 3D ikony a emoji. Ikony jsou lineární s tahem 1,5 px a mají textový popisek."
+    ]
+  }
+}
