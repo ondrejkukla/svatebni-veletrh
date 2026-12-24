@@ -81,66 +81,17 @@ document.addEventListener('click', (event) => {
 // Kolečko nebo dotyk během animace ji přeruší, aby rolování nebojovalo s uživatelem
 ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, () => cancelAnimationFrame(anchorFrame), { passive: true }));
 
-// Program dne: zlatá osa a zvýraznění bodu, který návštěvník právě čte, vybral nebo má pod myší
+// Program dne: zlatá osa se kreslí podle posunu stránky
 const timeline = document.querySelector('.timeline');
 const programItems = [...timeline.querySelectorAll('.timeline__item')];
 const READING_LINE = 0.62; // výška okna, u které je konec zlaté osy
-let scrolledItem = 0;
-let selectedItem = 0;
-let hoveredItem = null;
-
-const showProgramItem = () => {
-  const active = hoveredItem ?? selectedItem;
-  programItems.forEach((item, index) => {
-    item.classList.toggle('timeline__item--active', index === active);
-    item.querySelector('button').setAttribute('aria-pressed', String(index === active));
-  });
-};
-
-const selectProgramItem = (index) => {
-  if (selectedItem === index) return;
-  selectedItem = index;
-  showProgramItem();
-};
 
 const updateProgram = () => {
   const line = window.innerHeight * READING_LINE;
   const box = timeline.getBoundingClientRect();
   const progress = Math.min(Math.max((line - box.top) / box.height, 0), 1);
   timeline.style.setProperty('--program-progress', reducedMotion.matches ? '1' : progress.toFixed(3));
-
-  const passed = programItems.filter((item) => item.getBoundingClientRect().top <= line).length;
-  const current = Math.max(passed - 1, 0);
-  if (current === scrolledItem) return;
-  scrolledItem = current;
-  // Při ovládání klávesnicí má přednost zaměřený bod
-  if (!timeline.querySelector(':focus-visible')) selectProgramItem(current);
 };
-
-programItems.forEach((item, index) => {
-  const title = item.querySelector('.timeline__title');
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'timeline__button';
-  button.append(...title.childNodes);
-  title.append(button);
-
-  button.addEventListener('click', () => selectProgramItem(index));
-  button.addEventListener('focus', () => {
-    if (button.matches(':focus-visible')) selectProgramItem(index);
-  });
-  item.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    hoveredItem = index;
-    showProgramItem();
-  });
-  item.addEventListener('pointerleave', () => {
-    if (hoveredItem !== index) return;
-    hoveredItem = null;
-    showProgramItem();
-  });
-});
-showProgramItem();
 
 // V den akce označit probíhající bod. Čas se bere pražský, ne podle zařízení.
 const pragueClock = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague', dateStyle: 'short', timeStyle: 'short' });
@@ -158,6 +109,42 @@ const updateNow = () => {
 
 updateNow();
 setInterval(updateNow, 30000);
+
+// Lístky do tomboly: počet, celková cena a předvyplněný e-mail s objednávkou
+const quantity = document.querySelector('.quantity');
+if (quantity) {
+  const countInput = quantity.querySelector('.quantity__input');
+  const sum = quantity.querySelector('.quantity__sum');
+  const order = document.querySelector('.quantity__order');
+  const [stepDown, stepUp] = quantity.querySelectorAll('.quantity__step');
+  const price = Number(quantity.dataset.price);
+  const min = Number(countInput.min);
+  const max = Number(countInput.max);
+  const orderBase = order.href.split('&')[0];
+  const priceFormat = new Intl.NumberFormat('cs-CZ');
+  const ticketWord = (n) => (n === 1 ? 'lístek' : n >= 2 && n <= 4 ? 'lístky' : 'lístků');
+
+  const updateQuantity = (value) => {
+    const count = Math.min(Math.max(Math.round(Number(value)) || min, min), max);
+    countInput.value = String(count);
+    const total = `${priceFormat.format(count * price)}\u00a0Kč`;
+    sum.textContent = total;
+    stepDown.disabled = count <= min;
+    stepUp.disabled = count >= max;
+    const body = `Dobrý den,\n\nobjednávám ${count} ${ticketWord(count)} do tomboly (celkem ${total}).\n\nJméno:\nTelefon:\n`;
+    order.href = `${orderBase}&body=${encodeURIComponent(body)}`;
+  };
+
+  [stepDown, stepUp].forEach((button) => {
+    button.addEventListener('click', () => updateQuantity(Number(countInput.value) + Number(button.dataset.step)));
+  });
+  // Při psaní přepočítat průběžně, opravit až po opuštění pole (aby šlo smazat a napsat jiné číslo)
+  countInput.addEventListener('input', () => {
+    if (countInput.value !== '') updateQuantity(countInput.value);
+  });
+  countInput.addEventListener('change', () => updateQuantity(countInput.value));
+  updateQuantity(countInput.value);
+}
 
 // Úvodní fotka a hlavička při posouvání
 const header = document.querySelector('.header');

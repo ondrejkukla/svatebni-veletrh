@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Svatební veletrh Říčany | sobota 13. 3. 2027</title>
+  <title>Veletrh Svatba s klidem</title>
   <meta name="description" content="Místní svatební dodavatelé, módní přehlídka a ochutnávky na jednom místě. Sobota 13. 3. 2027, 10–17 h, Kulturní sál Říčany.">
   <!-- Pracovní verze s ukázkovými údaji: před spuštěním řádek robots odstranit (viz tasklist.md). -->
   <meta name="robots" content="noindex, nofollow">
@@ -29,12 +29,13 @@
     <symbol id="ikona-misto" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
     <symbol id="ikona-auto" viewBox="0 0 24 24"><path d="M4 16.5v-4l2-5h12l2 5v4zM4 16.5V19h3v-2.5M17 16.5V19h3v-2.5M4 12.5h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="7.5" cy="14.5" r=".75" fill="currentColor"/><circle cx="16.5" cy="14.5" r=".75" fill="currentColor"/></symbol>
     <symbol id="ikona-vlak" viewBox="0 0 24 24"><path d="M7 3.5h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2zM5 10.5h14M8.5 17.5 6.5 21M15.5 17.5l2 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8.75" cy="14" r=".75" fill="currentColor"/><circle cx="15.25" cy="14" r=".75" fill="currentColor"/></symbol>
-    <symbol id="ikona-sipka" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ikona-sipka" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ikona-sipka-dolu" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
   <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 
-  <p class="announcement">Předprodej vstupenek běží do 28.&nbsp;února. <a class="announcement__link" href="#vstupenky">Koupit vstupenku</a></p>
+  <p class="announcement">Předprodej vstupenek běží do 28.&nbsp;února. <a class="announcement__link" href="#tombola">Koupit vstupenku</a></p>
 
   <header class="header">
     <!-- Horní řádek: logo (myrta, název a heslo) -->
@@ -49,7 +50,7 @@
         </span>
       </a>
     </div>
-    <!-- Spodní řádek: položky menu a stuha vstupenek, vše na střed -->
+    <!-- Spodní řádek: položky menu a stuha tomboly, vše na střed -->
     <nav class="nav" id="menu" aria-label="Hlavní menu">
       <ul class="nav__list container">
         <li><a class="nav__link" href="#program">Program</a></li>
@@ -58,7 +59,7 @@
         <li><a class="nav__link" href="#dotazy">Dotazy</a></li>
         <li><a class="nav__link" href="#pro-vystavovatele">Pro vystavovatele</a></li>
         <li><a class="nav__link" href="#kontakt">Kontakt</a></li>
-        <li class="nav__ticket"><a class="nav__ticket-ribbon" href="#vstupenky">Vstupenky</a></li>
+        <li class="nav__ticket"><a class="nav__ticket-ribbon" href="#tombola">Tombola</a></li>
       </ul>
     </nav>
   </header>
@@ -95,7 +96,7 @@
                 <p class="cesta__kdo">Plánujete svatbu</p>
                 <p class="cesta__nadpis">Snoubenci</p>
               </div>
-              <a class="cesta__odkaz" href="#vstupenky">Koupit vstupenku <svg class="cesta__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg></a>
+              <a class="cesta__odkaz" href="#tombola">Koupit vstupenku <svg class="cesta__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka"/></svg></a>
             </div>
             <span class="rozcestnik__nebo" aria-hidden="true">nebo</span>
             <div class="cesta cesta--vystavovatele">
@@ -115,14 +116,14 @@
         <h2 class="heading" id="den-nadpis">Co můžete očekávat?</h2>
         <hr class="rule">
         <div class="events">
-          <!-- Hlavní příspěvek: na počítači širší sloupec a větší písmo -->
+          <!-- Hlavní příspěvek: stejně velký jako ostatní, odliší ho jen plné tlačítko -->
           <article class="event event--featured">
             <div class="event__media"><img class="event__image event__image--stand" src="img/stanek.webp" srcset="img/mobil/stanek-560.webp 560w, img/mobil/stanek-960.webp 960w, img/stanek.webp 1200w" sizes="(max-width: 720px) and (min-resolution: 2.5dppx) 68vw, (min-width: 961px) min(50vw, 600px), (min-width: 721px) 90vw, 101vw" width="1200" height="798" alt="Stánek vystavovatele se svíčkami, rámečky a ručníky" loading="lazy">
               <p class="ribbon event__ribbon">Celý den, hlavní sál</p>
             </div>
             <h3 class="event__title">Veletrh dodavatelů</h3>
             <p class="event__text">Přes 40 místních dodavatelů od šatů po místa na obřad.</p>
-            <a class="event__action button button--outline" href="#vstupenky">Koupit vstupenku</a>
+            <a class="event__action button button--ribbon" href="#vystavovatele">Seznam dodavatelů</a>
           </article>
           <article class="event">
             <div class="event__media"><img class="event__image" src="img/par.webp" srcset="img/mobil/par-560.webp 560w, img/mobil/par-960.webp 960w, img/mobil/par-1400.webp 1400w, img/par.webp 1800w" sizes="(max-width: 720px) and (min-resolution: 2.5dppx) 81vw, (min-width: 961px) min(60vw, 720px), (min-width: 721px) 97vw, 121vw" width="1800" height="1004" alt="Usměvavá nevěsta drží ženicha za ruku v sále" loading="lazy">
@@ -130,7 +131,6 @@
             </div>
             <h3 class="event__title">Módní přehlídka</h3>
             <p class="event__text">Svatební šaty a&nbsp;obleky salonů z&nbsp;Říčan a&nbsp;okolí.</p>
-            <a class="event__action button button--outline" href="#program">Celý program</a>
           </article>
           <article class="event">
             <div class="event__media"><img class="event__image" src="img/ruce.webp" srcset="img/mobil/ruce-560.webp 560w, img/mobil/ruce-960.webp 960w, img/ruce.webp 1200w" sizes="(max-width: 720px) and (min-resolution: 2.5dppx) 68vw, (min-width: 961px) min(50vw, 600px), (min-width: 721px) 81vw, 101vw" width="1200" height="800" alt="Ruce nevěsty se zásnubním prstenem a kyticí" loading="lazy">
@@ -138,11 +138,12 @@
             </div>
             <h3 class="event__title">Ochutnávky a&nbsp;tombola</h3>
             <p class="event__text">Dorty, víno a&nbsp;káva. Každá vstupenka hraje v&nbsp;tombole.</p>
-            <a class="event__action button button--outline" href="#program">Celý program</a>
           </article>
         </div>
         <!-- Na mobilu jediné tlačítko místo tlačítek u karet -->
-        <a class="events__action button" href="#vstupenky">Koupit vstupenku</a>
+        <a class="events__action button button--ribbon" href="#vystavovatele">Seznam dodavatelů</a>
+        <!-- Odkaz na program, který následuje hned pod sekcí -->
+        <a class="events__program" href="#program">Celý program <svg class="events__sipka" aria-hidden="true" focusable="false"><use href="#ikona-sipka-dolu"/></svg></a>
       </div>
     </section>
 
@@ -151,7 +152,7 @@
         <div class="program__intro">
           <h2 class="heading" id="program-nadpis">Program dne</h2>
           <p class="lead">Výstava běží celý den, doprovodný program probíhá na pódiu v&nbsp;hlavním sále.</p>
-          <a class="split__action button" href="#vstupenky">Koupit vstupenku</a>
+          <a class="split__action button button--ribbon" href="#tombola">Lístek do tomboly</a>
         </div>
         <!-- data-date a data-end (konec posledního bodu) řídí štítek „Právě probíhá“ v den akce. -->
         <ol class="timeline" role="list" data-date="2027-03-13" data-end="17:00">
@@ -257,7 +258,7 @@
       <div class="container split split--even">
         <div>
           <h2 class="heading" id="info-nadpis">Navštivte veletrh</h2>
-          <p class="lead">Vstupenku si zajistěte předem, nebo přijďte rovnou. Na místě bude pokladna.</p>
+          <p class="lead">Vstup na veletrh je zdarma. Lístky do tomboly si můžete objednat předem.</p>
           <dl class="facts">
             <dt class="facts__term"><svg class="facts__icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#ikona-kalendar"/></svg><span class="visually-hidden">Kdy</span></dt><dd class="facts__value">sobota 13.&nbsp;3.&nbsp;2027, 10:00–17:00</dd>
             <dt class="facts__term"><svg class="facts__icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#ikona-misto"/></svg><span class="visually-hidden">Kde</span></dt><dd class="facts__value">Kulturní sál, Masarykovo náměstí, Říčany</dd>
@@ -265,19 +266,29 @@
             <dt class="facts__term"><svg class="facts__icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#ikona-vlak"/></svg><span class="visually-hidden">Vlakem</span></dt><dd class="facts__value">linka S9 z&nbsp;Prahy hlavního nádraží</dd>
           </dl>
         </div>
-        <div class="tickets" id="vstupenky">
-          <h3 class="tickets__title">Vstupenky</h3>
+        <div class="tickets" id="tombola">
+          <h3 class="tickets__title">Lístek do tomboly</h3>
           <ul class="prices" role="list">
-            <li class="prices__item"><span class="prices__label">1 osoba</span> <strong class="prices__amount">150&nbsp;Kč</strong></li>
-            <li class="prices__item"><span class="prices__label">pár</span> <strong class="prices__amount">250&nbsp;Kč</strong></li>
-            <li class="prices__item"><span class="prices__label">děti do 12&nbsp;let</span> <strong class="prices__amount">0&nbsp;Kč</strong></li>
+            <li class="prices__item"><span class="prices__label">1 lístek</span> <strong class="prices__amount">100&nbsp;Kč</strong></li>
           </ul>
-          <!-- Dočasně přes e-mail. Po výběru prodejce nahradit href adresou předprodeje a text „Koupit vstupenku“. -->
+          <!-- Počet lístků: tlačítka − a + a přepočet ceny obsluhuje js/main.js, počet se doplní do e-mailu -->
+          <div class="quantity" data-price="100">
+            <label class="quantity__label" for="pocet-listku">Počet lístků</label>
+            <div class="quantity__row">
+              <div class="quantity__control">
+                <button class="quantity__step" type="button" data-step="-1" aria-label="Ubrat lístek" aria-controls="pocet-listku">−</button>
+                <input class="quantity__input" id="pocet-listku" type="number" inputmode="numeric" min="1" max="50" step="1" value="1">
+                <button class="quantity__step" type="button" data-step="1" aria-label="Přidat lístek" aria-controls="pocet-listku">+</button>
+              </div>
+              <p class="quantity__total" aria-live="polite">Celkem <strong class="quantity__sum">100&nbsp;Kč</strong></p>
+            </div>
+          </div>
+          <!-- Dočasně přes e-mail. Po výběru prodejce nahradit href adresou předprodeje. -->
           <div class="tickets__actions">
-            <a class="button button--light" href="mailto:info@svatebniveletrh-ricany.cz?subject=Objedn%C3%A1vka%20vstupenek">Objednat e-mailem</a>
+            <a class="button button--light quantity__order" href="mailto:info@svatebniveletrh-ricany.cz?subject=Objedn%C3%A1vka%20l%C3%ADstk%C5%AF%20do%20tomboly">Objednat e-mailem</a>
             <a class="button button--outline-light" href="https://mapy.com/cs/zakladni?q=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%2C%20%C5%98%C3%AD%C4%8Dany">Otevřít mapu</a>
           </div>
-          <p class="tickets__note">Do e-mailu napište počet a&nbsp;typ vstupenek. Mapa se otevře na webu Mapy.com.</p>
+          <p class="tickets__note">Zvolený počet lístků se doplní do e-mailu. Mapa se otevře na webu Mapy.com.</p>
         </div>
       </div>
     </section>
@@ -308,7 +319,7 @@
         </ul>
         <p class="exhibit__price"><span class="exhibit__price-label meta">Stánek od</span> 2&nbsp;900&nbsp;Kč</p>
         <!-- Dočasně přes e-mail, než vznikne stránka s ceníkem a přihláškou. -->
-        <a class="exhibit__action button" href="mailto:info@svatebniveletrh-ricany.cz?subject=P%C5%99ihl%C3%A1%C5%A1ka%20vystavovatele">Požádat o&nbsp;přihlášku</a>
+        <a class="exhibit__action button button--ribbon" href="mailto:info@svatebniveletrh-ricany.cz?subject=P%C5%99ihl%C3%A1%C5%A1ka%20vystavovatele">Požádat o&nbsp;přihlášku</a>
       </div>
     </section>
 
@@ -328,7 +339,7 @@
             <label class="form__label meta" for="email">Váš e-mail</label>
             <div class="form__row">
               <input class="form__input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-napoveda email-stav">
-              <button class="button" type="submit">Poslat checklist</button>
+              <button class="button button--ribbon" type="submit">Poslat checklist</button>
             </div>
             <p class="form__hint" id="email-napoveda">Odhlásit se můžete jedním klikem.</p>
             <p class="form__status" id="email-stav" role="status"></p>
@@ -355,7 +366,7 @@
     <div class="footer__inner container">
       <div class="footer__brand">
         <svg class="footer__mark myrta myrta--light" width="36" height="36" aria-hidden="true" focusable="false"><use href="#myrta"/></svg>
-        <p class="footer__name">Svatební veletrh Říčany</p>
+        <p class="footer__name">Svatební veletrh <span class="footer__dash" aria-hidden="true">–</span> Svatba s&nbsp;klidem</p>
       </div>
       <div>
         <h2 class="footer__title meta">Kontakt</h2>
@@ -366,7 +377,7 @@
         <p>Kulturní sál<br>Masarykovo náměstí, Říčany</p>
       </div>
       <div class="footer__bottom">
-        <p>© 2027 Svatební veletrh Říčany</p>
+        <p>© 2027 Svatební veletrh – Svatba s&nbsp;klidem</p>
         <p>Web vytvořilo <a class="footer__link footer__maker" href="https://onji.cz">onji.cz</a></p>
       </div>
     </div>

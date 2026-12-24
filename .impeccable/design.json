@@ -205,7 +205,7 @@
       {
         "name": "duration-medium",
         "value": "280ms",
-        "purpose": "Výplň tlačítka, linka v menu, otevření dotazu, ryska programu."
+        "purpose": "Výplň tlačítka, linka v menu, otevření dotazu."
       },
       {
         "name": "duration-draw",

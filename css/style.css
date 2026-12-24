@@ -107,6 +107,8 @@
   --line-gold-strong: 3px solid var(--color-zlato);
   --size-ribbon-notch: 0.625rem;
   --clip-ribbon: polygon(0 0, 100% 0, calc(100% - var(--size-ribbon-notch)) 50%, 100% 100%, 0 100%);
+  /* Obdélník se stejnými body jako stuha, aby se zářez dal plynule vykreslit */
+  --clip-rectangle: polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%);
 
   /* Pohyb */
   --duration-fast: 160ms;
@@ -449,6 +451,19 @@ main:focus {
 
 .button--outline-light:hover {
   color: var(--color-inkoust);
+}
+
+/* Tlačítko ve tvaru stuhy: stejný ostřih vpravo jako stuha „Tombola“ v hlavičce */
+.button--ribbon {
+  padding-right: calc(var(--size-ribbon-notch) + var(--space-6));
+  border: 0;
+  clip-path: var(--clip-ribbon);
+}
+
+/* Ostřih by vnější obrys usekl, proto je obrys uvnitř stuhy */
+.button--ribbon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -0.3125rem;
 }
 
 /* ==========================================================================
@@ -1120,16 +1135,38 @@ main:focus {
   margin-top: var(--space-12);
 }
 
-/* Hlavní příspěvek má větší nadpis a text */
-.event--featured .event__title {
-  font-size: var(--text-heading);
-  line-height: 1.1;
+/* Odkaz na program se šipkou dolů; písmo stejné jako text karet, podtržení jako u rozcestníku */
+.events__program {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  min-height: var(--size-touch);
+  margin: var(--space-8) auto 0;
+  color: var(--color-inkoust);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--duration-medium) var(--ease);
 }
 
-.event--featured .event__text {
-  max-width: 44ch;
-  font-size: var(--text-lead);
+.events__program:hover,
+.events__program:focus-visible {
+  text-decoration-color: var(--color-zlato);
 }
+
+/* Jednoduchá šipka V dolů; při najetí se posune směrem k programu */
+.events__sipka {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: translate var(--duration-medium) var(--ease);
+}
+
+.events__program:hover .events__sipka {
+  translate: 0 var(--space-1);
+}
+
 
 /* Tablet: hlavní příspěvek přes celou šířku, další dva vedle sebe */
 @media (min-width: 721px) {
@@ -1159,10 +1196,10 @@ main:focus {
   }
 }
 
-/* Počítač: hlavní příspěvek v širším sloupci, fotky ve stejné výšce */
+/* Počítač: tři stejně široké karty, hlavní pozná návštěvník podle plného tlačítka */
 @media (min-width: 961px) {
   .events {
-    grid-template-columns: 1.7fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .event--featured {
@@ -1233,51 +1270,6 @@ main:focus {
   border-bottom: var(--line);
 }
 
-/* Ryska na ose ukazuje bod, ke kterému patří fotka */
-.timeline__item::before {
-  content: "";
-  position: absolute;
-  top: 2.125rem;
-  left: 0;
-  width: var(--space-4);
-  height: 2px;
-  background-color: var(--color-zlato);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--duration-medium) var(--ease);
-}
-
-.timeline__item--active::before {
-  transform: none;
-}
-
-/* Tlačítko přidává js/main.js, jeho plocha pokrývá celý řádek */
-.timeline__button {
-  display: block;
-  padding: 0;
-  border: 0;
-  font-weight: inherit;
-  text-align: left;
-  color: inherit;
-  background: none;
-  cursor: default; /* bod jen zvýrazní, nikam neodkazuje, proto bez ručičky */
-}
-
-.timeline__button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.timeline__button:focus-visible {
-  outline: none;
-}
-
-.timeline__button:focus-visible::after {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
-}
-
 .timeline__now {
   display: inline-block;
   margin-top: var(--space-2);
@@ -1343,10 +1335,11 @@ main:focus {
   margin-top: var(--space-8);
 }
 
-/* Kategorie jako stuhy s ostřihem vpravo (převzato z verze „ondrej“) */
+/* Kategorie jako obdélníky, stuhou se stane jen vybraná. Vnitřní okraj je pro všechny stejný,
+   takže se při přepnutí šířka tlačítek nemění a řada neposkakuje */
 .filter__button {
   min-height: var(--size-touch);
-  padding: 0 calc(var(--size-ribbon-notch) + var(--space-4)) 0 var(--space-4);
+  padding: 0 calc(var(--space-4) + var(--size-ribbon-notch) / 2);
   border: 0;
   border-radius: 0;
   font-size: var(--text-meta);
@@ -1355,9 +1348,9 @@ main:focus {
   text-transform: uppercase;
   color: var(--color-inkoust);
   background-color: var(--color-slonovina);
-  clip-path: var(--clip-ribbon);
+  clip-path: var(--clip-rectangle);
   cursor: pointer;
-  transition: background-color var(--duration-fast), color var(--duration-fast);
+  transition: background-color var(--duration-fast), color var(--duration-fast), clip-path var(--duration-fast);
 }
 
 .filter__button:hover {
@@ -1367,9 +1360,10 @@ main:focus {
 .filter__button[aria-pressed="true"] {
   color: var(--color-slonovina);
   background-color: var(--color-inkoust);
+  clip-path: var(--clip-ribbon);
 }
 
-/* Ostřih by vnější obrys usekl, proto je obrys zaměření uvnitř stuhy v barvě textu */
+/* Ořez by vnější obrys usekl, proto je obrys zaměření uvnitř tlačítka v barvě textu */
 .filter__button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -0.3125rem;
@@ -1654,6 +1648,92 @@ main:focus {
 }
 
 .prices__amount {
+  font-family: var(--font-heading);
+  font-size: var(--text-number-wide);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-zlato);
+}
+
+/* Počet lístků do tomboly: tlačítka − a + kolem pole, vpravo celková cena */
+.quantity {
+  margin-top: var(--space-5);
+}
+
+.quantity__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-text-dark);
+}
+
+.quantity__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.quantity__control {
+  display: flex;
+  border: var(--line-dark);
+}
+
+.quantity__step {
+  width: var(--size-control);
+  min-height: var(--size-control);
+  padding: 0;
+  border: 0;
+  font-size: var(--text-card);
+  line-height: 1;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--duration-medium) var(--ease);
+}
+
+.quantity__step:hover {
+  background-color: var(--color-line-dark);
+}
+
+.quantity__step:disabled {
+  color: var(--color-line-dark);
+  background: none;
+  cursor: default;
+}
+
+/* Pole bez šipek prohlížeče, počet se mění tlačítky nebo psaním */
+.quantity__input {
+  width: 3.5rem;
+  min-height: var(--size-control);
+  padding: 0;
+  border: 0;
+  border-inline: var(--line-dark);
+  border-radius: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-number);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+  color: inherit;
+  background: none;
+  appearance: textfield;
+}
+
+.quantity__input::-webkit-inner-spin-button,
+.quantity__input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.quantity__total {
+  color: var(--color-text-dark);
+}
+
+.quantity__sum {
+  margin-left: var(--space-2);
   font-family: var(--font-heading);
   font-size: var(--text-number-wide);
   font-variant-numeric: lining-nums tabular-nums;
@@ -1998,6 +2078,11 @@ main:focus {
   font-size: var(--text-card);
   line-height: 1.2;
   color: var(--color-slonovina);
+}
+
+/* Pomlčka mezi názvem a heslem je zlatá jako ve značce v hlavičce */
+.footer__dash {
+  color: var(--color-zlato);
 }
 
 .footer__title {

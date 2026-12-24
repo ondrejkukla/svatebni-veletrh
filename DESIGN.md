@@ -215,7 +215,7 @@ Systém je plochý a stíny nepoužívá. Hloubku nahrazuje střídání slonovi
 Pohyb vychází z papírnictví: linka se kreslí, inkoust se rozlévá, papír vyjíždí. Má vysvětlit změnu nebo potvrdit akci. Hlavní moment stránky je jediný: kreslená myrta v úvodu.
 
 - **160 ms** (`--duration-fast`): barva textu a rámečku.
-- **280 ms** (`--duration-medium`): výplň tlačítka, linka v menu, otevření dotazu, plus a minus, ryska programu.
+- **280 ms** (`--duration-medium`): výplň tlačítka, linka v menu, otevření dotazu, plus a minus.
 - **420 ms**: přesun karet po změně filtru (nastaveno v `js/main.js`).
 - **500 ms** (`--duration-slow`): vyjetí štítku, zvětšení fotky akce, ztmavnutí hlavičky.
 - **700 ms** (`--duration-draw`): kreslená linka. Celá myrta trvá 1,3 s.
@@ -249,16 +249,17 @@ Komponenty jsou střídmé a přesné. Na ovládání reagují rozlitím barvy n
 - **Outline:** průhledné s inkoustovým rámečkem, při najetí se vyplní inkoustem.
 - **Na tmavém pásu:** světlé tlačítko při najetí zezlátne, obrysové se vyplní slonovinou.
 - **Disabled:** lněná plocha, grafitový text.
+- **Stuha** (`button--ribbon`): inkoustové tlačítko s ostřihem vpravo (`--clip-ribbon`, zářez 10 px), stejně jako stuha Tombola v hlavičce. Bez rámečku, obrys zaměření je uvnitř stuhy (odsazení −5 px). Používá se v sekcích Co můžete očekávat, Program dne, Vystavujte s námi a u svatebního checklistu.
 
 ### Chips
-- **Style:** filtr kategorií jako stuhy (převzato z verze „ondrej“): výška 44 px, slonovinová plocha bez rámečku, ostřih vpravo (`--clip-ribbon`), verzálky, za názvem počet vystavovatelů.
-- **State:** vybraná stuha je inkoustová se slonovinovým textem, při najetí se plocha zbarví lnem. Zaměření z klávesnice má obrys 2 px v barvě textu uvnitř stuhy, protože ostřih by vnější obrys usekl. Zlatou spodní linku z manuálu web nepoužívá.
+- **Style:** filtr kategorií jako obdélníky: výška 44 px, slonovinová plocha bez rámečku, verzálky, za názvem počet vystavovatelů. Ostřih vpravo (`--clip-ribbon`) má jen vybraná kategorie, ostatní jsou rovné (`--clip-rectangle`). Vnitřní okraj je u všech stejný, takže se šířka při přepnutí nemění.
+- **State:** vybraná kategorie je inkoustová stuha se slonovinovým textem, zářez se dokreslí za 160 ms. Při najetí se plocha zbarví lnem. Zaměření z klávesnice má obrys 2 px v barvě textu uvnitř tlačítka, protože ořez by vnější obrys usekl. Zlatou spodní linku z manuálu web nepoužívá.
 - **Změna filtru:** zbylé karty přejedou na nová místa, přibylé se objeví mírným zvětšením z 96 %.
 
 ### Cards / Containers
 - **Corner Style:** ostré rohy.
 - **Karta vystavovatele:** slonovinová plocha s lněným rámečkem, čtvercová fotografie, pod ní jméno, kategorie a znaménko plus. Při najetí, klepnutí nebo stisku klávesy Enter se prolne druhá fotografie, přes její spodní část vyjede papírový štítek se zlatou horní hranou, rámeček ztmavne a plus se změní v minus. Štítek má dvě krátké části: jednu větu o dodavateli (do 60 znaků) a „U stánku:“ s tím, co si návštěvník vyzkouší. Klepnutím je otevřená nejvýš jedna karta, zavírá ji i Escape.
-- **Karta akce:** bez plochy a rámečku, centrovaná. Fotografie se stuhou času a místa, nadpis, text a obrysové tlačítko. Při najetí se fotografie zvětší o 3 % během 500 ms. První karta (Veletrh dodavatelů) je hlavní (`event--featured`): má nadpis o velikosti nadpisu sekce a perex. Od 961 px leží ve sloupci širokém 1,7 dílu, ostatní karty mají po 1 dílu a všechny fotky jsou stejně vysoké (20–25 rem). Na tabletu jde přes celou šířku (16 : 9) a zbylé dvě karty jsou pod ní vedle sebe (4 : 5). Na mobilu jsou všechny karty pod sebou.
+- **Karta akce:** bez plochy a rámečku, centrovaná. Fotografie se stuhou času a místa, nadpis a text. Při najetí se fotografie zvětší o 3 % během 500 ms. První karta (Veletrh dodavatelů) je hlavní (`event--featured`): má stejnou velikost i písmo jako ostatní; odliší ji jen to, že jako jediná má plné tlačítko „Seznam dodavatelů“, které vede na sekci Vystavovatelé (na mobilu je stejné tlačítko pod kartami). Ostatní karty tlačítko nemají. Pod kartami je na všech šířkách odkaz „Celý program“ s jednoduchou šipkou V dolů (`ikona-sipka-dolu`), písmem stejným jako text karet a zlatým podtržením při najetí; vede na program v další sekci. Od 961 px jsou tři stejně široké sloupce a všechny fotky jsou stejně vysoké (20–25 rem). Na tabletu jde přes celou šířku (16 : 9) a zbylé dvě karty jsou pod ní vedle sebe (4 : 5). Na mobilu jsou všechny karty pod sebou.
 - **Stuha (`ribbon`):** krémový štítek s ostřihem vpravo (`--size-ribbon-notch`, 10 px), inkoustové verzálky 12 px. Na kartě akce leží na levém okraji fotky 16 px nad jejím spodkem. Převzato z verze „ondrej“.
 - **Shadow Strategy:** žádné stíny, viz Elevation & Depth.
 - **Internal Padding:** 12–16 px u vystavovatelů, 48 px u úvodní karty (na mobilu 24–32 px).
@@ -271,12 +272,12 @@ Komponenty jsou střídmé a přesné. Na ovládání reagují rozlitím barvy n
 ### Navigation
 - Hlavička zůstává při posouvání nahoře. Nad úvodní fotkou je slonovinová, po jejím opuštění inkoustová se zlatou spodní linkou, aby nesplývala se stránkou.
 - **Horní řádek (logo):** myrta (28 px, od 721 px 32 px) a vedle ní „Svatební veletrh – Svatba s klidem“ patkovým písmem, uprostřed. Heslo je grafitové, pomlčka zlatá. Na mobilu jsou název a heslo pod sebou (heslo menší, bez pomlčky). Celé logo je odkaz na začátek stránky.
-- **Spodní řádek (od 1081 px):** položky menu ve verzálkách a za nimi stuha „Vstupenky“, vše zarovnané na střed. Odkazu se při najetí zleva dokreslí zlatá linka. Výška celé hlavičky je 110 px (`--size-header`).
-- **Stuha Vstupenky:** inkoustová se slonovinovým textem a ostřihem vpravo (`--clip-ribbon`), výška 44 px. Při najetí světlejší inkoust. Na tmavé hlavičce je slonovinová s inkoustovým textem a při najetí zezlátne. Zaměření z klávesnice má obrys uvnitř stuhy.
-- **Do 1080 px:** menu se otevírá tlačítkem Menu v horním řádku. Položky jsou velké patkové řádky oddělené linkou, pod nimi stuha Vstupenky. Otevírá se jako panel přes obsah stránky (stránka pod ním se neposune), dole ho uzavírá zlatá linka. Rozbalí se i zabalí plynule (280 ms, animace výšky v js/main.js). Zavírá se klávesou Escape nebo klepnutím mimo záhlaví. Když je delší než okno, roluje se uvnitř. Hranice je tak vysoko, protože šest položek a stuha potřebují zhruba 900 px.
+- **Spodní řádek (od 1081 px):** položky menu ve verzálkách a za nimi stuha „Tombola“, vše zarovnané na střed. Odkazu se při najetí zleva dokreslí zlatá linka. Výška celé hlavičky je 110 px (`--size-header`).
+- **Stuha Tombola:** inkoustová se slonovinovým textem a ostřihem vpravo (`--clip-ribbon`), výška 44 px. Při najetí světlejší inkoust. Na tmavé hlavičce je slonovinová s inkoustovým textem a při najetí zezlátne. Zaměření z klávesnice má obrys uvnitř stuhy.
+- **Do 1080 px:** menu se otevírá tlačítkem Menu v horním řádku. Položky jsou velké patkové řádky oddělené linkou, pod nimi stuha Tombola. Otevírá se jako panel přes obsah stránky (stránka pod ním se neposune), dole ho uzavírá zlatá linka. Rozbalí se i zabalí plynule (280 ms, animace výšky v js/main.js). Zavírá se klávesou Escape nebo klepnutím mimo záhlaví. Když je delší než okno, roluje se uvnitř. Hranice je tak vysoko, protože šest položek a stuha potřebují zhruba 900 px.
 
 ### Rozcestník v úvodu
-Leží v úvodu nad fotografií, pod úvodní kartou, a je převzatý z verze „ondrej“. Nahrazuje dvojici tlačítek v kartě: dvě slonovinové poloviny v lněném rámečku, vlevo „Snoubenci“ (Koupit vstupenku), vpravo „Vystavovatelé“ (Chci vystavovat). Na šev mezi nimi je posazený kroužek „nebo“ se zlatým obrysem. Každá polovina má nahoře popisek ve verzálkách, pod ním patkový název a vpravo tučný odkaz se šipkou, v klidu bez podtržení. Klikací je celá polovina a zaměření z klávesnice ji orámuje.
+Leží v úvodu nad fotografií, pod úvodní kartou, a je převzatý z verze „ondrej“. Nahrazuje dvojici tlačítek v kartě: dvě slonovinové poloviny v lněném rámečku, vlevo „Snoubenci“ (Koupit vstupenku), vpravo „Vystavovatelé“ (Chci vystavovat). Na šev mezi nimi je posazený kroužek „nebo“ se zlatým obrysem. Každá polovina má nahoře popisek ve verzálkách, pod ním patkový název a vpravo tučný odkaz s jednoduchou šipkou V doprava (`ikona-sipka`, stejný tvar jako šipka dolů u odkazu „Celý program“), v klidu bez podtržení. Klikací je celá polovina a zaměření z klávesnice ji orámuje.
 
 - **Hover:** pozadí poloviny zbéžoví (krém), odkaz dostane zlaté podtržení 2 px (i při zaměření z klávesnice) a šipka se posune o 8 px. Obojí plynule za 280 ms. Od 721 px se polovina pod myší roztáhne na poměr 1,15 : 1 (500 ms).
 - **Mobil:** poloviny jsou pod sebou a kroužek leží na vodorovném švu.
@@ -284,7 +285,7 @@ Leží v úvodu nad fotografií, pod úvodní kartou, a je převzatý z verze �
 ### Program dne
 Řádky oddělené lněnou linkou. Vlevo čas patkovým písmem, vpravo tučný název bezpatkovým a pod ním grafitový popis.
 
-- **Osa:** lněná linka 2 px po levé straně, přes kterou se podle posunu stránky kreslí zlatá. Ryska ukazuje vybraný bod.
+- **Osa:** lněná linka 2 px po levé straně, přes kterou se podle posunu stránky kreslí zlatá. Body programu nemají žádné zvýraznění při posunu ani při najetí myší (ryska odstraněna na přání uživatele).
 - **Den akce:** probíhající bod dostane inkoustový štítek „Právě probíhá“ podle pražského času. Bod platí do začátku dalšího.
 
 ### Dotazy
@@ -307,15 +308,15 @@ Inkoustová se zlatou horní linkou. Nahoře myrta s názvem, kontakt a místo k
 ### Navštivte veletrh
 Údaje Kdy, Kde, Autem a Vlakem mají místo popisku zlatou ikonu 24 px (kalendář, špendlík, auto, vlak; převzato z verze „ondrej“, tah 1,5 px). Text popisku zůstává jen pro čtečky. Ikona je vlevo a údaj vpravo na stejném řádku.
 
-### Vstupenky
-Orámovaný lístek na inkoustovém pásu se zlatou horní hranou. Typ vstupenky vlevo, cena zlatým patkovým písmem vpravo, pod nimi tlačítka.
+### Lístek do tomboly
+Orámovaný lístek na inkoustovém pásu se zlatou horní hranou (kotva `#tombola`). Vstup na veletrh je zdarma, prodávají se jen lístky do tomboly. Řádek „1 lístek“ vlevo, cena 100 Kč zlatým patkovým písmem vpravo. Pod ním výběr počtu lístků: tlačítka − a + kolem číselného pole (1–50, patkové číslice) a vpravo „Celkem“ se zlatou částkou, kterou přepočítává js/main.js. Tlačítko „Objednat e-mailem“ otevře e-mail s předvyplněným počtem a cenou, vedle obrysové „Otevřít mapu“.
 
 ### Rolování k sekcím
 Odkazy uvnitř stránky (menu, rozcestník, tlačítka) rolují plynule vlastní animací v js/main.js (500–1000 ms podle vzdálenosti, zrychlení a zpomalení). Firefox totiž plynulé posouvání podle svého nastavení vypíná. Cíl dojede těsně pod záhlaví a kolečko nebo dotyk animaci přeruší. Při omezeném pohybu se skočí hned.
 
 ### Mobil (do 720 px): zjednodušení
 - **Záhlaví:** vysoké 56 px (`--size-bar`, tablet 76 px). Vlevo jen myrta 28 px (odkaz s plochou 44 × 44 px), vpravo tlačítko Menu. Název a heslo jsou skryté jen vizuálně, čtečka odkaz přečte jako „Svatební veletrh – Svatba s klidem“. Text by opakoval nadpis úvodní karty hned pod záhlavím.
-- **Co můžete očekávat:** karty bez vlastních tlačítek, pod nimi jedno inkoustové tlačítko „Koupit vstupenku“ na střed. Od 721 px má každá karta své obrysové tlačítko a společné tlačítko zmizí.
+- **Co můžete očekávat:** karty bez vlastních tlačítek, pod nimi jedna inkoustová stuha „Seznam dodavatelů“ na střed. Od 721 px ji nahradí stuha u hlavní karty.
 - **Vystavujte s námi:** bez fotografie, jen krémový pás s textem. Fotka má `loading="lazy"`, takže se na mobilu ani nestáhne.
 - **Svatební checklist:** bez ozdobné obálky nad nadpisem.
 
