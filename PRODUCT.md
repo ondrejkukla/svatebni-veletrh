@@ -14,13 +14,13 @@ web
 
 ## Users
 
-- **Hlavní (potvrzeno): páry, které plánují svatbu.** Zjišťují, kdy a kde veletrh je, kolik stojí a koho tam potkají, a chtějí si zajistit vstupenku.
+- **Hlavní (potvrzeno): páry, které plánují svatbu.** Zjišťují, kdy a kde veletrh je, kolik stojí a koho tam potkají, a mohou si předem objednat lístky do tomboly.
 - **Vedlejší: svatební dodavatelé,** kteří zvažují stánek. Potřebují cenu, co je v ní, a cestu k přihlášce.
 - S páry chodí i rodiče a prarodiče, web musí zvládnout i oni (manuál, kapitola Přístupnost).
 
 ## Product Purpose
 
-Web zve na jednodenní svatební veletrh v Říčanech. Úspěch je prodaná vstupenka (potvrzeno). Když se cíle střetnou, má prodej vstupenek párům přednost před získáváním vystavovatelů.
+Web zve na jednodenní svatební veletrh v Říčanech. Vstup je zdarma (rozhodnutí z 24. 12. 2026), úspěch je proto pár, který přijde. Když se cíle střetnou, mají páry přednost před získáváním vystavovatelů.
 
 ## Positioning
 
@@ -34,13 +34,13 @@ Nepotvrzeno, i když to manuál a současná stránka uvádějí: „první svat
 ## Operating Context
 
 - Akce má pevný termín, obsah webu se proto mění podle fáze: nábor vystavovatelů, předprodej, den akce, ohlasy po akci.
-- Vstupenky má prodávat externí prodejce online, na místě má být pokladna (manuál).
+- Vstup je zdarma. Prodávají se jen lístky do tomboly, 100 Kč za kus (rozhodnutí z 24. 12. 2026). Vstupenky a pokladna z manuálu proto neplatí.
 - Vystavovatelé mají na web přibývat průběžně (manuál).
 - Checklist pro snoubence se má posílat za e-mail přes newsletterovou službu (manuál).
 
 ## Capabilities and Constraints
 
-Hotová je úvodní stránka s programem, filtrem vystavovatelů, ceníkem, dotazy a formulářem. Objednávka vstupenek a přihláška vystavovatele zatím otevírají e-mail, formulář checklistu nic neodesílá.
+Hotová je úvodní stránka s programem, filtrem vystavovatelů, ceníkem, dotazy a formulářem. Objednávka lístků do tomboly a přihláška vystavovatele zatím otevírají e-mail, formulář checklistu nic neodesílá.
 
 **Nerozhodnuto nebo nepotvrzeno (údaje z manuálu, zadavatel nepotvrdil žádný):**
 
@@ -50,16 +50,15 @@ Hotová je úvodní stránka s programem, filtrem vystavovatelů, ceníkem, dota
 | Doména a e-mail | svatebniveletrh-ricany.cz, info@svatebniveletrh-ricany.cz |
 | Termín | sobota 13. 3. 2027, 10–17 h |
 | Místo | Kulturní sál, Masarykovo náměstí, Říčany |
-| Vstupné | 150 Kč osoba, 250 Kč pár, děti do 12 let zdarma |
-| Předprodej | do 28. února; případná sleva v předprodeji nejasná |
+| Lístek do tomboly | 100 Kč; způsob prodeje a ceny v tombole nejasné |
 | Stánek | od 2 900 Kč, 2 × 2 m, stůl, dvě židle, elektřina |
 | Program, počet a jména vystavovatelů | smyšlené |
-| Prodejce vstupenek, newsletterová služba, hosting | nevybráno |
+| Prodejce lístků do tomboly, newsletterová služba, hosting | nevybráno |
 | Pořadatel, IČO, telefon | chybí |
 
 Dokud údaje nejsou potvrzené, zůstává na stránce `noindex`.
 
-**Slovník:** snoubenci, páry, vystavovatelé, dodavatelé, veletrh (ne expo ani show). Tlačítko „Koupit vstupenku“. Čísla číslicemi.
+**Slovník:** snoubenci, páry, vystavovatelé, dodavatelé, veletrh (ne expo ani show). Tlačítko „Lístek do tomboly“, vstup „zdarma“. Čísla číslicemi.
 
 ## Brand Commitments
 
@@ -75,7 +74,7 @@ Dokud údaje nejsou potvrzené, zůstává na stránce `noindex`.
 
 ## Product Principles
 
-1. Vstupenka má přednost: pár vždy rychle najde termín, místo, cenu a cestu k nákupu.
+1. Návštěva má přednost: pár vždy rychle najde termín, místo, to, že je vstup zdarma, a cestu k lístku do tomboly.
 2. Ukazovat výběr, ne množství: dodavatel je konkrétní člověk nebo firma, ne položka katalogu.
 3. Nic nepředstírat: nepotvrzený údaj, ohlas ani nefunkční služba se nevydává za skutečnost.
 4. Osobní tón s přesnými údaji: vřelost nenahrazuje datum, cenu ani podmínky.

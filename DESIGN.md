@@ -234,7 +234,7 @@ Pohyb vychází z papírnictví: linka se kreslí, inkoust se rozlévá, papír 
 
 Všechny hrany jsou ostré (poloměr 0): tlačítka, karty, pole i fotografie. Obliny nese jen logo, ratolest myrty, a kroužek „nebo“ v rozcestníku.
 
-Opakují se tři linky: tenká lněná 1 px pro rámečky a oddělovače, zlatá 2 px pro krátký předěl (56 px široký) a zlatá 3 px pro horní hranu úvodní karty, vstupenek, obálky checklistu a patičky.
+Opakují se tři linky: tenká lněná 1 px pro rámečky a oddělovače, zlatá 2 px pro krátký předěl (56 px široký) a zlatá 3 px pro horní hranu úvodní karty, lístku do tomboly, obálky checklistu a patičky.
 
 Fotografie mají pevné poměry stran: 4 : 5 u karet akcí, 1 : 1 u vystavovatelů, 21 : 8 u širokých pásů, 16 : 7 v úvodu. Na mobilu se karty, pásy i úvod mění na 4 : 3.
 
@@ -277,7 +277,7 @@ Komponenty jsou střídmé a přesné. Na ovládání reagují rozlitím barvy n
 - **Do 1080 px:** menu se otevírá tlačítkem Menu v horním řádku. Položky jsou velké patkové řádky oddělené linkou, pod nimi stuha Tombola. Otevírá se jako panel přes obsah stránky (stránka pod ním se neposune), dole ho uzavírá zlatá linka. Rozbalí se i zabalí plynule (280 ms, animace výšky v js/main.js). Zavírá se klávesou Escape nebo klepnutím mimo záhlaví. Když je delší než okno, roluje se uvnitř. Hranice je tak vysoko, protože šest položek a stuha potřebují zhruba 900 px.
 
 ### Rozcestník v úvodu
-Leží v úvodu nad fotografií, pod úvodní kartou, a je převzatý z verze „ondrej“. Nahrazuje dvojici tlačítek v kartě: dvě slonovinové poloviny v lněném rámečku, vlevo „Snoubenci“ (Koupit vstupenku), vpravo „Vystavovatelé“ (Chci vystavovat). Na šev mezi nimi je posazený kroužek „nebo“ se zlatým obrysem. Každá polovina má nahoře popisek ve verzálkách, pod ním patkový název a vpravo tučný odkaz s jednoduchou šipkou V doprava (`ikona-sipka`, stejný tvar jako šipka dolů u odkazu „Celý program“), v klidu bez podtržení. Klikací je celá polovina a zaměření z klávesnice ji orámuje.
+Leží v úvodu nad fotografií, pod úvodní kartou, a je převzatý z verze „ondrej“. Nahrazuje dvojici tlačítek v kartě: dvě slonovinové poloviny v lněném rámečku, vlevo „Snoubenci“ (Lístek do tomboly), vpravo „Vystavovatelé“ (Chci vystavovat). Na šev mezi nimi je posazený kroužek „nebo“ se zlatým obrysem. Každá polovina má nahoře popisek ve verzálkách, pod ním patkový název a vpravo tučný odkaz s jednoduchou šipkou V doprava (`ikona-sipka`, stejný tvar jako šipka dolů u odkazu „Celý program“), v klidu bez podtržení. Klikací je celá polovina a zaměření z klávesnice ji orámuje.
 
 - **Hover:** pozadí poloviny zbéžoví (krém), odkaz dostane zlaté podtržení 2 px (i při zaměření z klávesnice) a šipka se posune o 8 px. Obojí plynule za 280 ms. Od 721 px se polovina pod myší roztáhne na poměr 1,15 : 1 (500 ms).
 - **Mobil:** poloviny jsou pod sebou a kroužek leží na vodorovném švu.

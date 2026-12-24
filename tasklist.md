@@ -1,6 +1,6 @@
 # Tasklist: web Svatební veletrh Říčany
 
-Stav k 12. 12. 2026. Veletrh je podle manuálu 13. 3. 2027 a předprodej končí 28. 2. 2027.
+Stav k 12. 12. 2026. Veletrh je podle manuálu 13. 3. 2027. Vstup je zdarma, prodávají se jen lístky do tomboly za 100 Kč (rozhodnuto 24. 12. 2026).
 
 Kdo: **K** = klientka / pořadatelka, **V** = vývoj webu, **F** = fotograf nebo grafik.
 
@@ -18,8 +18,8 @@ Kdo: **K** = klientka / pořadatelka, **V** = vývoj webu, **F** = fotograf nebo
 
 - [ ] **K** Potvrdit datum, čas, místo a přesnou adresu sálu
 - [ ] **K** Potvrdit název značky (v manuálu je označený jako pracovní)
-- [ ] **K** Vybrat prodejce vstupenek a dodat odkaz na předprodej
-- [ ] **K** Potvrdit ceny vstupenek. Manuál si odporuje: v dotazech slibuje levnější předprodej, ceník má ale jen jednu cenu. Větu o slevě jsem proto na web nedal.
+- [ ] **K** Rozhodnout, jak se budou prodávat lístky do tomboly (online, na místě), a dodat případný odkaz
+- [ ] **K** Dodat pravidla tomboly a ceny, o které se hraje
 - [ ] **K** Vybrat službu na rozesílání newsletteru a checklistu
 - [ ] **K** Zaregistrovat doménu (manuál počítá se `svatebniveletrh-ricany.cz`) a zřídit schránku `info@…`. Dokud neexistuje, nefungují objednávky, přihlášky ani kontakt.
 - [ ] **K + V** Zvolit hosting
@@ -31,7 +31,7 @@ Všechny údaje na stránce jsou zatím ukázkové z manuálu.
 - [ ] **K** Program dne: časy, názvy, účinkující
 - [ ] **K** Seznam vystavovatelů: název, kategorie, logo nebo fotka, souhlas se zveřejněním. Osm současných je smyšlených.
 - [ ] **K** Ke každému vystavovateli jedna věta (do 60 znaků) a co si u stánku páry vyzkouší. Teď je na kartách ukázkový text.
-- [ ] **K** Ověřit tvrzení: „přes 40 dodavatelů“, „první svatební veletrh v Říčanech“, „prvních 50 párů dostane welcome drink“, parkování zdarma, 20 minut z Prahy, tombola s každou vstupenkou
+- [ ] **K** Ověřit tvrzení: „přes 40 dodavatelů“, „první svatební veletrh v Říčanech“, „prvních 50 párů dostane welcome drink“, parkování zdarma, 20 minut z Prahy
 - [ ] **K** Podmínky pro vystavovatele: cena stánku od 2 900 Kč, co je v ceně, termín přihlášek (manuál uvádí 31. ledna)
 - [ ] **K** Telefon, jméno pořadatele, IČO a sídlo do patičky
 - [ ] **K** Skutečné ohlasy se souhlasem autorů. Sekce je v HTML připravená a skrytá atributem `hidden`.
@@ -51,7 +51,7 @@ Všechny údaje na stránce jsou zatím ukázkové z manuálu.
 
 ## 4. Funkce webu
 
-- [ ] **V** Napojit tlačítka vstupenek na předprodej. Teď vedou k ceníku a objednávka otevře e-mail.
+- [ ] **V** Napojit lístky do tomboly na prodej. Teď objednávka otevře e-mail s vybraným počtem.
 - [ ] **V** Napojit formulář checklistu: adresu služby doplnit do `data-endpoint` v `index.html`. Do té doby nic neodesílá a návštěvníkovi to řekne.
 - [ ] **V** Stránka pro vystavovatele s ceníkem a přihláškou (teď jen e-mail)
 - [ ] **V** Stránka 404
@@ -60,7 +60,7 @@ Všechny údaje na stránce jsou zatím ukázkové z manuálu.
 ## 5. Právní náležitosti
 
 - [ ] **K** Zásady ochrany osobních údajů (newsletter, objednávky, přihlášky, focení na akci)
-- [ ] **K** Podmínky pro vystavovatele a obchodní podmínky vstupenek
+- [ ] **K** Podmínky pro vystavovatele a pravidla tomboly
 - [ ] **V** Stránky s těmito texty, odkazy v patičce a u formuláře. Odkazy zatím chybí, aby nevedly do prázdna.
 - [ ] **V** Cookies: web teď žádné nepoužívá, lišta není potřeba. Znovu posoudit, až přibude analytika, mapa nebo prodejní widget.
 
@@ -87,7 +87,7 @@ Všechny údaje na stránce jsou zatím ukázkové z manuálu.
 
 - [ ] **V** Zopakovat skript `web-quality-audit` (12. 12. 2026 bez chyb) a provést audit přístupnosti, výkonu a SEO
 - [ ] **V** Test na skutečném telefonu, v Safari a Firefoxu, ovládání jen klávesnicí
-- [ ] **V** Zkušební nákup vstupenky, přihláška a odeslání formuláře
+- [ ] **V** Zkušební objednávka lístku do tomboly, přihláška a odeslání formuláře
 - [ ] **K** Závěrečná korektura a schválení
 - [ ] **V** **Odstranit `noindex` z `index.html`**, jinak web nebude ve vyhledávačích
 - [ ] **V** Nasadit, zapnout HTTPS a přesměrování `www`
@@ -96,5 +96,4 @@ Všechny údaje na stránce jsou zatím ukázkové z manuálu.
 ## 9. Po spuštění
 
 - [ ] **K + V** Průběžně doplňovat vystavovatele (web slibuje každý týden)
-- [ ] **V** Po 28. 2. 2027 změnit horní lištu o předprodeji
-- [ ] **V** Po akci doplnit fotky a ohlasy, zavřít prodej vstupenek
+- [ ] **V** Po akci doplnit fotky a ohlasy, změnit horní lištu a zavřít prodej lístků do tomboly
